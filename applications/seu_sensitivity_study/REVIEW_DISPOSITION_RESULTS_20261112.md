@@ -47,3 +47,22 @@ artifacts.
 | 8 (Editorial): named vs distinct detections | Accepted. The summary reports 17 of 26 named decisions and 15 of 24 distinct comparisons (generated value `detected_distinct`). |
 | 9 (Editorial): figure marker for non-decision | Accepted. In the decisions figure, the matched size slope uses an open diamond with a dashed interval, labelled "sensitivity estimate only (no decision)". |
 | 10 (Editorial): probabilities shown as 0.000/1.000 | Accepted. Posterior probabilities display as `<0.001` and `>0.999` in all tables and quoted values. |
+
+## Review 3: Independent Agent Review
+
+Review: [independent round-3 review](../../local/results_review_round3_20261112.md) of review draft 3 (commit
+`719ef93`), by a fresh reviewer. Verdict: transparent and internally consistent; no defects found in the RQ4
+combination, ceiling diagnostic, exponentiated ratios or size-slope interpretation; ready to move toward an article
+after correcting the illustration and tightening RQ3. The author approved all dispositions on 2026-11-12, choosing
+option (b) for finding 1. Implemented in review draft 4. No estimate, decision or fit changed. The supplement was
+refreshed to add size-two sensitivity quantiles and prior-variant RQ3 summaries, and `--check-sources` reproduced
+it from the local artifacts.
+
+| Finding | Disposition |
+|---|---|
+| 1 (Major): illustration table mislabels the computed quantity | Accepted, option (b). For each venture and hiring neutral cell, sensitivity at menu size two is computed in every posterior draw as exp(log_alpha_cell + gamma_size × (2 − mean retained size)). It uses the hash-verified primary-fit projections; no new fit. The table and prose now give genuine two-alternative choice probabilities (exact monotone transforms of the size-two quantiles), and "within any menu of that size" was removed. Probabilities of 0.995 or more display as ">0.99". A new test checks that size-two medians lie below reference-size medians, as the positive size slopes imply. |
+| 2 (Minor): RQ3 language and prior dependence | Accepted. "Small" now applies only to posterior medians. No DiD is sign-resolved, but several intervals remain compatible with substantial heterogeneity (the widest is quoted). σ_cell is described as a prior-regularized residual scale, and the RQ3 table adds L/H/S prior rows taken from the existing prior-fit reports. |
+| 3 (Minor): RQ4 "7 of 7" includes a duplicate | Accepted. Summary and RQ4 text now give named and distinct counts ("7 of 7 named (6 of 6 distinct)"). |
+| 4 (Minor): position-stable results depend on one balancing draw | Accepted. The report states that results are conditional on the single preregistered seed-42 draw. An exploratory all-eligible or repeated-downsampling analysis would need new fits and is deferred to the article stage, pending authorization. |
+| 5 (Editorial): size figure scales differ by panel | Accepted. The caption now says vertical scales differ and that each observed line should be read against its own band. |
+| 6 (Editorial): report too repetitive for an article | Noted; no change to this technical report, which remains the comprehensive supplement. Recorded as guidance for the article: one compact synthesis, operational history and full tables in appendices, and the audience sections merged into a shorter discussion. |

@@ -172,3 +172,13 @@ def test_supplement_records_sources_with_hashes(evidence):
     assert evidence["source_count"] == len(evidence["sources"])
     assert all(re.fullmatch(r"[0-9a-f]{64}", value) for value in evidence["sources"].values())
     assert all(not path.startswith("/") for path in evidence["sources"])
+
+
+def test_two_alternative_sensitivity_reflects_positive_size_slope(evidence):
+    for pool in render.POOLS:
+        assert evidence["illustration"][pool]["menu_size"] == 2
+        slope = next(row for row in evidence["decisions"][pool] if row["id"] == "rq6_gamma_size")
+        assert slope["lower_90"] > 0
+        for cell_id, alpha2 in evidence["illustration"][pool]["alpha_size2"].items():
+            reference = evidence["ceiling"][pool]["cells"][cell_id]["quantiles"]["primary"]["alpha"]
+            assert alpha2["q50"] < reference["q50"], cell_id

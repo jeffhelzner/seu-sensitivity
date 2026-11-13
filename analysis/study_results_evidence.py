@@ -396,6 +396,45 @@ def extract_ceiling(report, metadata):
     return out
 
 
+def extract_illustration(sources, fit_manifest):
+    """Neutral-cell sensitivity at menu size two, draw by draw, from the hash-verified primary projections.
+
+    The model's cell sensitivity refers to the fit's mean retained menu size; a genuine two-alternative menu has
+    log alpha = log_alpha_cell + gamma_size * (2 - mean size). Quantiles use the frozen np.quantile convention.
+    """
+    import cmdstanpy
+    import numpy as np
+
+    directories = fit_directories(fit_manifest)
+    out = {}
+    for pool in POOLS:
+        directory = directories[(pool, "primary")]
+        result = sources.json(directory / "result.json")
+        preparation = sources.json(directory / "stan_data_size_assembly_report.json")
+        files = []
+        for row in result["projections"]:
+            path = directory / "diagnostic_projection" / Path(row["projection"]).name
+            require(digest(path) == row["projection_sha256"], f"{pool}: projection hash mismatch {path.name}")
+            sources.touch(path)
+            files.append(str(path))
+        fit = cmdstanpy.from_csv(files)
+        log_alpha = np.asarray(fit.stan_variable("log_alpha_cell"), dtype=float)
+        gamma_size = np.asarray(fit.stan_variable("gamma_size"), dtype=float)
+        require(log_alpha.shape == (result["posterior_draws"], len(preparation["cell_ids"])),
+                f"{pool}: unexpected log_alpha_cell draws {log_alpha.shape}")
+        offset = 2 - preparation["mean_menu_size"]
+        cells = {}
+        for index, cell_id in enumerate(preparation["cell_ids"]):
+            if not cell_id.endswith(f"_neutral_{pool}"):
+                continue
+            alpha = np.exp(log_alpha[:, index] + gamma_size * offset)
+            q05, q50, q95 = np.quantile(alpha, [0.05, 0.5, 0.95])
+            cells[cell_id] = {"q05": float(q05), "q50": float(q50), "q95": float(q95)}
+        out[pool] = {"menu_size": 2, "mean_menu_size": preparation["mean_menu_size"],
+                     "draws": int(log_alpha.shape[0]), "alpha_size2": cells}
+    return out
+
+
 def extract_stable(sources):
     report = sources.json(STABLE / "stable_report.json")
     sources.touch(STABLE / "authorization.json")
@@ -441,7 +480,7 @@ def extract(sources=None):
             "Expected 26 available named primary decisions")
 
     a4 = extract_a4(report, summary)
-    decisions, companions, rq3, sonnet, scale, sensitivity, prior = {}, {}, {}, {}, {}, {}, {}
+    decisions, companions, rq3, sonnet, scale, sensitivity, prior, prior_rq3 = {}, {}, {}, {}, {}, {}, {}, {}
     for group in GROUPS:
         section = report["matched_rq5"] if group == "matched_rq5" else report["pools"][group]
         prior_group = report["ceiling_prior_sensitivity"]["groups"][group]
@@ -466,6 +505,15 @@ def extract(sources=None):
             "presentation": comparison_rows(section["presentation_sensitivity"],
                                             ("primary", "presentation_1_only", "presentation_2_only")),
             "utility": comparison_rows(section["utility_sensitivity"], ("utility_035", "primary", "utility_065"))}
+        prior_rq3[group] = {}
+        for variant in PRIOR_VARIANTS:
+            value = prior_group["variants"][variant]["report"]["rq3"]
+            prior_rq3[group][variant] = {
+                "sigma_cell": pick(value["sigma_cell"]),
+                "dids": len(value["model_by_prompt_dids"]),
+                "dids_excluding_zero": sum(row["lower_90"] > 0 or row["upper_90"] < 0
+                                           for row in value["model_by_prompt_dids"]),
+                "max_abs_did_median": max(abs(row["median"]) for row in value["model_by_prompt_dids"])}
         prior[group] = {
             "annotations": {row["contrast_id"]: row["interpretation"] for row in prior_group["annotations"]},
             "variants": {variant: {"status": prior_group["variants"][variant]["status"],
@@ -522,7 +570,7 @@ def extract(sources=None):
         "collection": extract_collection(sources),
         "fits": extract_fits(sources, fit_manifest),
         "venture_attempts": extract_attempts(sources),
-        "decisions": decisions, "gamma_companions": companions, "rq3": rq3, "rq4": rq4, "prior_rq4": prior_rq4,
+        "decisions": decisions, "gamma_companions": companions, "rq3": rq3, "prior_rq3": prior_rq3, "rq4": rq4, "prior_rq4": prior_rq4,
         "sonnet": sonnet, "assessment_scale": scale, "sensitivity": sensitivity, "prior": prior,
         "prior_status": {"status": report["ceiling_prior_sensitivity"]["status"],
                          "complete": report["ceiling_prior_sensitivity"]["complete_fit_count"],
@@ -530,6 +578,7 @@ def extract(sources=None):
         "ceiling": extract_ceiling(report, metadata),
         "a4": a4,
         "stable": extract_stable(sources),
+        "illustration": extract_illustration(sources, fit_manifest),
     }
     evidence["sources"] = dict(sorted(sources.hashes.items()))
     evidence["source_count"] = len(evidence["sources"])

@@ -77,6 +77,7 @@ rv:
     cells: 18
     dids: 10
     dids_excluding_zero: 0
+    dids_excluding_zero_prior_H: 0
     flags_choice_pattern: 355 of 3,933
     flags_choice_pattern_pct: 9.0%
     flags_position: 48 of 760
@@ -258,6 +259,7 @@ rv:
       utility_035: 0.067 [0.047, 0.088], detected (+)
       utility_065: 0.068 [0.047, 0.091], detected (+)
     sigma_cell: 0.066 [0.006, 0.193]
+    sigma_cell_prior_H: 0.073 [0.007, 0.218]
     sonnet:
       presentation_1_only:
         est: 0.158 [−0.137, 0.451]
@@ -297,63 +299,68 @@ rv:
     stable_observations: 1,728
     stable_per_size: 12
     stable_retention: 34.3%
+    stable_seed: 42
     stable_sigma: 0.141 [0.012, 0.431]
     stable_sign_changed: 4
     stable_unanimous: 46 of 48
     supremum_cells: 0
+    widest_did:
+      est: 0.092 [−0.057, 0.592]
+      label: o3-mini × SEU
   illus:
     hiring_claude_haiku_4_5:
-      alpha: 14.6 [13.0, 16.4]
-      p05: 0.67 [0.66, 0.69]
-      p10: 0.81 [0.79, 0.84]
+      alpha: 12.0 [10.4, 13.8]
+      p05: 0.65 [0.63, 0.67]
+      p10: 0.77 [0.74, 0.80]
     hiring_claude_sonnet_4_5:
-      alpha: 36.2 [30.5, 43.9]
-      p05: 0.86 [0.82, 0.90]
-      p10: 0.97 [0.95, 0.99]
+      alpha: 29.8 [24.8, 36.4]
+      p05: 0.82 [0.78, 0.86]
+      p10: 0.95 [0.92, 0.97]
     hiring_claude_sonnet_4_5_thinking:
-      alpha: 53.1 [43.3, 65.0]
-      p05: 0.93 [0.90, 0.96]
-      p10: 1.00 [0.99, 1.00]
+      alpha: 43.7 [35.5, 53.5]
+      p05: 0.90 [0.86, 0.94]
+      p10: 0.99 [0.97, >0.99]
     hiring_gpt_4o:
-      alpha: 30.6 [26.2, 36.4]
-      p05: 0.82 [0.79, 0.86]
-      p10: 0.96 [0.93, 0.97]
+      alpha: 25.2 [21.2, 30.2]
+      p05: 0.78 [0.74, 0.82]
+      p10: 0.93 [0.89, 0.95]
     hiring_gpt_4o_mini:
-      alpha: 15.0 [13.3, 16.8]
-      p05: 0.68 [0.66, 0.70]
-      p10: 0.82 [0.79, 0.84]
+      alpha: 12.4 [10.7, 14.2]
+      p05: 0.65 [0.63, 0.67]
+      p10: 0.78 [0.74, 0.81]
     hiring_o3_mini:
-      alpha: 47.0 [39.0, 56.1]
-      p05: 0.91 [0.88, 0.94]
-      p10: 0.99 [0.98, 1.00]
+      alpha: 38.7 [31.6, 46.7]
+      p05: 0.87 [0.83, 0.91]
+      p10: 0.98 [0.96, 0.99]
     venture_claude_haiku_4_5:
-      alpha: 9.9 [8.8, 11.3]
-      p05: 0.62 [0.61, 0.64]
-      p10: 0.73 [0.71, 0.76]
+      alpha: 7.9 [6.8, 9.2]
+      p05: 0.60 [0.58, 0.61]
+      p10: 0.69 [0.66, 0.72]
     venture_claude_sonnet_4_5:
-      alpha: 31.7 [26.5, 37.5]
-      p05: 0.83 [0.79, 0.87]
-      p10: 0.96 [0.93, 0.98]
+      alpha: 25.4 [20.9, 30.3]
+      p05: 0.78 [0.74, 0.82]
+      p10: 0.93 [0.89, 0.95]
     venture_claude_sonnet_4_5_thinking:
-      alpha: 31.4 [26.4, 38.7]
-      p05: 0.83 [0.79, 0.87]
-      p10: 0.96 [0.93, 0.98]
+      alpha: 25.1 [20.8, 31.1]
+      p05: 0.78 [0.74, 0.83]
+      p10: 0.92 [0.89, 0.96]
     venture_gpt_4o:
-      alpha: 43.2 [35.6, 52.9]
-      p05: 0.90 [0.86, 0.93]
-      p10: 0.99 [0.97, 0.99]
+      alpha: 34.6 [28.0, 42.9]
+      p05: 0.85 [0.80, 0.90]
+      p10: 0.97 [0.94, 0.99]
     venture_gpt_4o_mini:
-      alpha: 13.6 [11.8, 15.7]
-      p05: 0.66 [0.64, 0.69]
-      p10: 0.80 [0.76, 0.83]
+      alpha: 10.8 [9.2, 12.9]
+      p05: 0.63 [0.61, 0.66]
+      p10: 0.75 [0.71, 0.78]
     venture_o3_mini:
-      alpha: 35.7 [28.8, 42.8]
-      p05: 0.86 [0.81, 0.89]
-      p10: 0.97 [0.95, 0.99]
+      alpha: 28.5 [22.7, 34.6]
+      p05: 0.81 [0.76, 0.85]
+      p10: 0.95 [0.91, 0.97]
   matched_rq5:
     cells: 36
     dids: 20
     dids_excluding_zero: 0
+    dids_excluding_zero_prior_H: 0
     flags_choice_pattern: 259 of 3,762
     flags_choice_pattern_pct: 6.9%
     flags_position: 40 of 1,520
@@ -483,7 +490,11 @@ rv:
       utility_035: 0.037 [0.010, 0.065], not detected
       utility_065: 0.059 [0.029, 0.090], detected (+)
     sigma_cell: 0.051 [0.005, 0.166]
+    sigma_cell_prior_H: 0.044 [0.004, 0.141]
     supremum_cells: 5
+    widest_did:
+      est: 0.010 [−0.173, 0.336]
+      label: o3-mini × SEU
   n:
     a4_probe_draws: 7
     a4_probes: 24 of 24
@@ -500,7 +511,7 @@ rv:
     fits_x86: 6
     not_detected: 9
     prior_complete: 9 of 9
-    sources: 120
+    sources: 128
     unavailable: 0
   prior:
     changed_total: 2
@@ -550,6 +561,7 @@ rv:
       difference: 0.992 [0.713, 1.277]
       same_sign: <0.001
     rq1_differences_excluding_zero: 7 of 7
+    rq1_differences_excluding_zero_distinct: 6 of 6
     rq1_gpt_4o_mini_minus_gpt_4o:
       difference: 0.526 [0.291, 0.763]
       same_sign: '>0.999'
@@ -570,6 +582,7 @@ rv:
     cells: 18
     dids: 10
     dids_excluding_zero: 0
+    dids_excluding_zero_prior_H: 0
     flags_choice_pattern: 455 of 3,933
     flags_choice_pattern_pct: 11.6%
     flags_position: 61 of 760
@@ -751,6 +764,7 @@ rv:
       utility_035: 0.075 [0.054, 0.097], detected (+)
       utility_065: 0.075 [0.053, 0.097], detected (+)
     sigma_cell: 0.102 [0.012, 0.286]
+    sigma_cell_prior_H: 0.071 [0.007, 0.204]
     sonnet:
       presentation_1_only:
         est: −0.217 [−0.460, 0.022]
@@ -790,7 +804,11 @@ rv:
     stable_observations: 1,296
     stable_per_size: 9
     stable_retention: 25.7%
+    stable_seed: 42
     stable_sigma: 0.152 [0.015, 0.477]
     stable_sign_changed: 5
     stable_unanimous: 30 of 36
     supremum_cells: 0
+    widest_did:
+      est: −0.184 [−0.707, 0.046]
+      label: Sonnet 4.5 thinking × SEU

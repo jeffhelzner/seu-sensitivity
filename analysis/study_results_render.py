@@ -77,6 +77,15 @@ def prob(value):
     return f"{value:.3f}"
 
 
+def choice_prob(value):
+    """Choice probability to two decimals without displaying near-certainty as 1.00."""
+    return ">0.99" if value >= 0.995 else num(value, 2)
+
+
+def choice_interval(value):
+    return f"{choice_prob(value['q50'])} [{choice_prob(value['q05'])}, {choice_prob(value['q95'])}]"
+
+
 def pct(numerator, denominator, digits=1):
     return f"{100 * numerator / denominator:.{digits}f}%"
 
@@ -158,7 +167,8 @@ def pairwise_probability(alpha, gap):
 
 
 def illustration(evidence, group, cell_id):
-    alpha = evidence["ceiling"][group]["cells"][cell_id]["quantiles"]["primary"]["alpha"]
+    """Two-alternative choice probabilities at the size-two sensitivity quantiles (exact: monotone in alpha)."""
+    alpha = evidence["illustration"][group]["alpha_size2"][cell_id]
     return {gap: {quantile: pairwise_probability(alpha[quantile], gap) for quantile in ("q05", "q50", "q95")}
             for gap in GAPS}
 
@@ -291,6 +301,11 @@ def build_values(evidence):
         group_values["dids"] = len(rq3["dids"])
         group_values["dids_excluding_zero"] = sum(row["lower_90"] > 0 or row["upper_90"] < 0 for row in rq3["dids"])
         group_values["max_abs_did"] = num(max(abs(row["median"]) for row in rq3["dids"]))
+        group_values["sigma_cell_prior_H"] = estimate(evidence["prior_rq3"][group]["prior_H"]["sigma_cell"])
+        group_values["dids_excluding_zero_prior_H"] = evidence["prior_rq3"][group]["prior_H"]["dids_excluding_zero"]
+        widest = max(rq3["dids"], key=lambda row: row["upper_90"] - row["lower_90"])
+        group_values["widest_did"] = {"label": f"{ARMS[widest['model']]} × {PROMPT_TITLES[widest['prompt']]}",
+                                      "est": estimate(widest)}
         group_values["mean_menu_size"] = num(fit_row(evidence, group, "primary")["mean_menu_size"], 3)
         cells = evidence["ceiling"][group]["cells"]
         group_values["supremum_cells"] = sum(cell["classification"] == "finite_supremum_at_infinity" for cell in cells.values())
@@ -339,6 +354,7 @@ def build_values(evidence):
         values[pool]["stable_observations"] = count(stable["observations"])
         values[pool]["stable_unanimous"] = f"{stable['unanimous_menus']} of {stable['menus']}"
         values[pool]["stable_retention"] = pct(stable["menus"], retention["menus_total"])
+        values[pool]["stable_seed"] = retention["seed"]
         values[pool]["stable_sigma"] = estimate(stable["sigma_cell"])
         changed = [row for row in stable["comparison"] if row["sign_changed"] or row["decision_changed"]]
         values[pool]["stable_changed"] = f"{len(changed)} of {len(stable['comparison'])}"
@@ -349,6 +365,8 @@ def build_values(evidence):
         "orderings_agree": f"{sum(row['median_sign_agrees'] for row in rq4['orderings'])} of {len(rq4['orderings'])}",
         "rq1_differences_excluding_zero": f"{sum(row['difference']['lower_90'] > 0 or row['difference']['upper_90'] < 0 for row in rq4['rows'] if row['id'].startswith('rq1_'))} of {sum(row['id'].startswith('rq1_') for row in rq4['rows'])}",
         "rq1_sign_disagree": sum(not row["median_sign_agrees"] for row in rq4["rows"] if row["id"].startswith("rq1_")),
+        # Distinct comparisons omit the OpenAI flagship-minus-small row, the sign reversal of GPT-4o-mini − GPT-4o.
+        "rq1_differences_excluding_zero_distinct": f"{sum(row['difference']['lower_90'] > 0 or row['difference']['upper_90'] < 0 for row in rq4['rows'] if row['id'].startswith('rq1_') and row['id'] != 'rq1_openai_flagship_minus_small')} of {sum(row['id'].startswith('rq1_') and row['id'] != 'rq1_openai_flagship_minus_small' for row in rq4['rows'])}",
         "combinations": count(rq4["combination"]["combination_count"]),
         **{f"{variant}_orderings_agree": f"{value['orderings_agree']} of {value['orderings']}"
            for variant, value in evidence["prior_rq4"].items()},
@@ -361,11 +379,10 @@ def build_values(evidence):
         for model in MODELS:
             cell_id = f"{model.replace('-', '_')}_neutral_{pool}"
             probabilities = illustration(evidence, pool, cell_id)
-            alpha = evidence["ceiling"][pool]["cells"][cell_id]["quantiles"]["primary"]["alpha"]
+            alpha = evidence["illustration"][pool]["alpha_size2"][cell_id]
             illustration_values[f"{pool}_{model.replace('-', '_')}"] = {
                 "alpha": f"{num(alpha['q50'], 1)} [{num(alpha['q05'], 1)}, {num(alpha['q95'], 1)}]",
-                **{f"p{int(round(gap * 100)):02d}": f"{num(value['q50'], 2)} [{num(value['q05'], 2)}, {num(value['q95'], 2)}]"
-                   for gap, value in probabilities.items()}}
+                **{f"p{int(round(gap * 100)):02d}": choice_interval(value) for gap, value in probabilities.items()}}
     values["illus"] = illustration_values
     values["a6"] = {group: {"sign_reversals": sum(row["sign_reversal"] for row in evidence["assessment_scale"][group]["rows"]),
                             "zero_exclusion_changed": sum(row["zero_exclusion_changed"]
@@ -511,16 +528,16 @@ def include_illustration(evidence):
             cell_id = f"{model.replace('-', '_')}_neutral_{pool}"
             values = illustration(evidence, pool, cell_id)
             for gap in GAPS:
-                value = values[gap]
-                row.append(f"{num(value['q50'], 2)} [{num(value['q05'], 2)}, {num(value['q95'], 2)}]")
+                row.append(choice_interval(values[gap]))
         rows.append(row)
     header = ["Arm"] + [f"{GROUP_TITLES[pool]}, Δη = {gap:.2f}" for pool in POOLS for gap in GAPS]
     return table(header, rows,
-                 "Illustration only (no decision): implied probability of choosing the higher of two alternatives whose "
-                 "assessed expected utilities differ by Δη, at each arm's neutral-prompt cell sensitivity and the "
-                 "pool's mean retained menu size. Posterior median and central 90% interval; because the probability "
-                 "is monotone in α for fixed Δη these are exact transformations of the α quantiles. Under the softmax "
-                 "model this pairwise probability holds within any menu of that size.",
+                 "Illustration only (no decision): implied probability of choosing the better alternative in a "
+                 "two-alternative menu whose assessed expected utilities differ by Δη, under each arm's neutral "
+                 "instruction. Sensitivity at menu size two is computed in every posterior draw from the cell log "
+                 "sensitivity and the size slope, log α₂ = ℓ + γ_size(2 − s̄), where s̄ is the pool's mean retained "
+                 "menu size. Posterior median and central 90% interval; because the probability is monotone in α₂ "
+                 "for fixed Δη, these are exact transformations of the α₂ quantiles.",
                  "tbl-illustration", left_right(1, 4))
 
 
@@ -560,12 +577,21 @@ def include_companions(evidence):
 
 
 def include_rq3(evidence):
-    rows = [[GROUP_TITLES[group], estimate(evidence["rq3"][group]["sigma_cell"]), len(evidence["rq3"][group]["dids"]),
-             sum(row["lower_90"] > 0 or row["upper_90"] < 0 for row in evidence["rq3"][group]["dids"]),
-             num(max(abs(row["median"]) for row in evidence["rq3"][group]["dids"]))] for group in GROUPS]
-    text = table(["Group", "σ_cell", "Difference-in-differences", "Intervals excluding 0", "Largest |median|"], rows,
-                 "Residual cell heterogeneity and model-by-prompt differences-in-differences (each arm and non-neutral "
-                 "prompt relative to GPT-4o and neutral). Descriptive.", "tbl-rq3", left_right(1, 4))
+    rows = []
+    for group in GROUPS:
+        rows.append([GROUP_TITLES[group], "Primary", estimate(evidence["rq3"][group]["sigma_cell"]),
+                     len(evidence["rq3"][group]["dids"]),
+                     sum(row["lower_90"] > 0 or row["upper_90"] < 0 for row in evidence["rq3"][group]["dids"]),
+                     num(max(abs(row["median"]) for row in evidence["rq3"][group]["dids"]))])
+        for variant in ("prior_L", "prior_H", "prior_S"):
+            value = evidence["prior_rq3"][group][variant]
+            rows.append([GROUP_TITLES[group], VARIANT_TITLES[variant], estimate(value["sigma_cell"]), value["dids"],
+                         value["dids_excluding_zero"], num(value["max_abs_did_median"])])
+    text = table(["Group", "Prior", "σ_cell", "Difference-in-differences", "Intervals excluding 0", "Largest |median|"],
+                 rows, "Residual cell heterogeneity and model-by-prompt differences-in-differences (each arm and "
+                 "non-neutral prompt relative to GPT-4o and neutral) under the primary and alternative priors. Prior H "
+                 "doubles the prior scales of the coefficients and of σ_cell. Descriptive.", "tbl-rq3",
+                 left_right(2, 4))
     did_rows = []
     for group in GROUPS:
         for row in evidence["rq3"][group]["dids"]:

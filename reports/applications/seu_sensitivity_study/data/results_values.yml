@@ -101,8 +101,8 @@ rv:
     rq1_anthropic_flagship_minus_small:
       dec: detected (+)
       est: 0.897 [0.740, 1.052]
-      pneg: '0.000'
-      ppos: '1.000'
+      pneg: <0.001
+      ppos: '>0.999'
       presentation_1_only: 1.002 [0.778, 1.233], detected (+)
       presentation_2_only: 0.771 [0.560, 0.979], detected (+)
       prior_H: 0.903 [0.747, 1.061], detected (+)
@@ -117,8 +117,8 @@ rv:
     rq1_claude_haiku_4_5_minus_gpt_4o:
       dec: detected (−)
       est: −0.736 [−0.879, −0.595]
-      pneg: '1.000'
-      ppos: '0.000'
+      pneg: '>0.999'
+      ppos: <0.001
       presentation_1_only: −0.690 [−0.883, −0.501], detected (−)
       presentation_2_only: −0.738 [−0.941, −0.540], detected (−)
       prior_H: −0.746 [−0.894, −0.595], detected (−)
@@ -149,8 +149,8 @@ rv:
     rq1_claude_sonnet_4_5_thinking_minus_gpt_4o:
       dec: detected (+)
       est: 0.582 [0.379, 0.784]
-      pneg: '0.000'
-      ppos: '1.000'
+      pneg: <0.001
+      ppos: '>0.999'
       presentation_1_only: 0.471 [0.209, 0.733], detected (+)
       presentation_2_only: 0.752 [0.446, 1.057], detected (+)
       prior_H: 0.600 [0.389, 0.814], detected (+)
@@ -165,8 +165,8 @@ rv:
     rq1_gpt_4o_mini_minus_gpt_4o:
       dec: detected (−)
       est: −0.671 [−0.817, −0.527]
-      pneg: '1.000'
-      ppos: '0.000'
+      pneg: '>0.999'
+      ppos: <0.001
       presentation_1_only: −0.591 [−0.784, −0.398], detected (−)
       presentation_2_only: −0.721 [−0.925, −0.522], detected (−)
       prior_H: −0.681 [−0.830, −0.531], detected (−)
@@ -181,8 +181,8 @@ rv:
     rq1_o3_mini_minus_gpt_4o:
       dec: detected (+)
       est: 0.477 [0.287, 0.669]
-      pneg: '0.000'
-      ppos: '1.000'
+      pneg: <0.001
+      ppos: '>0.999'
       presentation_1_only: 0.485 [0.228, 0.737], detected (+)
       presentation_2_only: 0.441 [0.180, 0.706], detected (+)
       prior_H: 0.486 [0.287, 0.686], detected (+)
@@ -197,8 +197,8 @@ rv:
     rq1_openai_flagship_minus_small:
       dec: detected (+)
       est: 0.671 [0.527, 0.817]
-      pneg: '0.000'
-      ppos: '1.000'
+      pneg: <0.001
+      ppos: '>0.999'
       presentation_1_only: 0.591 [0.398, 0.784], detected (+)
       presentation_2_only: 0.721 [0.522, 0.925], detected (+)
       prior_H: 0.681 [0.531, 0.830], detected (+)
@@ -245,8 +245,8 @@ rv:
     rq6_gamma_size:
       dec: detected (+)
       est: 0.065 [0.044, 0.087]
-      pneg: '0.000'
-      ppos: '1.000'
+      pneg: <0.001
+      ppos: '>0.999'
       presentation_1_only: 0.076 [0.046, 0.106], detected (+)
       presentation_2_only: 0.049 [0.018, 0.080], detected (+)
       prior_H: 0.066 [0.045, 0.087], detected (+)
@@ -265,7 +265,7 @@ rv:
         ratio: 1.17 [0.87, 1.57]
       presentation_2_only:
         est: 0.720 [0.405, 1.037]
-        pneg: '0.000'
+        pneg: <0.001
         ratio: 2.06 [1.50, 2.82]
       primary:
         est: 0.424 [0.206, 0.637]
@@ -273,11 +273,11 @@ rv:
         ratio: 1.53 [1.23, 1.89]
       prior_H:
         est: 0.443 [0.224, 0.657]
-        pneg: '0.000'
+        pneg: <0.001
         ratio: 1.56 [1.25, 1.93]
       prior_L:
         est: 0.423 [0.210, 0.637]
-        pneg: '0.000'
+        pneg: <0.001
         ratio: 1.53 [1.23, 1.89]
       prior_S:
         est: 0.423 [0.209, 0.637]
@@ -285,7 +285,7 @@ rv:
         ratio: 1.53 [1.23, 1.89]
       utility_035:
         est: 0.487 [0.271, 0.704]
-        pneg: '0.000'
+        pneg: <0.001
         ratio: 1.63 [1.31, 2.02]
       utility_065:
         est: 0.389 [0.182, 0.598]
@@ -388,8 +388,8 @@ rv:
     rq5_claude_haiku_4_5_hiring_minus_procurement:
       dec: detected (+)
       est: 1.308 [1.085, 1.542]
-      pneg: '0.000'
-      ppos: '1.000'
+      pneg: <0.001
+      ppos: '>0.999'
       presentation_1_only: 1.272 [0.975, 1.588], detected (+)
       presentation_2_only: 1.195 [0.887, 1.514], detected (+)
       prior_H: 1.397 [1.158, 1.646], detected (+)
@@ -444,8 +444,8 @@ rv:
     rq5_gpt_4o_mini_hiring_minus_procurement:
       dec: detected (+)
       est: 0.550 [0.357, 0.750]
-      pneg: '0.000'
-      ppos: '1.000'
+      pneg: <0.001
+      ppos: '>0.999'
       presentation_1_only: 0.519 [0.265, 0.778], detected (+)
       presentation_2_only: 0.530 [0.243, 0.820], detected (+)
       prior_H: 0.584 [0.383, 0.782], detected (+)
@@ -490,6 +490,7 @@ rv:
     available: 26
     decisions: 26
     detected: 17
+    detected_distinct: 15
     detected_hiring: 7 of 10
     detected_matched_rq5: 3 of 6
     detected_venture: 7 of 10
@@ -538,26 +539,26 @@ rv:
     prior_S_orderings_agree: 10 of 15
     rq1_anthropic_flagship_minus_small:
       difference: −0.300 [−0.518, −0.082]
-      same_sign: '1.000'
+      same_sign: '>0.999'
     rq1_claude_haiku_4_5_minus_gpt_4o:
       difference: 0.787 [0.560, 1.016]
-      same_sign: '1.000'
+      same_sign: '>0.999'
     rq1_claude_sonnet_4_5_minus_gpt_4o:
       difference: 0.486 [0.220, 0.756]
       same_sign: '0.073'
     rq1_claude_sonnet_4_5_thinking_minus_gpt_4o:
       difference: 0.992 [0.713, 1.277]
-      same_sign: '0.000'
+      same_sign: <0.001
     rq1_differences_excluding_zero: 7 of 7
     rq1_gpt_4o_mini_minus_gpt_4o:
       difference: 0.526 [0.291, 0.763]
-      same_sign: '1.000'
+      same_sign: '>0.999'
     rq1_o3_mini_minus_gpt_4o:
       difference: 0.630 [0.351, 0.914]
       same_sign: '0.109'
     rq1_openai_flagship_minus_small:
       difference: −0.526 [−0.763, −0.291]
-      same_sign: '1.000'
+      same_sign: '>0.999'
     rq1_sign_disagree: 3
     rq2_deliberative_minus_neutral:
       difference: −0.054 [−0.211, 0.107]
@@ -593,8 +594,8 @@ rv:
     rq1_anthropic_flagship_minus_small:
       dec: detected (+)
       est: 1.197 [1.045, 1.349]
-      pneg: '0.000'
-      ppos: '1.000'
+      pneg: <0.001
+      ppos: '>0.999'
       presentation_1_only: 1.290 [1.078, 1.506], detected (+)
       presentation_2_only: 1.084 [0.873, 1.299], detected (+)
       prior_H: 1.203 [1.052, 1.353], detected (+)
@@ -609,8 +610,8 @@ rv:
     rq1_claude_haiku_4_5_minus_gpt_4o:
       dec: detected (−)
       est: −1.524 [−1.703, −1.350]
-      pneg: '1.000'
-      ppos: '0.000'
+      pneg: '>0.999'
+      ppos: <0.001
       presentation_1_only: −1.582 [−1.846, −1.341], detected (−)
       presentation_2_only: −1.272 [−1.501, −1.050], detected (−)
       prior_H: −1.610 [−1.790, −1.432], detected (−)
@@ -641,8 +642,8 @@ rv:
     rq1_claude_sonnet_4_5_thinking_minus_gpt_4o:
       dec: detected (−)
       est: −0.410 [−0.606, −0.220]
-      pneg: '1.000'
-      ppos: '0.000'
+      pneg: '>0.999'
+      ppos: <0.001
       presentation_1_only: −0.508 [−0.790, −0.245], detected (−)
       presentation_2_only: −0.081 [−0.340, 0.176], not detected
       prior_H: −0.493 [−0.694, −0.294], detected (−)
@@ -657,8 +658,8 @@ rv:
     rq1_gpt_4o_mini_minus_gpt_4o:
       dec: detected (−)
       est: −1.196 [−1.385, −1.016]
-      pneg: '1.000'
-      ppos: '0.000'
+      pneg: '>0.999'
+      ppos: <0.001
       presentation_1_only: −1.221 [−1.498, −0.969], detected (−)
       presentation_2_only: −0.981 [−1.222, −0.743], detected (−)
       prior_H: −1.284 [−1.474, −1.096], detected (−)
@@ -689,8 +690,8 @@ rv:
     rq1_openai_flagship_minus_small:
       dec: detected (+)
       est: 1.196 [1.016, 1.385]
-      pneg: '0.000'
-      ppos: '1.000'
+      pneg: <0.001
+      ppos: '>0.999'
       presentation_1_only: 1.221 [0.969, 1.498], detected (+)
       presentation_2_only: 0.981 [0.743, 1.222], detected (+)
       prior_H: 1.284 [1.096, 1.474], detected (+)
@@ -737,8 +738,8 @@ rv:
     rq6_gamma_size:
       dec: detected (+)
       est: 0.075 [0.053, 0.097]
-      pneg: '0.000'
-      ppos: '1.000'
+      pneg: <0.001
+      ppos: '>0.999'
       presentation_1_only: 0.091 [0.060, 0.123], detected (+)
       presentation_2_only: 0.062 [0.033, 0.092], detected (+)
       prior_H: 0.076 [0.054, 0.098], detected (+)

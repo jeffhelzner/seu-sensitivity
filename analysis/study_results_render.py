@@ -66,6 +66,17 @@ def ratio(row, digits=2):
     return f"{num(math.exp(row['median']), digits)} {interval(row, digits, math.exp)}"
 
 
+def prob(value):
+    """Posterior probability to three decimals, without implying certainty from Monte Carlo rounding."""
+    if value is None:
+        return "—"
+    if value < 0.0005:
+        return "<0.001"
+    if value >= 0.9995:
+        return ">0.999"
+    return f"{value:.3f}"
+
+
 def pct(numerator, denominator, digits=1):
     return f"{100 * numerator / denominator:.{digits}f}%"
 
@@ -188,6 +199,10 @@ def build_values(evidence):
         "distinct": multiplicity["distinct_primary_decisions_up_to_sign"],
         "detected": sum(counts.values()),
         "not_detected": multiplicity["primary_decision_count"] - sum(counts.values()),
+        # The OpenAI flagship-minus-small rows restate the GPT-4o-mini rows with the sign reversed.
+        "detected_distinct": sum(counts.values()) - sum(row["decision"] != "not_detected" for pool in POOLS
+                                                        for row in evidence["decisions"][pool]
+                                                        if row["id"] == "rq1_openai_flagship_minus_small"),
         **{f"detected_{group}": f"{counts[group]} of {len(primary_rows(evidence, group))}" for group in GROUPS},
         "fits": len(evidence["fits"]),
         "fits_x86": sum(row["machine"] == "x86_64" for row in evidence["fits"]),
@@ -254,7 +269,7 @@ def build_values(evidence):
         for identifier, row in index[group].items():
             entry = {"est": estimate(row), "ratio": ratio(row, 3 if identifier == "rq6_gamma_size" else 2),
                      "dec": decision(row["decision"]),
-                     "pneg": num(row.get("probability_negative"), 3), "ppos": num(row.get("probability_positive"), 3)}
+                     "pneg": prob(row.get("probability_negative")), "ppos": prob(row.get("probability_positive"))}
             if "contributing_cells" in row:
                 entry["rep"] = f"{len(row['repetition_flagged_cells'])} of {row['contributing_cells']}"
             for variant in ("presentation_1_only", "presentation_2_only"):
@@ -315,7 +330,7 @@ def build_values(evidence):
     for pool in POOLS:
         sonnet = evidence["sonnet"][pool]
         values[pool]["sonnet"] = {variant: {"est": estimate(value), "ratio": ratio(value),
-                                            "pneg": num(value["probability_negative"], 3)}
+                                            "pneg": prob(value["probability_negative"])}
                                   for variant, value in sonnet.items()}
         stable = evidence["stable"]["pools"][pool]
         retention = stable["retention"]
@@ -340,7 +355,7 @@ def build_values(evidence):
     }
     for row in rq4["rows"]:
         values["rq4"][row["id"]] = {"difference": estimate(row["difference"]),
-                                    "same_sign": num(row["probability_same_sign"], 3)}
+                                    "same_sign": prob(row["probability_same_sign"])}
     illustration_values = {}
     for pool in POOLS:
         for model in MODELS:
@@ -521,7 +536,7 @@ def include_decisions(evidence, group):
         else:
             qualifier = f"0 of {row['contributing_cells']}"
         rows.append([rq, contrast_label(row["id"]) + (" (sensitivity estimate only)" if slope and group == "matched_rq5" else ""),
-                     estimate(row), ratio(row, 3 if slope else 2), num(row.get("probability_positive"), 3),
+                     estimate(row), ratio(row, 3 if slope else 2), prob(row.get("probability_positive")),
                      decision(row["decision"]) if not (slope and group == "matched_rq5")
                      else f"no decision (rule label: {decision(row['decision'])})",
                      qualifier])
@@ -555,7 +570,7 @@ def include_rq3(evidence):
     for group in GROUPS:
         for row in evidence["rq3"][group]["dids"]:
             did_rows.append([GROUP_TITLES[group], ARMS[row["model"]], PROMPT_TITLES[row["prompt"]],
-                             row.get("task", "—") if group == "matched_rq5" else "—", estimate(row)])
+                             {"procurement": "Procurement", "hiring": "Hiring"}[row["task"]] if group == "matched_rq5" else "—", estimate(row)])
     text += "\n" + table(["Group", "Arm", "Prompt", "Task", "Difference-in-differences"], did_rows,
                          "All model-by-prompt differences-in-differences of realized log sensitivity.", "tbl-rq3-dids",
                          left_right(4, 1))
@@ -564,14 +579,14 @@ def include_rq3(evidence):
 
 def include_rq4(evidence):
     rows = [[contrast_label(row["id"]), estimate(row["venture"]), estimate(row["hiring"]), estimate(row["difference"]),
-             num(row["probability_same_sign"], 3), "yes" if row["median_sign_agrees"] else "no"]
+             prob(row["probability_same_sign"]), "yes" if row["median_sign_agrees"] else "no"]
             for row in evidence["rq4"]["rows"]]
     text = table(["Contrast", "Venture", "Hiring", "Hiring − venture", "P(same sign)", "Median signs agree"], rows,
                  "RQ4: realized primary contrasts compared across the two independently fitted pools (descriptive).",
                  "tbl-rq4", left_right(1, 5))
     order_rows = [[f"{ARMS[row['first']]} vs {ARMS[row['second']]}", estimate(row["venture"]),
-                   num(row["venture"]["probability_first_greater"], 3), estimate(row["hiring"]),
-                   num(row["hiring"]["probability_first_greater"], 3), num(row["probability_same_sign"], 3),
+                   prob(row["venture"]["probability_first_greater"]), estimate(row["hiring"]),
+                   prob(row["hiring"]["probability_first_greater"]), prob(row["probability_same_sign"]),
                    "yes" if row["median_sign_agrees"] else "no"] for row in evidence["rq4"]["orderings"]]
     text += "\n" + table(["Pair (first − second)", "Venture", "P(first > second)", "Hiring", "P(first > second)",
                           "P(same sign)", "Agree"], order_rows,
@@ -587,7 +602,7 @@ def include_sonnet(evidence):
             value = evidence["sonnet"][pool][variant]
             position = "above 0" if value["lower_90"] > 0 else "below 0" if value["upper_90"] < 0 else "includes 0"
             rows.append([GROUP_TITLES[pool], VARIANT_TITLES[variant], estimate(value), ratio(value),
-                         num(value["probability_negative"], 3), position])
+                         prob(value["probability_negative"]), position])
     return table(["Pool", "Fit", "Log contrast", "Geometric-mean ratio", "P(<0)", "90% interval"], rows,
                  "Amendment 9: Sonnet 4.5 thinking minus Sonnet 4.5, averaged over prompts with fixed one-third "
                  "weights, for every primary-pool fit variant. Descriptive; no ROPE or decision applies.",
@@ -926,8 +941,9 @@ def plot_figures(inputs, directory=FIGURES):
             y = len(rows) - 1 - position
             filled = row["decision"] != "not_detected"
             sensitivity_only = group == "matched_rq5" and row["id"] == "rq6_gamma_size"
-            axis.plot([math.exp(row["lower_90"]), math.exp(row["upper_90"])], [y, y], color=colors[group], linewidth=1.4)
-            axis.plot(math.exp(row["median"]), y, "o", color=colors[group], markersize=4.5,
+            axis.plot([math.exp(row["lower_90"]), math.exp(row["upper_90"])], [y, y], color=colors[group], linewidth=1.4,
+                      linestyle="--" if sensitivity_only else "-")
+            axis.plot(math.exp(row["median"]), y, "D" if sensitivity_only else "o", color=colors[group], markersize=4.5,
                       markerfacecolor=colors[group] if filled and not sensitivity_only else "white")
             label = contrast_label(row["id"]) if row["id"] != "rq6_gamma_size" else "Size slope"
             if len(groups) > 1:
@@ -941,8 +957,10 @@ def plot_figures(inputs, directory=FIGURES):
     axes[-1].set_xlabel("Sensitivity ratio (log axis); grey band: ROPE")
     legend = [Line2D([], [], marker="o", color=colors[g], linestyle="", label=GROUP_TITLES[g]) for g in colors]
     legend.append(Line2D([], [], marker="o", color="0.3", markerfacecolor="white", linestyle="",
-                         label="open: not detected / not a decision"))
-    figure.legend(handles=legend, loc="upper center", ncol=4, frameon=False, bbox_to_anchor=(0.55, 1.02))
+                         label="open circle: not detected"))
+    legend.append(Line2D([], [], marker="D", color="0.3", markerfacecolor="white", linestyle="--",
+                         label="open diamond, dashed: sensitivity estimate only (no decision)"))
+    figure.legend(handles=legend, loc="upper center", ncol=3, frameon=False, bbox_to_anchor=(0.55, 1.04))
     figure.tight_layout(rect=(0, 0, 1, 0.98))
     save(figure, FIGURE_NAMES[0])
 

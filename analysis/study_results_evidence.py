@@ -51,6 +51,8 @@ SLICE_CELLS = ("gpt_4o_neutral_hiring", "gpt_4o_seu_maximizing_hiring", "gpt_4o_
                "o3_mini_seu_maximizing_hiring", "claude_sonnet_4_5_thinking_deliberative_hiring",
                "gpt_4o_neutral_venture", "claude_haiku_4_5_neutral_hiring", "claude_haiku_4_5_neutral_venture")
 SUMMARY_FIELDS = ("median", "lower_90", "upper_90", "mean")
+# The matched fit stores procurement rows under the venture pool ID.
+TASKS = {"venture": "procurement", "hiring": "hiring"}
 
 
 def digest(path: Path) -> str:
@@ -450,7 +452,7 @@ def extract(sources=None):
         rq3[group] = {"sigma_cell": pick(value["sigma_cell"]),
                       "residuals": {row["cell_id"]: pick(row) for row in value["cell_residuals"]},
                       "dids": [{"id": row["contrast_id"], "model": row["model"], "prompt": row["prompt"],
-                                **({"task": row["task"]} if "task" in row else {}), **pick(row)}
+                                "task": TASKS[row["pool_id"]] if group == "matched_rq5" else group, **pick(row)}
                                for row in value["model_by_prompt_dids"]]}
         scale_section = section["primary"]["assessment_scale"]
         scale[group] = {"rq6_slope_unchanged": scale_section["rq6"].get("slope_unchanged"),

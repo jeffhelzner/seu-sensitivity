@@ -28156,6 +28156,7 @@
      "median": 0.06275779676987167,
      "model": "gpt-4o-mini",
      "prompt": "seu_maximizing",
+     "task": "hiring",
      "upper_90": 0.38801335807819504
     },
     {
@@ -28165,6 +28166,7 @@
      "median": 0.012442743898948326,
      "model": "gpt-4o-mini",
      "prompt": "deliberative",
+     "task": "hiring",
      "upper_90": 0.2440633101232815
     },
     {
@@ -28174,6 +28176,7 @@
      "median": 0.0923454144160476,
      "model": "o3-mini",
      "prompt": "seu_maximizing",
+     "task": "hiring",
      "upper_90": 0.5915910511691558
     },
     {
@@ -28183,6 +28186,7 @@
      "median": -0.0007462826427524096,
      "model": "o3-mini",
      "prompt": "deliberative",
+     "task": "hiring",
      "upper_90": 0.22223574313871985
     },
     {
@@ -28192,6 +28196,7 @@
      "median": 0.0030533625818440326,
      "model": "claude-sonnet-4-5",
      "prompt": "seu_maximizing",
+     "task": "hiring",
      "upper_90": 0.2421883939156313
     },
     {
@@ -28201,6 +28206,7 @@
      "median": -0.015150771084857042,
      "model": "claude-sonnet-4-5",
      "prompt": "deliberative",
+     "task": "hiring",
      "upper_90": 0.1686252594308785
     },
     {
@@ -28210,6 +28216,7 @@
      "median": 0.02693885100902706,
      "model": "claude-haiku-4-5",
      "prompt": "seu_maximizing",
+     "task": "hiring",
      "upper_90": 0.30914454301202043
     },
     {
@@ -28219,6 +28226,7 @@
      "median": -0.01616694911790153,
      "model": "claude-haiku-4-5",
      "prompt": "deliberative",
+     "task": "hiring",
      "upper_90": 0.15145085300243089
     },
     {
@@ -28228,6 +28236,7 @@
      "median": 0.016693110081667354,
      "model": "claude-sonnet-4-5-thinking",
      "prompt": "seu_maximizing",
+     "task": "hiring",
      "upper_90": 0.30765999723897114
     },
     {
@@ -28237,6 +28246,7 @@
      "median": 0.024280146718619562,
      "model": "claude-sonnet-4-5-thinking",
      "prompt": "deliberative",
+     "task": "hiring",
      "upper_90": 0.3629318978025437
     }
    ],
@@ -28366,6 +28376,7 @@
      "median": 0.006093021529598435,
      "model": "gpt-4o-mini",
      "prompt": "seu_maximizing",
+     "task": "hiring",
      "upper_90": 0.27136812811825306
     },
     {
@@ -28375,6 +28386,7 @@
      "median": 0.0005757049845713305,
      "model": "gpt-4o-mini",
      "prompt": "deliberative",
+     "task": "hiring",
      "upper_90": 0.23406540219704589
     },
     {
@@ -28384,6 +28396,7 @@
      "median": 0.010117965174168332,
      "model": "o3-mini",
      "prompt": "seu_maximizing",
+     "task": "hiring",
      "upper_90": 0.3357566735512166
     },
     {
@@ -28393,6 +28406,7 @@
      "median": 0.0036025836171729875,
      "model": "o3-mini",
      "prompt": "deliberative",
+     "task": "hiring",
      "upper_90": 0.27952519890272454
     },
     {
@@ -28402,6 +28416,7 @@
      "median": -0.003715907484194876,
      "model": "claude-sonnet-4-5",
      "prompt": "seu_maximizing",
+     "task": "hiring",
      "upper_90": 0.20231980565145238
     },
     {
@@ -28411,6 +28426,7 @@
      "median": -0.0005818248413827344,
      "model": "claude-sonnet-4-5",
      "prompt": "deliberative",
+     "task": "hiring",
      "upper_90": 0.22270426882261987
     },
     {
@@ -28420,6 +28436,7 @@
      "median": -0.0016870392007582074,
      "model": "claude-haiku-4-5",
      "prompt": "seu_maximizing",
+     "task": "hiring",
      "upper_90": 0.21802834248758915
     },
     {
@@ -28429,6 +28446,7 @@
      "median": -0.0010798236328365817,
      "model": "claude-haiku-4-5",
      "prompt": "deliberative",
+     "task": "hiring",
      "upper_90": 0.2169144165575892
     },
     {
@@ -28438,6 +28456,7 @@
      "median": -0.00119402239224258,
      "model": "claude-sonnet-4-5-thinking",
      "prompt": "seu_maximizing",
+     "task": "hiring",
      "upper_90": 0.23002977983239384
     },
     {
@@ -28447,6 +28466,7 @@
      "median": 0.0059762152298532,
      "model": "claude-sonnet-4-5-thinking",
      "prompt": "deliberative",
+     "task": "hiring",
      "upper_90": 0.3051730957265571
     },
     {
@@ -28456,6 +28476,7 @@
      "median": -0.007005804419876796,
      "model": "gpt-4o-mini",
      "prompt": "seu_maximizing",
+     "task": "procurement",
      "upper_90": 0.17938981744382163
     },
     {
@@ -28465,6 +28486,7 @@
      "median": 0.0001527832261951079,
      "model": "gpt-4o-mini",
      "prompt": "deliberative",
+     "task": "procurement",
      "upper_90": 0.22273946504274114
     },
     {
@@ -28474,6 +28496,7 @@
      "median": -0.0012149031377345675,
      "model": "o3-mini",
      "prompt": "seu_maximizing",
+     "task": "procurement",
      "upper_90": 0.22997473001303584
     },
     {
@@ -28483,6 +28506,7 @@
      "median": 0.001690899089792695,
      "model": "o3-mini",
      "prompt": "deliberative",
+     "task": "procurement",
      "upper_90": 0.26275886325653247
     },
     {
@@ -28492,6 +28516,7 @@
      "median": 0.0009026870998035247,
      "model": "claude-sonnet-4-5",
      "prompt": "seu_maximizing",
+     "task": "procurement",
      "upper_90": 0.24882773207812572
     },
     {
@@ -28501,6 +28526,7 @@
      "median": 0.0036719792442846534,
      "model": "claude-sonnet-4-5",
      "prompt": "deliberative",
+     "task": "procurement",
      "upper_90": 0.2717015745234067
     },
     {
@@ -28510,6 +28536,7 @@
      "median": -0.009409747763462829,
      "model": "claude-haiku-4-5",
      "prompt": "seu_maximizing",
+     "task": "procurement",
      "upper_90": 0.16841264287276783
     },
     {
@@ -28519,6 +28546,7 @@
      "median": -0.011712005288005808,
      "model": "claude-haiku-4-5",
      "prompt": "deliberative",
+     "task": "procurement",
      "upper_90": 0.15893342408855904
     },
     {
@@ -28528,6 +28556,7 @@
      "median": -0.010566497418974296,
      "model": "claude-sonnet-4-5-thinking",
      "prompt": "seu_maximizing",
+     "task": "procurement",
      "upper_90": 0.16665992950112749
     },
     {
@@ -28537,6 +28566,7 @@
      "median": -0.00026779584388882333,
      "model": "claude-sonnet-4-5-thinking",
      "prompt": "deliberative",
+     "task": "procurement",
      "upper_90": 0.2299814226846762
     }
    ],
@@ -28774,6 +28804,7 @@
      "median": -0.05352424977437713,
      "model": "gpt-4o-mini",
      "prompt": "seu_maximizing",
+     "task": "venture",
      "upper_90": 0.16963021757250316
     },
     {
@@ -28783,6 +28814,7 @@
      "median": -0.014373415304992991,
      "model": "gpt-4o-mini",
      "prompt": "deliberative",
+     "task": "venture",
      "upper_90": 0.24438459906460192
     },
     {
@@ -28792,6 +28824,7 @@
      "median": 0.026837267300404644,
      "model": "o3-mini",
      "prompt": "seu_maximizing",
+     "task": "venture",
      "upper_90": 0.3767507400950522
     },
     {
@@ -28801,6 +28834,7 @@
      "median": 0.05416957223716458,
      "model": "o3-mini",
      "prompt": "deliberative",
+     "task": "venture",
      "upper_90": 0.4384897787481911
     },
     {
@@ -28810,6 +28844,7 @@
      "median": -0.012969699394377905,
      "model": "claude-sonnet-4-5",
      "prompt": "seu_maximizing",
+     "task": "venture",
      "upper_90": 0.24858550588344794
     },
     {
@@ -28819,6 +28854,7 @@
      "median": -0.004879397932451562,
      "model": "claude-sonnet-4-5",
      "prompt": "deliberative",
+     "task": "venture",
      "upper_90": 0.2714453883945436
     },
     {
@@ -28828,6 +28864,7 @@
      "median": -0.063436884490006,
      "model": "claude-haiku-4-5",
      "prompt": "seu_maximizing",
+     "task": "venture",
      "upper_90": 0.14769050806334172
     },
     {
@@ -28837,6 +28874,7 @@
      "median": -0.041710433260083515,
      "model": "claude-haiku-4-5",
      "prompt": "deliberative",
+     "task": "venture",
      "upper_90": 0.17892462511936164
     },
     {
@@ -28846,6 +28884,7 @@
      "median": -0.18404606773917534,
      "model": "claude-sonnet-4-5-thinking",
      "prompt": "seu_maximizing",
+     "task": "venture",
      "upper_90": 0.04592381897640568
     },
     {
@@ -28855,6 +28894,7 @@
      "median": -0.026469631622851614,
      "model": "claude-sonnet-4-5-thinking",
      "prompt": "deliberative",
+     "task": "venture",
      "upper_90": 0.22091736080501456
     }
    ],

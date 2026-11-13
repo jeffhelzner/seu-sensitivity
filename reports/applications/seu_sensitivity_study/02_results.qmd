@@ -2,7 +2,7 @@
 title: "SEU Sensitivity Study: Results"
 subtitle: "Assessment-Conditioned Conformity of Six Language-Model Arms Across Instructions, Domains, Tasks, and Menu Sizes"
 description: "Complete results of the preregistered assessment-anchored SEU sensitivity study: collection, fits, all 26 named primary decisions, descriptive analyses, sensitivity analyses, model checks, and their qualifications."
-date: 2026-11-04
+date: 2026-11-12
 shift-heading-level-by: -1
 crossref:
   chapters: false
@@ -17,22 +17,29 @@ execute:
 ---
 
 ::: {.callout-warning title="Draft for review"}
-This is review draft 1 of the results report, prepared November 4, 2026. It has not yet been reviewed by the author or an independent reviewer. Where its wording differs from the [preregistration and its amendments](../../../applications/seu_sensitivity_study/PREREGISTRATION.md), the preregistration controls.
+This is review draft 2 of the results report (November 12, 2026). It incorporates the author's first-round comments and has not yet been independently reviewed. Where its wording differs from the [preregistration and its amendments](../../../applications/seu_sensitivity_study/PREREGISTRATION.md), the preregistration controls.
 :::
 
 ## Purpose and Scope {#sec-purpose}
 
 This report presents the results of the SEU sensitivity study, whose motivation, design, and analysis plan are described in the companion [design report](01_study_design.qmd). The study asks how closely the choices of six language-model configurations ("arms") conform to subjective expected utility (SEU) maximization, judged against each arm's *own* previously stated probability assessments, and how that conformity changes with the choice instruction, the decision domain, a matched task context, and the number of alternatives on the menu.
 
-The intended readers are behavioral scientists, data scientists, and AI safety researchers who want enough detail to judge what was done and why, not only what was found. The report is therefore deliberately more explicit than a journal article. It restates the measurement model, the estimands, and the decision rule, reports every member of the preregistered decision family rather than a selection, and places each result next to the analyses that qualify it. Readers who want the full rationale for a design choice will find it in the design report; this report cross-references rather than repeats that material.
+The intended readers are behavioral scientists, data scientists, AI safety researchers, and philosophers, including experimental philosophers, interested in expected-utility maximization as a normative standard. All of them want enough detail to judge what was done and why, not only what was found. The report is therefore deliberately more explicit than a journal article. It restates the measurement model, the estimands, and the decision rule, reports every member of the preregistered decision family rather than a selection, and places each result next to the analyses that qualify it. Readers who want the full rationale for a design choice will find it in the design report; this report cross-references rather than repeats that material.
 
 Everything numerical in this report is generated. Tables and the numbers quoted in the text are produced by an evidence exporter from the saved analysis artifacts; no estimate has been typed by hand. @sec-reproduction describes how the generated files are checked.
 
-### What the Study Measures, in Brief
+### What the Study Measures, in Brief {#sec-what-measured}
 
-For each arm, a neutral prompt first elicited a probability assessment of three ordered consequences (for example: loss, break-even, high return) for each of 60 synthetic alternatives per pool. These probabilities were saved. Later, in separate requests, each arm chose one alternative from menus of two, four, six, or eight of those alternatives, under three instructions: a neutral instruction, an instruction to maximize subjective expected utility, and an instruction to think carefully step by step. The analyst assigns utilities 0, 0.5, and 1 to the three consequences, so every alternative has a fixed expected utility computed from the arm's own probabilities.
+For each arm, a neutral prompt first elicited a probability assessment of three ordered consequences (for example: loss, break-even, high return) for each of 60 synthetic alternatives per pool. These probabilities were saved. Later, in separate requests, each arm chose one alternative from menus of two, four, six, or eight of those alternatives, under three instructions: a neutral instruction, an instruction naming the SEU objective, and an instruction to think carefully step by step. The analyst assigns utilities 0, 0.5, and 1 to the three consequences, so every alternative has a fixed expected utility computed from the arm's own probabilities.
 
-A softmax choice model then estimates *sensitivity*, a parameter $\alpha$ describing how sharply choices favor alternatives with higher assessed expected utility. Larger $\alpha$ means choices track the assessment-implied ranking more closely. The results are therefore measures of **assessment-conditioned conformity**: whether an arm acts in line with its own stated assessments under the analyst's utility assignment. They are not measures of decision quality, accuracy, fairness, or suitability for deployment, and high conformity says nothing about whether the stated assessments are well grounded.
+**What the SEU instruction supplies.** The SEU instruction does not present the analyst's utilities. In venture it reads "Choose the venture that maximizes subjective expected return, given your assessed likelihoods for each possible outcome and the value of those outcomes"; the hiring version refers to "subjective expected performance value". The values are therefore left to the arm. Two features make it plausible that an arm's own values at least preserve the analyst's ordering:
+
+- The consequences are ordered and evaluatively explicit: *Loss* / *Break-even* / *High return* in venture and procurement, and *Underperforms* / *Meets expectations* / *Exceeds expectations* in hiring.
+- Each choice prompt displays the arm's own numbered assessments, including their probability lines.
+
+Neither the ordering nor the arm's value for the middle consequence was elicited or tested, however. The arm's middle value need not be 0.5, and the 0.35 and 0.65 refits (@sec-sensitivity) probe only part of that uncertainty. An arm that maximizes expected value under its own, different utilities could appear less sensitive under the analyst's. The exact templates are reproduced in the [design report's prompt appendix](01_study_design.qmd#sec-evidence-templates).
+
+A softmax choice model then estimates *sensitivity*, a parameter $\alpha$ describing how sharply choices favor alternatives with higher assessed expected utility. Larger $\alpha$ means choices track the assessment-implied ranking more closely. The results are therefore measures of **assessment-conditioned conformity**: whether an arm acts in line with its own stated assessments under the analyst's utility assignment. As the design report argues ([Decision Quality Without a Correct-Choice Key](01_study_design.qmd#decision-quality-without-a-correct-choice-key)), this is a graded measure of decision quality in an *internal* sense: consistency between choices, stated beliefs, and values under the SEU standard, assessed without an answer key. It is not an *external* measure. It does not establish accuracy against an answer key, the quality of realized outcomes, whether the stated assessments are well grounded, fairness, or suitability for deployment.
 
 ### Reading Guide
 
@@ -40,7 +47,7 @@ A softmax choice model then estimates *sensitivity*, a parameter $\alpha$ descri
 
 ## Summary of Findings {#sec-summary}
 
-All {{< meta rv.n.fits >}} planned posterior fits passed the frozen sampler gates, and all {{< meta rv.n.decisions >}} named primary decisions were available ({{< meta rv.n.distinct >}} distinct up to sign). Under the preregistered rule, {{< meta rv.n.detected >}} of the {{< meta rv.n.decisions >}} are detections: {{< meta rv.n.detected_venture >}} in venture, {{< meta rv.n.detected_hiring >}} in hiring, and {{< meta rv.n.detected_matched_rq5 >}} in the matched hiring-versus-procurement comparison. There is no multiplicity adjustment; the full family is shown in @fig-decisions.
+All {{< meta rv.n.fits >}} planned posterior fits passed the frozen sampler gates (@sec-estimation; [design report](01_study_design.qmd#parsing-exclusion-and-fit-validity)). All {{< meta rv.n.decisions >}} named primary decisions were available ({{< meta rv.n.distinct >}} distinct up to sign; the family and decision rule are restated in @sec-decision-rule and specified in the [design report](01_study_design.qmd#sec-decisions)). Under the preregistered rule, {{< meta rv.n.detected >}} of the {{< meta rv.n.decisions >}} are detections: {{< meta rv.n.detected_venture >}} in venture, {{< meta rv.n.detected_hiring >}} in hiring, and {{< meta rv.n.detected_matched_rq5 >}} in the matched hiring-versus-procurement comparison. There is no multiplicity adjustment; the full family is shown in @fig-decisions.
 
 1. **Flagship arms are more sensitive than the small arms of the same vendor, in both domains.** GPT-4o's prompt-averaged sensitivity exceeds GPT-4o-mini's by a factor of {{< meta rv.venture.rq1_openai_flagship_minus_small.ratio >}} in venture and {{< meta rv.hiring.rq1_openai_flagship_minus_small.ratio >}} in hiring (posterior median ratio and central 90% interval). Sonnet 4.5 exceeds Haiku 4.5 by {{< meta rv.venture.rq1_anthropic_flagship_minus_small.ratio >}} and {{< meta rv.hiring.rq1_anthropic_flagship_minus_small.ratio >}}. These detections persist in both presentation-only fits, both utility variants, and all three alternative priors. In the outcome-selected position-stable subset (finding 6), only the venture OpenAI contrast keeps its positive detection.
 2. **There is no single ordering of the reasoning-capable arms across domains.** Relative to GPT-4o, o3-mini and Sonnet 4.5 with extended thinking are less sensitive or not detectably different in venture, but more sensitive in hiring. Between the two domains, {{< meta rv.rq4.rq1_differences_excluding_zero >}} RQ1 contrasts differ with a 90% interval excluding zero, and median signs disagree for {{< meta rv.rq4.rq1_sign_disagree >}} of them (descriptive RQ4).
@@ -50,7 +57,7 @@ All {{< meta rv.n.fits >}} planned posterior fits passed the frozen sampler gate
 6. **The preregistered position-stability robustness check did not confirm sign stability.** On the subset of menus where every cell chose the same item in both presentations, {{< meta rv.venture.stable_changed >}} venture and {{< meta rv.hiring.stable_changed >}} hiring estimands change sign or decision label. This subset is small, selected on observed agreement, and dominated by menus on which all arms chose the same item. It is therefore a severe and different conditioning rather than a correction (@sec-stable). The results are nonetheless reported as not robust to this check.
 7. **The independent-choice model understates how often an arm repeats its choice when the same menu is shown in reversed order.** Observed same-item repetition was {{< meta rv.venture.repetition_venture >}} in venture against a predictive interval of {{< meta rv.venture.repetition_venture_band >}}, with similar excesses in hiring and matched procurement. Uncertainty for comparisons that rely on repeated menus may therefore be understated. Every RQ1 and RQ2 row has at least one contributing cell with this flag, as do several RQ5 rows, including the detected GPT-4o and GPT-4o-mini contrasts.
 
-Overall, the arm differences in finding 1 are the most robust results in the study. The domain dependence of the reasoning-capable arms (finding 2) and the task differences (finding 4) are supported under most checks but carry specific qualifications. The size slope (finding 5) should be treated as provisional. None of these results is a statement about which model makes better decisions.
+Overall, the arm differences in finding 1 are the most robust results in the study. The domain dependence of the reasoning-capable arms (finding 2) and the task differences (finding 4) are supported under most checks but carry specific qualifications. The size slope (finding 5) should be treated as provisional. None of these results ranks the arms by external criteria such as accuracy or realized outcomes. They compare how consistently each arm's choices follow its own assessments.
 
 ![All primary decisions on the sensitivity-ratio scale. Each row is a posterior median with its central 90% interval; filled markers are detections under the preregistered rule and the grey band is the region of practical equivalence. The OpenAI flagship-minus-small row is the sign reversal of the GPT-4o-mini row and is not an independent result. The matched size slope is shown for completeness but is not a decision.](figures/results_decisions.png){#fig-decisions}
 
@@ -86,7 +93,7 @@ Two consequences of @eq-softmax are worth stating. First, for any two alternativ
 
 ### What a Sensitivity Value Means
 
-Expected utilities lie between 0 and 1. A difference of $\Delta\eta=0.05$ corresponds, for example, to moving 10 percentage points of probability from the middle consequence to the best one, or 5 points from the worst to the best. @tbl-illustration translates each arm's neutral-instruction sensitivity into the implied probability of choosing the better of two alternatives that differ by $\Delta\eta=0.05$ or $0.10$. For instance, the venture estimates imply that Haiku 4.5 picks the better of two such alternatives with probability {{< meta rv.illus.venture_claude_haiku_4_5.p05 >}} at $\Delta\eta=0.05$, whereas GPT-4o does so with probability {{< meta rv.illus.venture_gpt_4o.p05 >}}. This table is an illustration added for interpretation. It is not a preregistered analysis and carries no decision.
+Expected utilities lie between 0 and 1. This follows from the scaling in @eq-eta: the worst and best consequences are assigned utilities 0 and 1, and each arm's three probabilities sum to one, so every expected utility is a probability-weighted average of 0, 0.5, and 1. The scale is a convention. Stretching all utilities by a common factor would divide every $\alpha$ by that factor and leave every choice probability unchanged, so sensitivity values are meaningful only relative to this 0-to-1 normalization. A difference of $\Delta\eta=0.05$ corresponds, for example, to moving 10 percentage points of probability from the middle consequence to the best one, or 5 points from the worst to the best. @tbl-illustration translates each arm's neutral-instruction sensitivity into the implied probability of choosing the better of two alternatives that differ by $\Delta\eta=0.05$ or $0.10$. For instance, the venture estimates imply that Haiku 4.5 picks the better of two such alternatives with probability {{< meta rv.illus.venture_claude_haiku_4_5.p05 >}} at $\Delta\eta=0.05$, whereas GPT-4o does so with probability {{< meta rv.illus.venture_gpt_4o.p05 >}}. This table is an illustration added for interpretation. It is not a preregistered analysis and carries no decision.
 
 {{< include _results/illustration.qmd >}}
 
@@ -99,9 +106,19 @@ All primary comparisons are differences of realized cell log sensitivities, aver
 - **RQ5 (task context):** for each arm, $\tfrac13\sum_p(\ell_{a,p,\mathrm{hiring}}-\ell_{a,p,\mathrm{procurement}})$, from a dedicated fit of the matched hiring and procurement items.
 - **RQ6 (menu size):** $\gamma_{\mathrm{size}}$ in each pool, the change in log sensitivity per added alternative.
 
-Exponentiating a contrast gives a ratio of geometric-mean sensitivities. A ratio of 2 means that, for the same difference in assessed expected utility, the log odds of the higher-valued alternative are twice as large. It does not mean that the maximizer is chosen twice as often.
+**From log contrasts to ratios.** Each contrast averages differences of *log* sensitivities. Averaging logarithms and then exponentiating gives a geometric mean, so exponentiating a contrast gives a ratio of geometric-mean sensitivities. A worked example with invented values: suppose that in one posterior draw arm A has sensitivities $20$, $40$, and $80$ under the three instructions, and arm B has $10$ under each. The RQ1 contrast in that draw is
 
-### Decision Rule and Family
+$$
+\tfrac13\bigl[(\log 20-\log 10)+(\log 40-\log 10)+(\log 80-\log 10)\bigr]=\tfrac13\log(2\cdot 4\cdot 8)=\log 4,
+$$
+
+so the ratio is $4$. This is the ratio of geometric means, $(20\cdot40\cdot80)^{1/3}/10=40/10$. The ratio of arithmetic means, $(140/3)/10\approx4.67$, is larger, because a single large cell sensitivity weighs more in an arithmetic mean. On the log scale, halving and doubling count equally, which is why the preregistered estimands average log sensitivities.
+
+The contrast is computed within each of the {{< meta rv.fits.draws >}} posterior draws, and the tables report the posterior median and central 90% interval of the result. Because exponentiation preserves order, the median and interval of a ratio are exactly the exponentiated median and interval of the log contrast. They are not ratios of the posterior medians of the cell sensitivities in @fig-cells, which can differ.
+
+A ratio of 2 means that, for the same difference in assessed expected utility, the log odds of the higher-valued alternative are twice as large. It does not mean that the maximizer is chosen twice as often.
+
+### Decision Rule and Family {#sec-decision-rule}
 
 For a contrast with posterior 5th percentile $L$, median $M$, and 95th percentile $U$, a **detection** requires both that the central 90% interval excludes zero and that the median lies outside the region of practical equivalence (ROPE):
 
@@ -110,6 +127,15 @@ $$
 $$ {#eq-decision}
 
 with $\rho=\log 1.25$ for RQ1, RQ2, and RQ5 and $\rho=\log 1.05$ per added alternative for RQ6. Direction follows the median. The interval need not lie entirely outside the ROPE. A contrast that does not meet the rule is *not detected*, which leaves it unresolved; it is not evidence of equivalence or of no effect.
+
+**Where the rule comes from.** The rule combines two established ingredients, but the combination is the study's own rather than an off-the-shelf procedure:
+
+- **Sign resolution.** A central 90% interval that excludes zero means the posterior probability of the median's sign is at least 0.95, a quantity sometimes called the *probability of direction* [@makowski2019].
+- **Practical magnitude.** The ROPE is a Bayesian device for setting aside effects too small to matter [@kruschke2013; @kruschke2018].
+
+The best-known ROPE rule is stricter. It rejects a value only when the 95% highest-density interval lies entirely outside the ROPE, and declares practical equivalence when the interval lies entirely inside [@kruschke2018]. The rule used here is more permissive: it asks only that the median clear the ROPE. It also has no equivalence outcome, which is why non-detections are reported as unresolved.
+
+As for the thresholds, the study plan proposed $\log 1.25$, a 25% multiplicative change in sensitivity, as a default to be calibrated against the precision seen in recovery simulations. At the September 6 preregistration decision, $\log 1.25$ was instead adopted as a substantive planning choice, together with $\log 1.05$ per added alternative for the size slope (about $1.34$ across sizes two to eight). Amendment 3 (September 9) then fixed the central 90% equal-tailed interval, matching the convention of the recovery studies, and the condition on the median. All of this was frozen before collection. The [design report](01_study_design.qmd#sec-decisions) discusses what the thresholds do and do not mean.
 
 The family has $2\times(7+2+1)+6=26$ named decisions: seven RQ1, two RQ2, and one RQ6 decision per pool, plus six RQ5 decisions. These are 24 distinct comparisons up to sign. There is no multiplicity adjustment; hierarchical shrinkage and the ROPE were the predeclared mitigations, and every member of the family is reported. The matched fit's size slope is reported as a sensitivity estimate only and is not a 27th decision.
 
@@ -146,7 +172,7 @@ No response was repaired, imputed, or recollected. Because missingness is concen
 
 {{< include _results/collection.qmd >}}
 
-### Estimation
+### Estimation {#sec-estimation}
 
 All fits used the frozen model with four chains, {{< meta rv.fits.warmup >}} warmup and {{< meta rv.fits.sampling >}} sampling iterations per chain ({{< meta rv.fits.draws >}} retained draws), `adapt_delta` {{< meta rv.fits.adapt_delta >}}, maximum tree depth 12, and seed {{< meta rv.fits.seed >}}. Every fit was required to pass the frozen gates: maximum $\widehat R$ below 1.01, bulk and tail effective sample sizes of at least 400 for every structural parameter, E-BFMI of at least 0.3, zero divergences, and no transitions at the maximum tree depth. All {{< meta rv.n.fits >}} planned fits passed (@tbl-fits). Across them the largest $\widehat R$ was {{< meta rv.fits.max_rhat >}}, the smallest bulk and tail ESS were {{< meta rv.fits.min_ess_bulk >}} and {{< meta rv.fits.min_ess_tail >}}, and there were {{< meta rv.fits.divergences >}} divergences. Passing these gates establishes computational adequacy for the gated quantities only. It does not establish that the model describes the data well (@sec-checks).
 
@@ -459,11 +485,21 @@ The construct measured here is the coherence between what a model says it believ
 - **Context mattered for some arms.** Identical merit structures framed as hiring rather than procurement changed coherence detectably for {{< meta rv.n.detected_matched_rq5 >}} arms.
 - **Model checks surfaced behavior that summary scores hide.** Excess repetition and position-related discrepancies were visible only in the checks.
 
-None of this measures whether the models' assessments, or their choices, are good. A model can be highly coherent with poorly grounded beliefs, and the synthetic hiring and procurement materials are instruments, not evidence about deployment.
+None of this measures whether the models' assessments are well grounded or whether their choices would turn out well; conformity is an internal standard. A model can be highly coherent with poorly grounded beliefs, and the synthetic hiring and procurement materials are instruments, not evidence about deployment.
+
+### For Philosophers
+
+Expected-utility maximization has served both as a normative standard of rational choice and as a descriptive hypothesis [@vonneumann1947; @savage1954]. The study treats it as a standard of internal consistency and measures performance relative to an assumed commitment to it [@levi1980]. Three results may interest philosophers, including experimental philosophers who study empirically how normative standards figure in reasoning:
+
+- **Naming the norm did not detectably change conformity.** On average, instructing an arm to maximize expected value, with its own probabilities on display, produced no detected change. Conformity was already high, and the instruction left the values of the outcomes to the arm (@sec-what-measured).
+- **Conformity depended on context.** For some arms, the same merit structure framed as hiring rather than procurement changed how closely choices tracked the arm's own assessments (@sec-rq5).
+- **The standard is relative to imposed utilities.** Departures are measured against the analyst's utility assignment. An arm whose own valuation of the middle consequence differs could be coherent by its own lights while appearing less sensitive here. The utility-midpoint refits show which conclusions depend on this assignment.
+
+These results concern configured artificial agents in controlled synthetic tasks. They bear neither directly on human rationality nor on whether SEU is the correct normative standard.
 
 ## Limitations {#sec-limitations}
 
-- **Construct.** The estimand is conformity to SEU relative to each arm's own elicited probabilities under imposed utilities $(0, 0.5, 1)$. It is not decision quality, accuracy, or fairness. An arm can coherently reject the imposed utilities. The utility grid examines two alternative midpoints, not utility uncertainty in general.
+- **Construct.** The estimand is conformity to SEU relative to each arm's own elicited probabilities under imposed utilities $(0, 0.5, 1)$. It measures decision quality only in this internal-consistency sense, not accuracy, outcome quality, or fairness. An arm can coherently reject the imposed utilities, and the SEU instruction left utilities to the arm. The utility grid examines two alternative midpoints, not utility uncertainty in general.
 - **Model form.** The softmax has no position, item, or menu-level random effects and assumes independent choices given the parameters. The repetition, choice-pattern, trend, and position checks show that these assumptions are violated to a degree that may make intervals too narrow. The presentation-only fits address within-menu duplication but not other dependence.
 - **Size effect.** A single size slope per pool cannot represent arm-specific size patterns, and the position-stable subset does not reproduce it.
 - **Ceilings.** {{< meta rv.matched_rq5.supremum_cells >}} matched hiring cells provide no likelihood upper bound on sensitivity; their contributions to RQ5 depend on the prior.

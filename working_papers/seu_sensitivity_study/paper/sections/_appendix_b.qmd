@@ -1,0 +1,5 @@
+# Prompt Templates {#sec-app-templates}
+
+<!-- Frozen templates, verbatim. Braced names are filled in for each request. -->
+
+{{< include _generated/templates.qmd >}}

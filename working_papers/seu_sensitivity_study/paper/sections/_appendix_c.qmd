@@ -1,0 +1,7 @@
+# Complete Decision Tables {#sec-app-decisions}
+
+{{< include ../../../reports/applications/seu_sensitivity_study/_results/decisions_venture.qmd >}}
+
+{{< include ../../../reports/applications/seu_sensitivity_study/_results/decisions_hiring.qmd >}}
+
+{{< include ../../../reports/applications/seu_sensitivity_study/_results/decisions_matched.qmd >}}

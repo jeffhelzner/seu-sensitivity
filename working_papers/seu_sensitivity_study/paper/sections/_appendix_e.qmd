@@ -1,0 +1,9 @@
+# Model and Estimation {#sec-app-model}
+
+<!-- Brief: ../article_outline.md, section 7, Appendix E. -->
+
+{{< include ../../../reports/applications/seu_sensitivity_study/_results/fits.qmd >}}
+
+![Prior-free conditional log likelihood of cell log sensitivity (relative to the grid maximum) at the posterior median size slope, for the matched hiring cells with a supremum at infinite sensitivity (left) and three comparison cells (right). Shaded bands mark each cell's central 90% posterior interval.](../../../reports/applications/seu_sensitivity_study/figures/results_slices.png){#fig-slices}
+
+{{< include ../../../reports/applications/seu_sensitivity_study/_results/ceiling.qmd >}}

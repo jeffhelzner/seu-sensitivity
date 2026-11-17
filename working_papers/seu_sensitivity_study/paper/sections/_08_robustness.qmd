@@ -1,0 +1,18 @@
+# Robustness and Model Adequacy {#sec-robustness}
+
+<!-- Brief: ../article_outline.md, section 6, "§8 Robustness and model adequacy" (1,500 words), and section 10
+     for the exploratory resampling. The first figure caption is provisional. -->
+
+## One-at-a-Time Checks {#sec-checks}
+
+![Label of each of the 26 primary decisions under the preregistered rule, in the primary fit and in each sensitivity fit. The seven columns left of the dashed line each change one aspect of the primary fit and keep every menu. The position-stable column is the preregistered subset (balancing seed 42), which is selected on observed agreement and was not fitted for the matched comparison. Labels in sensitivity fits are annotations, not decisions.](figures/article_robustness.png){#fig-robustness}
+
+## Position-Stable Subset {#sec-stable}
+
+{{< include _generated/stable_summary.qmd >}}
+
+## Predictive Checks {#sec-predictive}
+
+{{< include _generated/repetition_summary.qmd >}}
+
+![Same-item repetition by cell: observed fraction (point; red when outside the interval) and central 90% posterior predictive interval (grey bar).](../../../reports/applications/seu_sensitivity_study/figures/results_repetition.png){#fig-repetition}

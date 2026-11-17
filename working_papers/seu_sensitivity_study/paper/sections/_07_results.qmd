@@ -1,0 +1,22 @@
+# Results {#sec-results}
+
+<!-- Brief: ../article_outline.md, section 6, "§7 Results" (2,750 words). Figure captions are those of the
+     results report. -->
+
+## Observed Choices {#sec-observed}
+
+{{< include _generated/observed.qmd >}}
+
+## Model Arms {#sec-arms}
+
+![Posterior median and central 90% interval of cell sensitivity $\alpha$ for every arm and instruction, on a log scale. Open markers identify matched hiring cells whose conditional likelihood has its supremum at infinite sensitivity; their upper ranges are determined by the prior and pooling.](../../../reports/applications/seu_sensitivity_study/figures/results_cells.png){#fig-cells}
+
+![All primary decisions on the sensitivity-ratio scale. Each row is a posterior median with its central 90% interval; filled markers are detections under the preregistered rule and the grey band is the region of practical equivalence. The OpenAI flagship-minus-small row is the sign reversal of the GPT-4o-mini row and is not an independent result. The matched size slope is shown for completeness but is not a decision.](../../../reports/applications/seu_sensitivity_study/figures/results_decisions.png){#fig-decisions}
+
+## Instructions {#sec-instructions}
+
+## Task Context {#sec-task}
+
+## Menu Size {#sec-size}
+
+![Pool- and task-level maximizer share (top) and mean regret (bottom) by menu size: observed values (red) against the central 90% posterior predictive interval (grey) from the primary fits. Vertical scales differ between panels, so compare each observed line with its own band rather than across panels.](../../../reports/applications/seu_sensitivity_study/figures/results_size.png){#fig-size}

@@ -1,0 +1,9 @@
+# Design {#sec-design}
+
+<!-- Brief: ../article_outline.md, section 6, "§4 Design" (1,200 words). The figure caption below is provisional. -->
+
+![Design of the study. Each arm assesses every alternative once under a neutral prompt; its saved probabilities fix the expected utility of each alternative. The arm then chooses from menus of those alternatives under three instructions, with its own assessments displayed.](figures/article_design.png){#fig-design}
+
+{{< include _generated/arms.qmd >}}
+
+{{< include _generated/instructions.qmd >}}

@@ -1,0 +1,15 @@
+# Data and Code Availability {.unnumbered}
+
+<!-- Approved wording, from the results report. -->
+
+The analysis code, Stan models, preregistration, design and results reports, and the compact results supplement are in the project repository. The response-level collection records, prepared Stan inputs, and posterior chains are released publicly with this article. [[MISSING: host, DOI and licence of the data release; repository URL and tagged commit]]
+
+# Acknowledgements {.unnumbered}
+
+[[MISSING: acknowledgements, if any]]
+
+# Use of AI Tools {.unnumbered}
+
+<!-- Approved by the author on 2026-11-14. -->
+
+Generative AI tools were used throughout this project, mainly Claude Opus 5.5 and occasionally Claude Fable 5.2 and OpenAI models. They helped write and test the collection pipeline and the analysis code, and helped draft and revise the preregistration amendments, the design and results reports, and this article. One review of the results report was the author's own. The reviews described in the project records as independent reviews were carried out by AI models working in separate sessions, not by human referees; one of them identified the identification problem that led to Amendment 1. The author directed the work, made or approved every design, analysis and reporting decision, authorized each data collection and each model fit, and is solely responsible for the content. No AI tool is an author. The language models studied as experimental subjects are listed in @tbl-arms.

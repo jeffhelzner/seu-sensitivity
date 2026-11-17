@@ -1,0 +1,13 @@
+# Sensitivity Analyses {#sec-app-sensitivity}
+
+<!-- Brief: ../article_outline.md, section 7, Appendix D, and section 10. -->
+
+![Every primary estimand under the primary fit and each sensitivity variant: the two presentation-only fits, the two utility midpoints, the three alternative priors, and (pools only) the position-stable subset. Points are posterior medians and lines central 90% intervals; grey bands are the ROPEs. Independent fits are never paired draw by draw.](../../../reports/applications/seu_sensitivity_study/figures/results_sensitivity.png){#fig-sensitivity}
+
+{{< include _generated/label_changes.qmd >}}
+
+{{< include ../../../reports/applications/seu_sensitivity_study/_results/stable.qmd >}}
+
+## Exploratory: Alternative Balancing Draws {#sec-app-resampling}
+
+{{< include _generated/resampling.qmd >}}

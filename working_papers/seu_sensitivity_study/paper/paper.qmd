@@ -1,0 +1,93 @@
+---
+# Working title; the author has not yet chosen between the candidates in ../article_outline.md, section 8.1.
+title: "Do Language Models Act on Their Own Stated Probabilities? A Preregistered Study of Expected-Utility Sensitivity in Six Model Configurations"
+author:
+  - name: Jeff Helzner
+date: today
+date-format: "D MMMM YYYY"
+abstract: |
+  [[MISSING: abstract, at most 1,920 characters; see ../article_outline.md, section 6]]
+keywords: [subjective expected utility, stochastic choice, large language models, decision-making under uncertainty, preregistration, Bayesian workflow]
+# Every number in the text is quoted from these generated files: rv.* (results report) and av.* (article).
+metadata-files:
+  - ../../../reports/applications/seu_sensitivity_study/data/results_values.yml
+  - data/article_values.yml
+crossref:
+  chapters: false
+format:
+  pdf:
+    documentclass: article
+    papersize: letter
+    # The generated tables contain Greek letters, subscripts, U+2212 and combining accents, which Latin Modern
+    # text fonts lack, so a Unicode engine and New Computer Modern are used (TeX packages newcomputermodern).
+    pdf-engine: lualatex
+    mainfont: NewCM10-Book.otf
+    mainfontoptions:
+      - ItalicFont=NewCM10-BookItalic.otf
+      - BoldFont=NewCM10-Bold.otf
+      - BoldItalicFont=NewCM10-BoldItalic.otf
+    mathfont: NewCMMath-Book.otf
+    geometry:
+      - margin=1in
+    fontsize: 11pt
+    number-sections: true
+    colorlinks: true
+    toc: false
+    keep-tex: true
+    include-in-header:
+      text: |
+        \usepackage{amsmath,amssymb}
+        \usepackage{bm}
+        \usepackage{placeins}
+        \usepackage{longtable,booktabs}
+        % Two characters in a reused table caption that the text font lacks.
+        \usepackage{newunicodechar}
+        \newunicodechar{₂}{\textsubscript{2}}
+        \newunicodechar{ℓ}{\ensuremath{\ell}}
+        % Some reused table captions contain combining accents. Storing caption text in labels (nameref) then
+        % makes LaTeX report changed labels on every run, so caption text is not stored; \nameref is not used.
+        \makeatletter
+        \AtBeginDocument{\def\NR@gettitle#1{\def\@currentlabelname{}}}
+        \makeatother
+---
+
+{{< include sections/_01_introduction.qmd >}}
+
+{{< include sections/_02_related_work.qmd >}}
+
+{{< include sections/_03_measure.qmd >}}
+
+{{< include sections/_04_design.qmd >}}
+
+{{< include sections/_05_analysis.qmd >}}
+
+{{< include sections/_06_data.qmd >}}
+
+{{< include sections/_07_results.qmd >}}
+
+{{< include sections/_08_robustness.qmd >}}
+
+{{< include sections/_09_discussion.qmd >}}
+
+{{< include sections/_10_limitations.qmd >}}
+
+{{< include sections/_11_backmatter.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::
+
+\appendix
+
+{{< include sections/_appendix_a.qmd >}}
+
+{{< include sections/_appendix_b.qmd >}}
+
+{{< include sections/_appendix_c.qmd >}}
+
+{{< include sections/_appendix_d.qmd >}}
+
+{{< include sections/_appendix_e.qmd >}}
+
+{{< include sections/_appendix_f.qmd >}}

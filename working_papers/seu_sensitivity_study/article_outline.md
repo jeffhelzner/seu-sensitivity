@@ -1,0 +1,686 @@
+# Drafting Brief: arXiv Article on the SEU Sensitivity Study
+
+Prepared 2026-11-13. This is the detailed outline for the drafting model. It records the organization the author
+approved on 2026-11-13 and tells the drafter what each section must contain, where the material comes from, and
+what must not be said. It contains no article prose.
+
+## 0. Status
+
+Approved by the author: arXiv category, framing, section plan, figure and table plan, placement of the robustness
+material, relationship to the reports, the location of the article source, the reference list (2026-11-14) and
+the AI-use statement (2026-11-14).
+
+Built and checked on 2026-11-16: the article folder, the section stubs with every figure and table slot in place,
+`paper/references_extra.bib`, the generated article tables, figures and values, and the exploratory
+position-stable analysis (section 10). The article builds to HTML and to a 26-page PDF with no unresolved
+reference and no missing character.
+
+Still open:
+
+| Item | State | Affects |
+|:--|:--|:--|
+| Table layout in the PDF | A few wide generated tables wrap awkwardly; to be adjusted at typesetting time | Appearance only |
+| Title | Two working titles in section 8.1; the first is in `paper.qmd` | Front matter |
+| Data release | Host, DOI, licence, repository URL and tagged commit not yet chosen | Back matter (`[[MISSING]]` marker in place) |
+| Table 2 (estimands) and Table 6 (claims) | Static tables for the drafter to write from the sources named in section 7 | §5 and §9 |
+| Two bibliographic details | Volume and year of `wilcox2008`, end page of `harless1994` | Reference list |
+
+## 1. The task
+
+Write a self-contained article of about 11,500 words of main text, plus appendices, reporting the preregistered
+SEU sensitivity study. The article will be posted to arXiv with primary category econ.EM and cross-lists cs.AI and
+stat.AP. No journal has been chosen, so write a complete arXiv article that could later be shortened.
+
+The primary readers are econometricians and decision theorists who know discrete-choice models and expected
+utility but may not know how language-model APIs are used. The cross-list readers know language models but may not
+know stochastic choice. Define terms from both sides on first use.
+
+The article is **empirical-led**. The title, abstract and first page lead with what was found about the six model
+arms. The measurement approach is explained as the means, not as the headline.
+
+The completed results report is the source for every result. The article is a shorter, reorganized presentation of
+that report. It is not a new analysis, and nothing in it may go beyond what the report and the preregistration
+support.
+
+Done means:
+
+- every section in section 5 is drafted within about 15% of its word budget;
+- every number comes from a generated value (section 3) and none is typed;
+- every claim in section 4 appears once in the results, with its required qualifications next to it;
+- all 26 named decisions are visible in the main text (Figure 3) and all appear in Appendix C;
+- every deviation in Appendix A is disclosed;
+- every citation is in the approved list or in `reports/references.bib`.
+
+Return, besides the section files:
+
+- a claims ledger: each empirical statement, its `rv` key or other source, and the section where it appears;
+- a list of every place where a number, citation or fact was needed and not available. Mark these in the text as
+  `[[MISSING: what is needed]]` and do not fill them from memory.
+
+Do not run fits, call model providers, change analysis code or generated files, commit, or push.
+
+## 2. Sources, in order of authority
+
+Paths are relative to the repository root.
+
+1. `applications/seu_sensitivity_study/PREREGISTRATION.md`: the 2026-10-08 clarification and Amendments 1–9
+   control interpretation. Where the article's wording could differ from it, the preregistration wins.
+2. `reports/applications/seu_sensitivity_study/02_results.qmd` (review draft 4, commit `1202c7d`): every result,
+   qualification and limitation. Its Summary, Synthesis (`#tbl-claims`) and Limitations are the template for the
+   article's claims.
+3. `applications/seu_sensitivity_study/REVIEW_DISPOSITION_RESULTS_20261112.md`: wording decisions already made in
+   three review rounds. Do not undo them.
+4. `reports/applications/seu_sensitivity_study/01_study_design.qmd`: motivation (`#sec-motivation`), measurement
+   (`#sec-measurement`), research questions (`#sec-questions`), materials (`#sec-procedure`), menus and screening
+   (`#sec-menus`, `#sec-screening`), recovery evidence (`#sec-preparation`). Its included file `_evidence.qmd` has
+   the arm settings (`#sec-evidence-settings`) and the frozen prompt templates (`#sec-evidence-templates`).
+5. The methodology paper, arXiv 2607.11920v1, cited as `@helzner2026methodology`. Source in
+   `working_papers/seu_sensitivity_methodology/paper/`.
+
+## 3. Format and how numbers enter the text
+
+**Layout.** `working_papers/seu_sensitivity_study/paper/paper.qmd` includes one stub per section from
+`paper/sections/`. Each stub has its heading and label, a comment pointing to its brief, and its figure and table
+slots. Draft inside the stubs and keep the labels. Paths written in a section file are relative to `paper/`,
+the folder of the main document, and not to `paper/sections/`.
+
+**Bibliography.** `reports/references.bib`, then `paper/references_extra.bib`, which holds the 60 approved
+entries of section 9 under the keys listed there.
+
+**Numbers.** Two generated files are loaded through `metadata-files`:
+
+- `rv.*`, the results report's values (`reports/applications/seu_sensitivity_study/data/results_values.yml`),
+  unchanged;
+- `av.*`, the article's values (`paper/data/article_values.yml`): `av.design` (counts, caps, consequence labels),
+  `av.screen` (the domain screen), `av.recovery` (recovery coverage counts), `av.instructions` (the verbatim
+  choice instructions), `av.observed` (observed choices by arm and domain), `av.robustness` (how many decisions
+  keep their label under the full-menu checks) and `av.resampling` (the exploratory analysis).
+
+Quote a value as `{{< meta rv.KEY >}}` or `{{< meta av.KEY >}}`. The numbers printed in this brief are for
+orientation only and must not be copied into the article. If a needed number is in neither file, write
+`[[MISSING: what is needed]]`.
+
+- In `rv.matched_rq5`, keys ending `_venture` refer to matched **procurement** and keys ending `_hiring` to
+  matched hiring.
+- A quoted value is parsed as Markdown, so a value that begins with `>` loses that sign: `>0.999` prints as
+  `0.999`. This affects the `ppos`, `pneg` and `same_sign` keys in `rv`. Do not quote those; point to the table.
+- The one number that is in neither file is the excluded insurance domain's screening value (0.052), a frozen
+  preregistration constant that may be typed.
+
+**Generated files.** `paper/_generated/*.qmd`, `paper/data/*` and `paper/figures/*` are written by
+`python -m analysis.study_article_evidence --write` and must not be edited. The results report's includes in
+`reports/applications/seu_sensitivity_study/_results/` are reused by path and are not changed by anything here.
+
+**Checks.** Run from the repository root, in the `seu-sensitivity` conda environment:
+
+- `python -m analysis.study_article_evidence --check` regenerates the article outputs in memory and requires
+  identical files;
+- `python -m pytest applications/seu_sensitivity_study/tests/test_study_article_evidence.py` requires that every
+  quoted key resolves, every include exists, no quoted value is altered by Markdown, and the prose contains no
+  number outside a short list of design constants. Text inside `[[MISSING: ...]]` and HTML comments is ignored;
+- `~/opt/quarto-1.11.9/bin/quarto render paper.qmd --to pdf` (or `--to html`), from `paper/`, builds the article.
+  The PDF uses LuaLaTeX from TinyTeX with the New Computer Modern fonts, set in `paper.qmd`, because some reused
+  tables contain Greek letters and combining accents.
+
+arXiv limits abstracts to 1,920 characters.
+
+## 4. The story and the claims
+
+**Story.** Six language-model configurations first stated probabilities for three ordered outcomes of each
+synthetic alternative, then chose from menus of those alternatives. About 92% of choices picked an alternative
+with the highest expected utility implied by the arm's own probabilities, but how sharply choices tracked those
+probabilities differed by arm. Within each vendor the flagship arm was 2 to 3.3 times as sensitive as the small
+arm, in both domains, under every check that kept the full menu set. The reasoning-capable arms had no fixed
+standing: at or below GPT-4o in venture, above it in hiring. Naming the SEU objective or asking for step-by-step
+thought produced no detected change, which leaves instruction effects unresolved. Two results limit this: the
+preregistered position-stable subset did not confirm sign stability, and arms repeated their choice across
+reversed presentations more often than the independent-choice model predicts. The measure is consistency with an
+arm's own stated assessments under imposed utilities, not accuracy or outcome quality.
+
+**Claims.** "Status" is the preregistered status of the evidence.
+
+| # | Claim | Status | Main `rv` keys | Must be stated with |
+|:--|:--|:--|:--|:--|
+| C1 | Conformity is high in absolute terms; arms differ in the minority of choices below their own assessed maximum | Counts, no model | `venture.maximizer_venture`, `hiring.maximizer_hiring` | These are counts against each arm's own assessments |
+| C2 | Flagship is more sensitive than small within each vendor, in both domains | 4 detections | `{venture,hiring}.rq1_openai_flagship_minus_small.ratio`, `{venture,hiring}.rq1_anthropic_flagship_minus_small.ratio` | "Under the full-menu, one-at-a-time checks"; position-stable result (C8); repetition flags; cannot isolate scale |
+| C3 | GPT-4o-mini and Haiku 4.5 are less sensitive than GPT-4o in both domains | 4 detections, 2 of them duplicates of C2 | `…rq1_gpt_4o_mini_minus_gpt_4o.ratio`, `…rq1_claude_haiku_4_5_minus_gpt_4o.ratio` | The GPT-4o-mini rows restate the OpenAI rows of C2 with the sign reversed; signs reverse in the position-stable subset |
+| C4 | The standing of o3-mini, Sonnet 4.5 and Sonnet 4.5 thinking relative to GPT-4o depends on the domain | Mixed RQ1 decisions; RQ4 descriptive | `…rq1_o3_mini_minus_gpt_4o.*`, `…rq1_claude_sonnet_4_5_minus_gpt_4o.*`, `…rq1_claude_sonnet_4_5_thinking_minus_gpt_4o.*`, `rq4.rq1_sign_disagree`, `rq4.orderings_agree` | Two deliberately chosen domains; arms are configured treatments, not "reasoning" as a cause; the venture label changes listed in §8.1 |
+| C5 | No instruction contrast was detected | 4 non-detections | `…rq2_seu_maximizing_minus_neutral.*`, `…rq2_deliberative_minus_neutral.*` | Unresolved, not equivalence; arm-specific effects not excluded; answer-first format and output caps; SEU instruction leaves utilities to the arm |
+| C6 | Hiring is more sensitive than matched procurement for GPT-4o, GPT-4o-mini and Haiku 4.5 | 3 detections of 6 | `matched_rq5.rq5_*_hiring_minus_procurement.*` | GPT-4o: ceiling cells, presentation 1, repetition flags. GPT-4o-mini: scale-dependent under Amendment 6. Haiku 4.5: none. No mechanism is identified |
+| C7 | The menu-size slope is positive in both domains | 2 detections | `{venture,hiring}.rq6_gamma_size.*` | Provisional: one slope per pool against arm-specific patterns, trend flags, not reproduced in the position-stable subset, missingness in large menus |
+| C8 | The preregistered position-stable subset did not confirm sign stability | Preregistered robustness analysis, run after results were known | `{venture,hiring}.stable_changed`, `…stable_menus`, `…stable_unanimous`, each estimand's `.stable` | Outcome-selected, mostly unanimous menus, one balancing draw; neither a correction nor evidence of bias |
+| C9 | The independent-choice model understates same-item repetition; other predictive discrepancies point the same way | Descriptive checks | `…repetition_*`, `…repetition_*_band`, `…flags_trend_pct`, `matched_rq5.supremum_cells` | Intervals may be too narrow; flags are not tests; no cause identified |
+| C10 | The study measures assessment-conditioned conformity, using expected utilities anchored to stated probabilities instead of the methodology paper's latent-belief map | Design | — | Internal consistency only; the reason for anchoring (Amendment 1) |
+
+The family count goes in the abstract and the introduction: `n.detected` of `n.decisions` named decisions,
+`n.detected_distinct` of `n.distinct` distinct comparisons, no multiplicity adjustment.
+
+## 5. Rules for every section
+
+**Decision language.**
+
+- A detection requires that the central 90% interval excludes zero and that the median lies outside the ROPE.
+  Anything else is "not detected", which means unresolved. Never write "no effect", "no difference",
+  "equivalent", "small" (of an effect) or "absent" for a non-detection.
+- Amendment 3 prohibits presenting a detected contrast in isolation. Whenever detections are summarized, the size
+  of the family is stated nearby.
+- Descriptive analyses (RQ3, RQ4, the Sonnet pair, the assessment scale, all sensitivity fits, the position-stable
+  subset, ceiling diagnostics, predictive checks) never add, cancel or replace a decision. A changed label in a
+  sensitivity fit is an annotation, for example "prior-sensitive under prior H".
+- Robustness is always worded as "under the full-menu, one-at-a-time checks". No combination of checks was fitted.
+- The two OpenAI flagship-minus-small detections restate the two GPT-4o-mini detections. Count them as one finding
+  per pool.
+- The matched fit's size slope is a sensitivity estimate, not a 27th decision.
+
+**Construct language.**
+
+- Sensitivity measures how closely choices follow the arm's own stated probabilities under the analyst's
+  utilities (0, 0.5, 1). It is decision quality in an internal-consistency sense only.
+- Never write that an arm is "more rational", "better at decisions", "more accurate" or "smarter", and never
+  present a ranking of models. Each arm is compared against its own assessments, so two arms may be held to
+  different benchmarks on the same menu.
+- A ratio is a ratio of geometric-mean sensitivities. A ratio of 2 doubles the log odds for a given
+  expected-utility gap. It is not a ratio of how often the best alternative is chosen.
+- The size slope multiplies α. It is not a gain in the probability of choosing the best alternative.
+
+**Treatments.**
+
+- Arms are configured systems: endpoint, decoding, output cap, thinking budget. No contrast isolates scale or
+  reasoning. The two Sonnet arms share an endpoint but differ in thinking budget and temperature. The OpenAI
+  reasoning comparison changes the endpoint.
+- Date the claims: these endpoints, collected on 2026-10-10.
+
+**Vocabulary.** Define once and keep.
+
+| Term | Use |
+|:--|:--|
+| arm | A model with fixed request settings. Introduce as "model configuration (arm)". |
+| domain | Venture or hiring (the report's "pool"). |
+| task | Matched procurement or matched hiring. |
+| instruction | Neutral, SEU, deliberative (not "prompt condition"). |
+| cell | One arm under one instruction in one domain or task. |
+| presentation | One of the two display orders of a menu. |
+| sensitivity | The softmax parameter α. "Conformity" is the construct; "sensitivity" is the parameter. |
+| detected / not detected | Only in the preregistered sense. |
+
+**Economy.** The report repeats its conclusions several times. In the article each result is stated once in §7,
+qualified in the same paragraph, and brought together once in §9 through Table 6. The introduction and abstract
+give the findings in brief. Operational history goes to Appendix A.
+
+**Citations.** Only keys in `reports/references.bib` or the approved list in section 9. Describe a cited paper
+only as far as its entry in section 9 supports, or read its abstract first.
+
+## 6. Section-by-section brief
+
+Sources marked R are anchors in `02_results.qmd`; D are anchors in `01_study_design.qmd`; P is the
+preregistration.
+
+### Abstract (at most 1,920 characters)
+
+Content, in this order: the design in one sentence; C1; C2 with the range of the four ratios and the phrase
+about full-menu checks; C4; C5 as unresolved; the family count; C8 and C9 in one sentence each; the construct
+sentence. C6 and C7 get one clause between them if space allows.
+
+### §1 Introduction (1,000 words)
+
+Purpose: give the question, the answer and its limits on the first page.
+
+1. The problem: language models are asked to choose under uncertainty, and an answer key is often unavailable,
+   contested or confounded with luck (D `#sec-motivation`).
+2. The question: do a model's choices follow from the probabilities it states itself?
+3. What was done, in three or four sentences.
+4. Findings: C1 to C5 with numbers, C6 and C7 in one sentence, the family count.
+5. Limits: C8, C9 and the construct boundary (C10).
+6. Relation to `@helzner2026methodology`: the study applies its SEU-sensitivity measure and departs from its
+   latent-belief implementation. One sentence on why; the detail is in §3.
+7. What the article adds, as a short list: the preregistered comparison with the full family reported; the model
+   checks that qualify it; public release of data, inputs and chains.
+
+### §2 Related work (600 words)
+
+Four paragraphs, using section 9:
+
+1. Language models as economic and decision-making agents.
+2. Agreement between what a model says and what it does, and the quality of stated probabilities.
+3. Human precedents in economics: elicited probabilities used with choice data; whether people best-respond to
+   their own stated beliefs; consistency with utility maximization as a measure of decision quality.
+4. Stochastic choice models, to place the softmax (existing keys `luce1959`, `mcfadden1974`, `train2009`,
+   `hey1994`, plus the approved additions).
+
+Close with what differs here: the benchmark is each arm's own stated probabilities, the measure is graded, and
+the decision family and checks were fixed before collection.
+
+### §3 The measure (1,200 words)
+
+Sources: R `#sec-what-measured`, `#sec-reading`; D `#sec-measurement`; P Amendment 1.
+
+- 3.1 Anchored expected utility: the η equation with utilities (0, u, 1), u = 0.5; the same η under all three
+  instructions for an arm and domain.
+- 3.2 Choice model: the softmax with the size term, the cell equation, the priors. State the two consequences:
+  log odds equal α times the expected-utility gap; α is not the probability of choosing the best alternative.
+- 3.3 Reading α: the 0-to-1 normalization; Table 3 with one worked sentence (`illus.venture_claude_haiku_4_5.p05`
+  against `illus.venture_gpt_4o.p05`). Say that Table 3 is an added illustration and carries no decision. One
+  sentence separating α from the providers' sampling temperature.
+- 3.4 Relation to the methodology paper: its Proposition 3.1 identifies α when η is fixed. Amendment 1: with 60
+  items and 32 embedding dimensions the latent belief map could rescale expected-utility contrasts while α
+  rescaled inversely, leaving the likelihood unchanged. Anchoring removes that freedom and changes the estimand.
+- 3.5 What anchoring costs: stated probabilities are treated as fixed data and their uncertainty is not
+  propagated; the utilities are imposed and the midpoint is a substantive assumption; each arm is judged against
+  its own assessments (D "The Substantive Cost of Anchoring").
+
+### §4 Design (1,200 words)
+
+Sources: D `#sec-procedure`, `#sec-menus`, `#sec-screening`, `_evidence.qmd`; R `#sec-what-measured`.
+
+- Materials: two domains of 60 synthetic alternatives each (36 primary and 24 matched), three ordered
+  consequences per domain, templated profiles with mixed evidence.
+- Domain screen: the prespecified embedding screen and the exclusion of the insurance domain before collection.
+  Say that the screen concerns how predictable the assessments are, not decision quality.
+- Arms: Table 1.
+- Procedure: Figure 1. Assess once under a neutral prompt; later, in separate requests, choose under three
+  instructions with the arm's own numbered assessments displayed.
+- Instructions: quote the three wordings from the frozen templates. State that the SEU instruction does not
+  supply the analyst's utilities.
+- Response format: answer first, then explanation, under short output caps for the non-reasoning arms.
+- Menus: 140 per domain (100 primary, 40 matched), sizes 2, 4, 6 and 8 with 35 each, two contenders plus weak
+  fillers, each menu shown twice with the second order reversed.
+- Matched tasks: 24 merit keys, 40 paired menus per task.
+- Totals: 36 cells, 280 requests per cell, `collection.records` requests.
+
+### §5 Preregistered analysis (900 words)
+
+Sources: R `#sec-reading`, `#sec-decision-rule`; D `#sec-questions`, `#sec-decisions`, `#sec-preparation`; P.
+
+- Timeline: frozen 2026-09-06; Amendments 1 to 9 and the 2026-10-08 clarification all before collection.
+  Appendix F maps them.
+- Estimands: Table 2. Equal-weight averages of realized cell log sensitivities (Amendment 5); the ratio of
+  geometric means in one or two sentences, with the worked example moved to Appendix E.
+- Decision rule: the equation, the ROPE values, where the rule comes from (`kruschke2013`, `kruschke2018`,
+  `makowski2019`), that it is more permissive than the HDI-plus-ROPE rule, and that it has no equivalence outcome.
+- Family: 26 named, 24 distinct, no multiplicity adjustment, every member reported.
+- Descriptive analyses: the list from R "What Is Descriptive".
+- Fit plan: 24 fits (15 base, 9 prior variants), one aspect changed at a time, plus the position-stable
+  robustness analysis.
+- Checks: posterior predictive checks (Amendment 8) and ceiling diagnostics (Amendment 7).
+- Recovery evidence, one paragraph: production-geometry recovery under the fitted model, with its coverage
+  counts and its limits (40 coupled seed clusters, not a formal calibration, no simulation-based calibration for
+  the anchored model, no bearing on whether the model describes real choices).
+
+### §6 Data and estimation (400 words)
+
+Sources: R `#sec-conduct`, `#sec-estimation`. Keys: `collection.*`, `fits.*`, `n.fits`.
+
+- Collection on 2026-10-10 through batch interfaces; resolved and unresolved counts; all unresolved responses in
+  menus of six or eight; no response repaired, imputed or recollected.
+- Sampler settings and gates; all planned fits passed.
+- One sentence each, pointing to Appendix A: the replacement batch, the failed venture sampler attempts, the two
+  machines.
+- Passing the gates shows the posterior was computed reliably. It does not show the model fits (§8.3).
+
+### §7 Results (2,750 words)
+
+**7.1 Observed choices (350).** R `#sec-observed`. Table 4. Maximizer shares pooled and by arm (C1). The pooled
+share is not lower at size eight than at size two (`…maximizer_*_size2`, `…_size8`), while by arm the venture
+pattern differs: it falls for Haiku 4.5 and GPT-4o-mini and rises for o3-mini and both Sonnet arms. Matched
+hiring is near the ceiling for several arms.
+
+**7.2 Model arms (900).** R `#sec-rq1`, `#sec-rq4`, `#sec-sonnet`. Figures 2 and 3.
+
+1. Within vendor (C2): four ratios.
+2. Small arms against GPT-4o (C3), noting the sign-reversal duplicate.
+3. Domain dependence (C4): the three arms, each with its venture and hiring ratio and decision.
+4. RQ4, descriptive: named and distinct counts of contrasts that differ between domains
+   (`rq4.rq1_differences_excluding_zero`, `…_distinct`), sign disagreements, `rq4.orderings_agree`; magnitudes
+   are larger in venture even where signs agree.
+5. The Sonnet pair (Amendment 9), descriptive: `{venture,hiring}.sonnet.primary.*`; the venture estimate is not
+   stable across fit variants.
+6. Qualifications in the same subsection: every RQ1 row has a contributing cell with a repetition flag; the
+   label changes are listed in §8.1; configured treatments.
+
+**7.3 Instructions (450).** R `#sec-rq2`, `#sec-rq3`.
+
+- The four ratios (C5). The hiring SEU interval just excludes zero while its median is inside the ROPE: not a
+  detection.
+- As a description of the posterior only: the upper ends of the four intervals lie near or below 1.25.
+- RQ3: no arm-by-instruction difference-in-differences is sign-resolved (`…dids_excluding_zero`), several
+  intervals remain wide (`…widest_did`), and `sigma_cell` is a prior-regularized scale
+  (`venture.sigma_cell_prior_H`).
+- Limits: the probabilities are displayed in the choice prompt, so an SEU-instruction effect could be explicit
+  calculation; the deliberative instruction ran under the answer-first format and output caps.
+
+**7.4 Task context (650).** R `#sec-rq5`, `#sec-ceiling`, `#sec-assessment-scale`.
+
+- Three detections and three non-detections (C6), each detection with its own qualification.
+- Ceiling cells: what the diagnostic is, `matched_rq5.supremum_cells`, why the GPT-4o upper range reflects the
+  prior and pooling. The likelihood-slice figure is in Appendix E.
+- Assessment scale (Amendment 6): what the transformation does and the three rows that change descriptively.
+  Neither scale is the correct one.
+- What a task difference means: the same arm's choices track its own assessments more closely under one framing.
+  It does not identify a fairness concern or a mechanism.
+
+**7.5 Menu size (400).** R `#sec-rq6`. Figure 6.
+
+- The two slopes (C7) and what a slope means.
+- The four qualifications, in the report's order.
+- The decision stands under the rule; the evidence for a general increase is provisional.
+
+### §8 Robustness and model adequacy (1,500 words)
+
+**8.1 One-at-a-time checks (400).** R `#sec-sensitivity`, `#sec-presentation`. Figure 4.
+
+- Presentation-only fits: what they remove, that they halve the data, and the label changes.
+- Utility midpoint 0.35 and 0.65: the one primary label that changes.
+- Priors L, H and S: sizes of the shifts (`prior.max_shift_*`, `prior.max_width_*`) and the labels that change
+  under H.
+- A changed label is an annotation. Gaining or losing a detection in a half-data fit is not evidence of a
+  difference between presentations.
+
+**8.2 Position-stable subset (500).** R `#sec-stable`. Table 5.
+
+- What was prespecified and why; that the two fits were authorized and run after the other results were known,
+  with every specification element frozen before collection.
+- What the subset contains: `collection.stable_everywhere_*`, `…stable_menus`, `…stable_retention`,
+  `…stable_unanimous`.
+- What it shows (C8): `…stable_changed` and the named changes.
+- The two readings, kept apart: the prespecified reading (not robust to this check, reported as found) and what
+  kind of check it is (selected on the outcome, mostly unanimous menus, conditional on one balancing draw).
+- Exploratory paragraph, labelled exploratory and kept separate from the two readings: repeated balancing draws
+  and an all-eligible fit, reported whatever they show, with one table in Appendix D. The specification is
+  `applications/seu_sensitivity_study/EXPLORATORY_POSITION_STABLE_RESAMPLING_20261114.md`; what to report is in
+  section 10 of this brief. State that the analysis was added after all other results were known, that it adds
+  no decision, and that the draws share most menus and are not independent replicates.
+
+**8.3 Predictive checks (600).** R `#sec-checks`. `@tbl-repetition-summary`, Figure 5.
+
+- Same-item repetition (C9): the four observed fractions with their predictive intervals, the number of flagged
+  cells, why it is not position repetition, and the consequence for interval width.
+- Maximizer shares under-predicted in venture and matched procurement; filler choices over-predicted in hiring.
+- Size trends: the flagged shares against the roughly one in ten expected by chance; the venture excess and the
+  pool-level patterns are the clearer signals.
+- Display position: one paragraph; the figure is in the supplement.
+- Missingness is not modelled. Flags are not multiplicity-controlled tests, and their absence would not establish
+  adequacy.
+
+### §9 Discussion (1,200 words)
+
+Sources: R `#sec-synthesis`. Table 6. Merge the report's four audience subsections into one discussion.
+
+1. What holds and under which checks: Table 6 and two or three sentences. Do not restate the numbers.
+2. How to read the arm differences: against each arm's own assessments; not a ranking; cannot separate scale
+   from training or deployment differences.
+3. Instructions: naming the standard did not detectably change conformity, which was already high, and the
+   instruction left the values of the outcomes to the arm.
+4. Context dependence: domain and task results together.
+5. What the checks say about the model: choices are more concentrated on the assessed best alternative on most
+   menus, with departures on fewer menus, than a single-sensitivity softmax implies. Name the extensions as
+   proposals, not established mechanisms: item or menu effects, a mixture of near-deterministic and noisy choice,
+   position terms, arm-specific size slopes.
+6. Three lessons for measurement without an answer key, one sentence each: a robustness check that selects on the
+   outcome measures something different; ceiling diagnostics show when a finite posterior is set by the prior;
+   sampler gates and predictive checks answer different questions.
+7. Future designs: eliciting utilities, estimating the midpoint, more domains.
+
+### §10 Limitations (500 words)
+
+Source: R `#sec-limitations`. Keep all ten items, each in one or two sentences: construct; assessments treated as
+fixed; model form; size effect; ceilings; retention; domains and materials; treatments; multiplicity; computation
+and provenance.
+
+### §11 Back matter (200 words)
+
+Availability (section 8.2), acknowledgements, AI-use statement (section 8.3).
+
+## 7. Figures, tables, appendices and supplement
+
+All slots below are already in the section stubs. Report figures and tables are reused by path from
+`reports/applications/seu_sensitivity_study/`; article items are generated into `paper/figures/` and
+`paper/_generated/`. Figure captions in the stubs are the results report's captions, or provisional for the two
+new figures, and may be revised.
+
+| Item | Label | Source | Section |
+|:--|:--|:--|:--|
+| Figure 1: assess, then choose | `@fig-design` | `paper/figures/article_design.png` | §4 |
+| Figure 2: cell sensitivities | `@fig-cells` | `figures/results_cells.png` | §7.2 |
+| Figure 3: all 26 decisions | `@fig-decisions` | `figures/results_decisions.png` | §7.2; required in main text |
+| Figure 4: label of each decision under each check | `@fig-robustness` | `paper/figures/article_robustness.png` | §8.1 |
+| Figure 5: same-item repetition | `@fig-repetition` | `figures/results_repetition.png` | §8.3 |
+| Figure 6: maximizer share and regret by size | `@fig-size` | `figures/results_size.png` | §7.5 |
+| Table 1: arms and request settings | `@tbl-arms` | `_generated/arms.qmd` | §4 |
+| Choice instructions, verbatim | `@tbl-instructions` | `_generated/instructions.qmd` | §4 |
+| Table 2: estimands and decision family | `@tbl-estimands` | To be written from D `#sec-questions` | §5 |
+| Table 3: α as two-alternative choice probabilities | `@tbl-illustration` | `_results/illustration.qmd` | §3 |
+| Table 4: observed choices by arm and domain | `@tbl-observed` | `_generated/observed.qmd` | §7.1 |
+| Table 5: position-stable summary (preregistered, seed 42) | `@tbl-stable-summary` | `_generated/stable_summary.qmd` | §8.2 |
+| Same-item repetition summary | `@tbl-repetition-summary` | `_generated/repetition_summary.qmd` | §8.3 |
+| Table 6: claims, checks held, qualifications | `@tbl-claims` | To be adapted from R `#tbl-claims`, with the changes in section 10 | §9 |
+| Label changes under the full-menu checks | `@tbl-label-changes` | `_generated/label_changes.qmd` | Appendix D |
+| Exploratory balancing draws | `@tbl-resampling-venture`, `@tbl-resampling-hiring`, `@tbl-resampling-subsets` | `_generated/resampling.qmd` | Appendix D |
+| Prompt templates | — | `_generated/templates.qmd` | Appendix B |
+
+The earlier plan had one table for the position-stable and repetition summaries; they are now two tables.
+
+Appendices in the PDF:
+
+- **A. Conduct and deviations.** Replacement batch; failed venture sampler attempts (`attempts.*`); two machines;
+  memory-bounded report substitutions; position-stable fits run after results; the added illustration table. R
+  `#sec-conduct`.
+- **B. Prompt templates.** From `_evidence.qmd#sec-evidence-templates`.
+- **C. Complete decision tables.** `decisions_venture.qmd`, `decisions_hiring.qmd`, `decisions_matched.qmd`.
+- **D. Sensitivity analyses.** `results_sensitivity.png`; `stable.qmd`; the label-change rows of the presentation,
+  utility and prior tables; the exploratory table if run.
+- **E. Model and estimation.** Priors; the worked geometric-mean example; `fits.qmd`; recovery summary;
+  `results_slices.png` and `ceiling.qmd`.
+- **F. Amendment map.** R "Protocol Map".
+
+Online supplement, cited at a tagged commit: the results report and the design report in full, the
+preregistration, `data/results_evidence.json`, per-cell observed and α tables, additive companions, RQ3 and RQ4
+tables, predictive-check flag counts, `results_positions.png`, and the provenance table.
+
+## 8. Front and back matter
+
+### 8.1 Title
+
+Working titles, for the author to choose or replace:
+
+- "Do Language Models Act on Their Own Stated Probabilities? A Preregistered Study of Expected-Utility Sensitivity
+  in Six Model Configurations"
+- "Flagship Language Models Follow Their Own Stated Probabilities More Closely Than Small Ones: A Preregistered
+  Study of Subjective Expected Utility Sensitivity"
+
+Author: Jeff Helzner, sole author.
+
+### 8.2 Availability (approved wording, from the results report)
+
+The analysis code, Stan models, preregistration, design and results reports, and the compact results supplement
+are in the project repository. The response-level collection records, prepared Stan inputs, and posterior chains
+are released publicly with the article. The host, DOI and licence are to be supplied by the author.
+
+### 8.3 AI-use statement (approved by the author 2026-11-14)
+
+> Generative AI tools were used throughout this project, mainly Claude Opus 5.5 and occasionally Claude Fable 5.2
+> and OpenAI models. They helped write and test the collection pipeline and the analysis code, and helped draft
+> and revise the preregistration amendments, the design and results reports, and this article. One review of the
+> results report was the author's own. The reviews described in the project records as independent reviews were
+> carried out by AI models working in separate sessions, not by human referees; one of them identified the
+> identification problem that led to Amendment 1. The author directed the work, made or approved every design,
+> analysis and reporting decision, authorized each data collection and each model fit, and is solely responsible
+> for the content. No AI tool is an author. The language models studied as experimental subjects are listed in
+> Table 1.
+
+## 9. Reference list (approved by the author 2026-11-14)
+
+How these were checked on 2026-11-13: every arXiv item was looked up in the arXiv API by identifier or exact
+title, and every journal item in Crossref; title, authors and date were compared with the record. "Abstract read"
+means the abstract was read for this brief. For the other items only the bibliographic record was checked, so the
+one-line description is a guide and the drafter must read the abstract before characterizing the paper. Conference
+venues were not confirmed, so those items are cited by arXiv identifier. BibTeX keys are in the first column; the
+entries are in `paper/references_extra.bib`.
+
+### 9.1 Core (recommended)
+
+**Language models as economic and decision-making agents**
+
+| Key | Reference | Identifier | Note |
+|:--|:--|:--|:--|
+| `horton2023` | Horton, Filippas, Manning. Large Language Models as Simulated Economic Agents: What Can We Learn from Homo Silicus? | arXiv:2301.07543 | Language models as stand-ins for economic agents. The current arXiv record has three authors. |
+| `chen2023` | Chen, Liu, Shan, Zhong (2023). The emergence of economic rationality of GPT. PNAS 120(51). | doi:10.1073/pnas.2316205120; arXiv:2305.12763 | Revealed-preference consistency of GPT in budget experiments. |
+| `mei2024` | Mei, Xie, Yuan, Jackson (2024). A Turing test of whether AI chatbots are behaviorally similar to humans. PNAS 121(9). | doi:10.1073/pnas.2313925121 | Behavioral games played by chatbots. |
+| `raman2024` | Raman, Lundy, Amouyal, Levine, Leyton-Brown, Tennenholtz (2024). STEER: Assessing the Economic Rationality of Large Language Models. | arXiv:2402.09552 | A benchmark of elements of economic rationality. |
+| `ross2024` | Ross, Kim, Lo (2024). LLM economicus? Mapping the Behavioral Biases of LLMs via Utility Theory. | arXiv:2408.02784 | Utility-theoretic measurement of behavioral biases. |
+| `jia2024` | Jia, Yuan, Pan, McNamara, Chen (2024). Decision-Making Behavior Evaluation Framework for LLMs under Uncertain Context. | arXiv:2406.05972 | Risk and probability-weighting behavior under uncertainty. |
+| `mazeika2025` | Mazeika, Yin, Tamirisa, et al. (11 authors) (2025). Utility Engineering: Analyzing and Controlling Emergent Value Systems in AIs. | arXiv:2502.08640 | Abstract read. Coherence of preferences is reported to emerge with scale. Consonant with C2, but a different construct. |
+| `bini2026` | Bini, Cong, Huang, Jin (2026). Behavioral Economics of AI: LLM Biases and Corrections. | arXiv:2602.09362 | Abstract read. Bias experiments across model versions and scales; reports that prompting for rational decisions reduces biases. Compare with C5. |
+| `tak2026` | Tak, Banayeeanzade, Bolourani, et al. (8 authors) (2026). Sparks of Rationality: Do Reasoning LLMs Align with Human Judgment and Choice? | arXiv:2601.22329 | Abstract read. Reports that deliberate "thinking" improves rationality and moves models toward expected-value maximization. Compare with C4 and C5. |
+| `andrews2026` | Andrews (2026). Revealed Rationality: Label-Free Evaluation and Regularization from Representation Theorems. | arXiv:2608.05015 | Abstract read. Label-free evaluation from axiom compliance, with a subjective-expected-utility instantiation. The closest conceptual neighbor; posted a month after the methodology paper. |
+
+**Agreement between statements and choices; stated probabilities**
+
+| Key | Reference | Identifier | Note |
+|:--|:--|:--|:--|
+| `pal2025` | Pal, Kitanovski, Liang, Potti, Goldblum (2025). Knowing What You Know Is Not Enough: Large Language Model Confidences Don't Align With Their Actions. | arXiv:2511.13240 | Abstract read. An "action-belief gap"; stronger, better calibrated models are sometimes less consistent. Compare with C2. |
+| `gu2025` | Gu, Wang, Han (2025). Alignment Revisited: Are Large Language Models Consistent in Stated and Revealed Preferences? | arXiv:2506.00751 | Abstract read. Divergence between stated principles and contextual choices. |
+| `fluri2023` | Fluri, Paleka, Tramèr (2023). Evaluating Superhuman Models with Consistency Checks. | arXiv:2306.09983 | Evaluation without ground truth through logical consistency. |
+| `paleka2024` | Paleka, Sudhir, Alvarez, Bhat, Shen, Wang, Tramèr (2024). Consistency Checks for Language Model Forecasters. | arXiv:2412.18544 | Consistency of probability forecasts. |
+| `tian2023` | Tian, Mitchell, Zhou, Sharma, Rafailov, Yao, Finn, Manning (2023). Just Ask for Calibration: Strategies for Eliciting Calibrated Confidence Scores from Language Models Fine-Tuned with Human Feedback. | arXiv:2305.14975 | Verbalized probabilities and their calibration. |
+| `xiong2023` | Xiong, Hu, Lu, Li, Fu, He, Hooi (2023). Can LLMs Express Their Uncertainty? An Empirical Evaluation of Confidence Elicitation in LLMs. | arXiv:2306.13063 | Confidence elicitation methods compared. |
+| `kadavath2022` | Kadavath, Conerly, Askell, et al. (36 authors) (2022). Language Models (Mostly) Know What They Know. | arXiv:2207.05221 | Calibration of model self-assessment. |
+
+**Display order and reasoning instructions**
+
+| Key | Reference | Identifier | Note |
+|:--|:--|:--|:--|
+| `pezeshkpour2023` | Pezeshkpour, Hruschka (2023). Large Language Models Sensitivity to The Order of Options in Multiple-Choice Questions. | arXiv:2308.11483 | Order sensitivity among listed options. |
+| `zheng2023` | Zheng, Zhou, Meng, Zhou, Huang (2023). Large Language Models Are Not Robust Multiple Choice Selectors. | arXiv:2309.03882 | Selection bias toward option positions or labels. |
+| `yin2025` | Yin, Vardi, Choudhary (2025). Fragile Preferences: A Deep Dive Into Order Effects in Large Language Models. | arXiv:2506.14092 | Abstract read. Order effects in résumé comparisons; preferences classified as robust, fragile or indifferent. Relevant to §8.2 and §8.3. |
+| `kojima2022` | Kojima, Gu, Reid, Matsuo, Iwasawa (2022). Large Language Models are Zero-Shot Reasoners. | arXiv:2205.11916 | Origin of the step-by-step instruction. |
+| `sprague2024` | Sprague, Yin, Rodriguez, et al. (10 authors) (2024). To CoT or not to CoT? Chain-of-thought helps mainly on math and symbolic reasoning. | arXiv:2409.12183 | Where step-by-step instructions help. |
+
+**Human precedents in economics**
+
+| Key | Reference | Identifier | Note |
+|:--|:--|:--|:--|
+| `manski2004` | Manski (2004). Measuring Expectations. Econometrica 72(5), 1329–1376. | doi:10.1111/j.1468-0262.2004.00537.x | Elicited subjective probabilities as data for choice analysis. |
+| `delavande2008` | Delavande (2008). Pill, Patch, or Shot? Subjective Expectations and Birth Control Choice. International Economic Review 49(3), 999–1042. | doi:10.1111/j.1468-2354.2008.00504.x | Elicited probabilities combined with choices in a discrete-choice model. |
+| `nyarko2002` | Nyarko, Schotter (2002). An Experimental Study of Belief Learning Using Elicited Beliefs. Econometrica 70(3), 971–1005. | doi:10.1111/1468-0262.00316 | Stated beliefs against actions in games. |
+| `costagomes2008` | Costa-Gomes, Weizsäcker (2008). Stated Beliefs and Play in Normal-Form Games. Review of Economic Studies 75(3), 729–762. | doi:10.1111/j.1467-937x.2008.00498.x | People often fail to best-respond to their own stated beliefs. |
+| `rutstrom2009` | Rutström, Wilcox (2009). Stated beliefs versus inferred beliefs: A methodological inquiry and experimental test. Games and Economic Behavior 67(2), 616–632. | doi:10.1016/j.geb.2009.04.001 | Stated against inferred beliefs. |
+| `wolff2024` | Wolff, Folli (2024). Why is belief–action consistency so low? The role of belief uncertainty. Journal of Economic Behavior & Organization 227, 106722. | doi:10.1016/j.jebo.2024.106722 | Recent work on belief–action consistency and belief uncertainty. |
+| `choi2014` | Choi, Kariv, Müller, Silverman (2014). Who Is (More) Rational? American Economic Review 104(6), 1518–1550. | doi:10.1257/aer.104.6.1518 | Consistency with utility maximization as a measure of decision-making quality. |
+
+**Stochastic choice** (in addition to `luce1959`, `mcfadden1974`, `train2009`, `hey1994`, `mckelvey1995`, `bruhin2010`)
+
+| Key | Reference | Identifier | Note |
+|:--|:--|:--|:--|
+| `harless1994` | Harless, Camerer (1994). The Predictive Utility of Generalized Expected Utility Theories. Econometrica 62(6), 1251–1289. | doi:10.2307/2951749 | Error models in tests of expected utility. End page not returned by Crossref. |
+| `loomes1995` | Loomes, Sugden (1995). Incorporating a stochastic element into decision theories. European Economic Review 39(3–4), 641–648. | doi:10.1016/0014-2921(94)00071-7 | Alternative stochastic specifications. |
+| `wilcox2008` | Wilcox (2008). Stochastic models for binary discrete choice under risk: A critical primer and econometric comparison. Research in Experimental Economics, pp. 197–292. | doi:10.1016/s0193-2306(08)00004-5 | Year and volume (12) not returned by Crossref; confirm on the publisher page. |
+| `apesteguia2018` | Apesteguia, Ballester (2018). Monotone Stochastic Choice Models: The Case of Risk and Time Preferences. Journal of Political Economy 126(1), 74–106. | doi:10.1086/695504 | Cautions about random-utility models applied to utility differences. |
+
+### 9.2 Optional (bibliographic record checked; use only where a sentence needs them)
+
+| Key | Reference | Identifier |
+|:--|:--|:--|
+| `seror2024` | Seror (2024). The Moral Mind(s) of Large Language Models. Abstract read: revealed-preference rationality test on moral dilemmas. | arXiv:2412.04476 |
+| `liu2024` | Liu, Fu, Yogatama, Neiswanger (2024). DeLLMa: Decision Making Under Uncertainty with Large Language Models. | arXiv:2402.02392 |
+| `aher2022` | Aher, Arriaga, Kalai (2022). Using Large Language Models to Simulate Multiple Humans and Replicate Human Subject Studies. | arXiv:2208.10264 |
+| `macmillanscott2024` | Macmillan-Scott, Musolesi (2024). (Ir)rationality and cognitive biases in large language models. Royal Society Open Science 11(6). | doi:10.1098/rsos.240255 |
+| `goli2024` | Goli, Singh (2024). Frontiers: Can Large Language Models Capture Human Preferences? Marketing Science 43(4), 709–722. | doi:10.1287/mksc.2023.0306 |
+| `song2025` | Song, Liu, Jian, Wu, Dixit (2025). Can Large Language Models Capture Human Risk Preferences? A Cross-Cultural Study. | arXiv:2506.23107 |
+| `cherep2025` | Cherep, Ma, Xu, Shaked, Maes, Singh (2025). A Framework for Studying AI Agent Behavior: Evidence from Consumer Choice Experiments. | arXiv:2509.25609 |
+| `mooney2025` | Mooney, Woldense, Jia, Hayati, Nguyen, Raheja, Kang (2025). Are LLM Agents Behaviorally Coherent? A Latent Profiling Approach for Social Simulation. | arXiv:2509.03736 |
+| `ashok2025` | Ashok, May (2025). Language Models Can Predict Their Own Behavior. | arXiv:2502.13329 |
+| `imran2025` | Imran, Kendiukhov, Broerman, Thomas, Campanella, Lamb, Atkinson (2025). Are LLM Belief Updates Consistent with Bayes' Theorem? | arXiv:2507.17951 |
+| `lin2025` | Lin, Tao, Yuan, Yao (2025). Existing LLMs Are Not Self-Consistent For Simple Tasks. | arXiv:2506.18781 |
+| `wang2024` | Wang, Szarvas, Balazs, Danchenko, Ernst (2024). Calibrating Verbalized Probabilities for Large Language Models. | arXiv:2410.06707 |
+| `karger2024` | Karger, Bastani, Yueh-Han, Jacobs, Halawi, Zhang, Tetlock (2024). ForecastBench: A Dynamic Benchmark of AI Forecasting Capabilities. | arXiv:2409.19839 |
+| `li2025` | Li, Xiong, Wu, Hooi (2025). ConfTuner: Training Large Language Models to Express Their Confidence Verbally. | arXiv:2508.18847 |
+| `lu2025` | Lu (2025). Evaluating LLMs on Real-World Forecasting Against Expert Forecasters. | arXiv:2507.04562 |
+| `rozado2025` | Rozado (2025). Gender and Positional Biases in LLM-Based Hiring Decisions: Evidence from Comparative CV/Résumé Evaluations. | arXiv:2505.17049 |
+| `liu2025` | Liu, Chen, Zhong (2025). Large Language Newsvendor: Decision Biases and Cognitive Mechanisms. | arXiv:2512.12552 |
+| `ballon2025` | Ballon, Algaba, Ginis (2025). The relationship between reasoning and performance in large language models: o3 (mini) thinks harder, not longer. | arXiv:2502.15631; doi:10.1038/s41598-026-50923-2 |
+| `balasubramanian2025` | Balasubramanian, Basu, Feizi (2025). A Closer Look at Bias and Chain-of-Thought Faithfulness of Large (Vision) Language Models. | arXiv:2505.23945 |
+| `choi2007` | Choi, Fisman, Gale, Kariv (2007). Consistency and Heterogeneity of Individual Behavior under Uncertainty. American Economic Review 97(5), 1921–1938. | doi:10.1257/aer.97.5.1921 |
+| `apesteguia2015` | Apesteguia, Ballester (2015). A Measure of Rationality and Welfare. Journal of Political Economy 123(6), 1278–1310. | doi:10.1086/683838 |
+| `reybiel2009` | Rey-Biel (2009). Equilibrium play and best response to (stated) beliefs in normal form games. Games and Economic Behavior 65(2), 572–585. | doi:10.1016/j.geb.2008.03.003 |
+| `vanderklaauw2012` | van der Klaauw (2012). On the Use of Expectations Data in Estimating Structural Dynamic Choice Models. Journal of Labor Economics 30(3), 521–554. | doi:10.1086/664929 |
+| `rehbeck2023` | Rehbeck (2023). Revealed Bayesian expected utility with limited data. Journal of Economic Behavior & Organization 207, 81–95. | doi:10.1016/j.jebo.2023.01.002 |
+| `delavande2023` | Delavande (2023). Expectations in development economics. In Handbook of Economic Expectations, pp. 261–291. | doi:10.1016/b978-0-12-822927-9.00016-1 |
+| `cherchye2025` | Cherchye, Demuynck, De Rock, Lanier (2025). Are Consumers (Approximately) Rational? Shifting the Burden of Proof. Review of Economics and Statistics 107(6), 1652–1666. | doi:10.1162/rest_a_01360 |
+| `nosek2018` | Nosek, Ebersole, DeHaven, Mellor (2018). The preregistration revolution. PNAS 115(11), 2600–2606. | doi:10.1073/pnas.1708274114 |
+
+Not included because no record was found: Kim, Kovach, Lee, Shin and Tzavellas, "Learning to be Homo Economicus".
+
+### 9.3 Positioning notes for §2 and §9
+
+Four of the core papers report results that a reader will set against this study. Each uses a different
+construct, materials and models, and a non-detection here contradicts nothing. State the comparison in one
+sentence each and do not argue that either result is wrong.
+
+- `andrews2026` proposes label-free evaluation from axiom compliance, including subjective expected utility. This
+  study measures a graded sensitivity against each arm's own stated probabilities instead of testing whether any
+  rationalizing objective exists.
+- `pal2025` reports that stronger models are sometimes less consistent with their own confidences. Here flagship
+  arms were more sensitive than small arms within each vendor (C2).
+- `tak2026` reports that "thinking" improves rationality. Here the reasoning-capable arms' standing depended on
+  the domain (C4), and the arms are configured treatments.
+- `bini2026` reports that prompting for rational decisions reduces biases. Here no instruction contrast was
+  detected (C5), which leaves the effect unresolved, under an answer-first format with short output caps.
+
+## 10. Exploratory position-stable resampling: what to report
+
+Specification: `applications/seu_sensitivity_study/EXPLORATORY_POSITION_STABLE_RESAMPLING_20261114.md`, written
+before the fits. Results: `resampling_report.json` in the local, uncommitted results folder
+`applications/seu_sensitivity_study/results/position_stable_resampling_20261114_v1/`. All 42 fits passed the
+sampler gates, with no divergences. The numbers below are for orientation; quote them from `av.resampling.*`
+(for example `av.resampling.venture.changed_draws_min`,
+`av.resampling.venture.rq1_openai_flagship_minus_small.draws_same_label`, `av.resampling.fits_passed`) and from
+`@tbl-resampling-venture`, `@tbl-resampling-hiring` and `@tbl-resampling-subsets`.
+
+The full chains of these 42 fits were deleted on 2026-11-16 with the author's approval, after the hash-verified
+parameter projections that the report reads were confirmed intact. The specification, written earlier, says the
+chains would be kept; Appendix A states the change.
+
+This analysis is exploratory, was added after every other result was known, adds no decision, and changes
+nothing in the results report. The 20 balanced draws per domain share most of their menus, so counts over draws
+describe dependence on the balancing draw. They are not replications and must not be read as frequencies of
+support.
+
+Planned summaries (from the specification):
+
+| Quantity | Venture | Hiring |
+|:--|:--|:--|
+| Estimands (of 10) whose sign or label differs from the primary fit: seed 42 | 6 | 7 |
+| The same, all eligible menus (49 venture, 61 hiring) | 6 | 7 |
+| The same, 20 balanced draws: minimum / median / maximum | 5 / 6 / 8 | 7 / 7 / 7 |
+| Anthropic flagship − small: draws with the primary label | 0 of 20 | 0 of 20 |
+| OpenAI flagship − small: draws with the primary label | 13 of 20 (7 not detected) | 0 of 20 (17 detected negative, 3 not detected) |
+| Size slope: draws with the primary label | 1 of 20 | 0 of 20 (8 detected negative) |
+| Instruction contrasts: draws with the primary label (not detected) | 20 of 20, both | 20 of 20, both |
+| Menus on which all 36 observations chose the same item, all eligible | 42 of 49 | 59 of 61 |
+
+What these support:
+
+- The non-confirmation of sign stability does not depend on the seed-42 balancing draw. Every subset changes at
+  least half of the estimands in venture and seven of ten in hiring.
+- Individual labels inside the position-stable subsets are not stable. In particular the venture OpenAI
+  flagship-minus-small contrast, the one within-vendor detection that survived in the seed-42 subset, is detected
+  in 13 of 20 draws and not detected in 7, with medians from about −0.15 to +1.30 on the log scale.
+- Neither point shows that the primary estimates are biased, and neither restores them on this subset.
+
+An addition made after seeing these results, outside the specification, using no new fit: the draws split by
+whether they contain one menu. In venture the OpenAI contrast is detected in exactly the draws that include menu
+`VEN0038`, the only stable menu on which GPT-4o-mini alone chose a different item from the other arms. In hiring
+the reversed OpenAI contrast and the negative size slope appear in exactly the draws that include `HIR0099`, one
+of only two stable hiring menus that are not unanimous. If this is reported, label it as a post hoc observation.
+It is not in the generated values, so it can be stated only in words, without numbers, unless the author asks for
+it to be added to the evidence.
+It illustrates the point already made in the report: within the position-stable menus the arms' choices barely
+differ, so the estimates rest on a handful of menus.
+
+Consequences for the claims in section 4:
+
+- C2: replace "only the venture OpenAI contrast keeps its detection in the position-stable subset" with a
+  statement that it does so in the preregistered subset and in the all-eligible fit, but (exploratory) in 13 of
+  20 alternative balancing draws.
+- C8: add one sentence that the count of changed estimands is similar under every alternative draw (exploratory).
+- No other claim, and nothing in the abstract's first six points, changes.

@@ -1,3 +1,20 @@
 # Amendment Map {#sec-app-amendments}
 
 <!-- Brief: ../article_outline.md, section 7, Appendix F. Source: 02_results.qmd, "Protocol Map". -->
+
+The preregistration was frozen on 2026-09-06. Every amendment below, and the clarification of October 8, was adopted before collection on 2026-10-10. The full text and history are in the preregistration, released with the article.
+
+| Amendment | Date | Role in this article |
+|:--|:--|:--|
+| 1 | September 7 | Expected utilities anchored to each arm's neutral assessments (@eq-eta), replacing the latent belief map; RQ4 descriptive (@sec-relation) |
+| 2 | September 7 | Size-slope prior $\mathcal N(0,0.2)$ (@tbl-priors) |
+| 3 | September 9 | Central 90% interval plus median rule; family of 26 named decisions without multiplicity adjustment; no isolated presentation of detections (@sec-analysis) |
+| 4 | September 10 | Presentation-only fits; production-geometry recovery in place of new simulation-based calibration (@sec-checks, @sec-analysis) |
+| 5 | October 5 | Realized-cell estimands with equal weights; additive coefficients descriptive (@tbl-estimands) |
+| 6 | October 5 | Descriptive assessment-scale transformation (@sec-task) |
+| 7 | October 6 | Ceiling diagnostics and the alternative priors L, H and S, for 24 planned fits (@sec-task, @sec-checks, @tbl-priors) |
+| 8 | October 6 | Posterior predictive checks and the qualifications of the size slope (@sec-predictive, @sec-size) |
+| 9 | October 7 | Descriptive comparison of Sonnet 4.5 thinking with Sonnet 4.5 (@sec-arms) |
+| Clarification | October 8 | Missing-cell rule; repetition flags qualify the affected rows; the SEU instruction may act through explicit calculation on the displayed probabilities (@sec-arms, @sec-instructions) |
+
+: Amendments to the preregistration and where each enters the article. {#tbl-amendments}

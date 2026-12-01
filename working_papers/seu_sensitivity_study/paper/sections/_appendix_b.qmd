@@ -2,4 +2,6 @@
 
 <!-- Frozen templates, verbatim. Braced names are filled in for each request. -->
 
+The assessment and choice templates below are reproduced verbatim from the frozen study materials. Names in braces are filled in for each request: the item text, the consequence lines and the required probability format in the assessment request, and in the choice request the number of alternatives, the arm's own numbered assessments of them in the order of the presentation, and the instruction. The choice instruction is the only part of a choice request that differs between the three instructions.
+
 {{< include _generated/templates.qmd >}}

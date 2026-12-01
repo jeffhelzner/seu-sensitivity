@@ -1,5 +1,47 @@
 # Preregistered Analysis {#sec-analysis}
 
-<!-- Brief: ../article_outline.md, section 6, "§5 Preregistered analysis" (900 words).
-     Table of estimands and the decision family (label tbl-estimands): to be written from the design report,
-     01_study_design.qmd#sec-questions. -->
+<!-- Brief: ../article_outline.md, section 6, "§5 Preregistered analysis" (900 words). -->
+
+## Timeline
+
+The preregistration was frozen on 2026-09-06. Nine dated amendments and one clarification followed, all before collection on 2026-10-10: assessment anchoring and the size-slope prior (Amendments 1 and 2, September 7), the decision contract (Amendment 3, September 9), presentation-only fits (Amendment 4, September 10), realized-cell estimands and a descriptive assessment-scale transformation (Amendments 5 and 6, October 5), ceiling diagnostics, prior variants and expanded predictive checks (Amendments 7 and 8, October 6), a descriptive comparison of the two Sonnet arms (Amendment 9, October 7), and a clarification on missing cells, repetition flags and the reading of the SEU instruction (October 8). @sec-app-amendments maps each to the analyses below.
+
+## Estimands
+
+@tbl-estimands lists the six research questions. All primary comparisons are differences of realized cell log sensitivities $\ell_c$ (@eq-cell), including the cell deviations, averaged with fixed equal weights within each posterior draw (Amendment 5). The RQ1 contrast between arms $a$ and $b$ in a domain averages $\ell_{a,p}-\ell_{b,p}$ over the three instructions $p$; RQ2 averages each instruction-minus-neutral difference over the six arms; RQ5 averages each arm's hiring-minus-procurement difference over the instructions in the matched fit; and RQ6 is the size slope $\gamma_{\mathrm{size}}$. Because the averages are of logarithms, an exponentiated contrast is a ratio of geometric-mean sensitivities, not of arithmetic means (@sec-app-model gives a worked example). A ratio of 2 doubles the log odds of the higher-valued alternative for a given expected-utility gap; it does not double the rate at which the best alternative is chosen. An exponentiated size slope multiplies $\alpha$ per added alternative. Reported ratios are exponentiated posterior quantiles of the draw-wise contrast, not ratios of the cell medians shown in @fig-cells.
+
+| Question | Comparison | Estimand | Named decisions | Status |
+|:--|:--|:--|:--|:--|
+| RQ1 | Arms | Equal-weight average over instructions of $\ell_a-\ell_b$: five arms against GPT-4o, plus OpenAI (GPT-4o − GPT-4o-mini) and Anthropic (Sonnet 4.5 − Haiku 4.5) flagship minus small | 7 per domain | Confirmatory |
+| RQ2 | Instructions | Equal-weight average over arms of $\ell_p-\ell_{\mathrm{neutral}}$, for the SEU and deliberative instructions | 2 per domain | Confirmatory |
+| RQ3 | Arm-by-instruction heterogeneity | $\sigma_{\mathrm{cell}}$, cell deviations and differences-in-differences | None | Descriptive |
+| RQ4 | Agreement between the two domains | Venture minus hiring differences of the RQ1 and RQ2 contrasts, from independent posteriors; all 15 pairwise orderings of the arms | None | Descriptive |
+| RQ5 | Task context | For each arm, equal-weight average over instructions of matched hiring minus matched procurement | 6 | Confirmatory |
+| RQ6 | Menu size | $\gamma_{\mathrm{size}}$, the change in log sensitivity per added alternative | 1 per domain | Confirmatory |
+| Family | | $2\times(7+2+1)+6$ | 26 named, 24 distinct up to sign | No multiplicity adjustment |
+
+: Research questions, estimands and the preregistered decision family. Contrasts are computed within each posterior draw. The OpenAI flagship-minus-small contrast is the sign reversal of the GPT-4o-mini − GPT-4o contrast, so each domain's seven RQ1 decisions contain six distinct comparisons. The matched fit's size slope is a sensitivity estimate, not a decision. {#tbl-estimands}
+
+## Decision Rule
+
+For a contrast with posterior 5th percentile $L$, median $M$ and 95th percentile $U$, a *detection* requires
+
+$$
+(L>0\ \text{or}\ U<0)\quad\text{and}\quad |M|>\rho,
+$$ {#eq-decision}
+
+with $\rho=\log 1.25$ for RQ1, RQ2 and RQ5 and $\rho=\log 1.05$ per added alternative for RQ6, about $1.05^6\approx1.34$ across sizes two to eight. Direction follows the median. The rule combines two established ingredients. A central 90% interval that excludes zero means that the posterior probability of the median's sign is at least 0.95, a quantity called the probability of direction [@makowski2019]. A region of practical equivalence (ROPE) sets aside effects too small to matter [@kruschke2013; @kruschke2018]. The combination is the study's own. It is more permissive than the better-known rule that rejects a value only when the 95% highest-density interval lies wholly outside the ROPE, because only the median must clear the threshold, and it has no equivalence outcome. A contrast that fails the rule is *not detected*, which leaves it unresolved; it is not evidence of no effect. The thresholds were adopted as substantive planning choices at the preregistration, and Amendment 3 fixed the central 90% interval and the condition on the median.
+
+The family has 26 named decisions, 24 distinct up to sign (@tbl-estimands). There is no multiplicity adjustment. Hierarchical shrinkage and the ROPE were the predeclared mitigations, every member of the family is reported (@fig-decisions, @sec-app-decisions), and Amendment 3 prohibits presenting a detected contrast in isolation.
+
+## Descriptive Analyses
+
+Several preregistered analyses are descriptive: RQ3 and RQ4; the assessment-scale transformation (Amendment 6); the comparison of the two Sonnet arms (Amendment 9); the presentation, utility, prior and position-stable sensitivity analyses; the ceiling diagnostics (Amendment 7); and the posterior predictive checks (Amendment 8). They add context and qualifications, but they never add, cancel or replace a decision. When a sensitivity fit applies the decision rule, the result is an annotation, such as "prior-sensitive under prior H".
+
+## Fit Plan and Checks
+
+The plan has 24 fits. Fifteen are base fits: for venture, hiring and the matched comparison, the primary fit, fits to presentation 1 only and presentation 2 only, and refits with the utility midpoint at 0.35 and 0.65. Nine more refit the three primary datasets under alternative priors L, H and S (Amendment 7, @sec-app-model). Each sensitivity fit changes one aspect of the primary fit, and no combination was fitted. Separately, the preregistration specifies a position-stable robustness analysis for the two domains (@sec-stable). Posterior predictive checks compare observed summaries with replicated choices from each fit, and ceiling diagnostics evaluate the prior-free likelihood of each cell to find cells whose data give no upper bound on sensitivity.
+
+## Recovery Evidence
+
+Before collection, the estimation procedure was checked by parameter recovery on the production geometry: {{< meta av.recovery.datasets_per_campaign >}} simulated datasets each for venture, hiring and the matched comparison, generated under the fitted model from known parameters on the frozen menus and assessments. After longer replacement runs for some datasets, all fits passed the sampler gates ({{< meta av.recovery.fits_passed >}}). Central 90% intervals covered the true realized contrasts in {{< meta av.recovery.venture_rq1_coverage >}} venture and {{< meta av.recovery.hiring_rq1_coverage >}} hiring RQ1 cases, {{< meta av.recovery.venture_rq2_coverage >}} and {{< meta av.recovery.hiring_rq2_coverage >}} RQ2 cases, and {{< meta av.recovery.matched_rq5_rq5_coverage >}} matched RQ5 cases; the size slope was covered in {{< meta av.recovery.venture_slope_coverage >}}, {{< meta av.recovery.hiring_slope_coverage >}} and {{< meta av.recovery.matched_rq5_slope_coverage >}} datasets. The limits are clear. The three campaigns form 40 coupled seed clusters with dependent contrast cases, not independent trials, so these proportions are not a formal calibration. No simulation-based calibration was run for the anchored model. And because the simulator is the fitted model, recovery says nothing about whether the model describes real choices; that is a question for the predictive checks (@sec-predictive).

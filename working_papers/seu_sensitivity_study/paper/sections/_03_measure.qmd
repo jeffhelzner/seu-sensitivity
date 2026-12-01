@@ -2,4 +2,60 @@
 
 <!-- Brief: ../article_outline.md, section 6, "§3 The measure" (1,200 words). -->
 
+The study measures how closely an arm's choices follow the expected-utility ranking implied by the arm's own stated probabilities. This section defines that quantity, explains how to read it, and states what the construction costs.
+
+## Anchored Expected Utility {#sec-anchored}
+
+Each domain has three ordered consequences (@sec-design). For arm $a$, domain $d$ and alternative $r$, a neutral assessment request elicited a probability vector $\boldsymbol q_{a,d,r}=(q_{a,d,r,1},q_{a,d,r,2},q_{a,d,r,3})$ over the worst, middle and best consequence. The analyst assigns the utilities $(0,u,1)$, with $u=0.5$ in the primary analysis, so the expected utility of the alternative for that arm is
+
+$$
+\eta_{a,d,r}=u\,q_{a,d,r,2}+q_{a,d,r,3},\qquad u=0.5.
+$$ {#eq-eta}
+
+These values are computed before any choice is modelled and are treated as data. The same $\eta$ is used under all three instructions for a given arm and domain, so the instructions are compared against a common benchmark. Choices do not revise the probabilities, and the utility midpoint is not estimated. In the vocabulary of subjective expected utility (SEU) [@savage1954], $\boldsymbol q$ stands for the arm's beliefs and $(0,u,1)$ for its utilities, but only the beliefs are supplied by the arm.
+
+## Choice Model {#sec-choice-model}
+
+Let $\mathcal A_m$ be the alternatives on menu $m$ and $c[m]$ the cell, one arm under one instruction in one domain or task, that received it. The probability of choosing $r$ is a multinomial logit, or softmax, in expected utility [@luce1959; @mcfadden1974; @train2009]:
+
+$$
+\Pr(Y_m=r)=\frac{\exp(\alpha_m\eta_r)}{\sum_{t\in\mathcal A_m}\exp(\alpha_m\eta_t)},
+\qquad
+\log\alpha_m=\ell_{c[m]}+\gamma_{\mathrm{size}}\,s_m,
+$$ {#eq-softmax}
+
+where $s_m$ is the menu size minus the fit's mean retained menu size, and
+
+$$
+\ell_c=\gamma_0+\boldsymbol X_c\boldsymbol\gamma+\sigma_{\mathrm{cell}}z_c
+$$ {#eq-cell}
+
+is the *realized cell log sensitivity*: an intercept, additive arm and instruction effects with GPT-4o and the neutral instruction as references, and a cell-specific deviation. The priors are $\gamma_0\sim\mathcal N(2.5,0.5)$, each $\gamma_j\sim\mathcal N(0,0.5)$, $\sigma_{\mathrm{cell}}\sim$ half-normal with scale $0.3$, $\gamma_{\mathrm{size}}\sim\mathcal N(0,0.2)$ and $z_c\sim\mathcal N(0,1)$, with normal distributions written as mean and standard deviation (@sec-app-model). Venture and hiring are fitted separately, and the matched comparison of tasks has its own fit (@sec-analysis).
+
+The parameter $\alpha$ is the *sensitivity*. Economists will recognize it as the scale, or inverse-noise, parameter of a logit random-utility model and as the precision parameter of logit quantal response [@mckelvey1995]; machine-learning readers will recognize an inverse temperature. *Conformity* names the construct, how closely choices follow the arm's own assessments; sensitivity is the parameter that measures it in this model. Two consequences of @eq-softmax are used throughout. First, for any two alternatives on the same menu, the log odds of choosing one over the other equal $\alpha_m(\eta_r-\eta_t)$, so sensitivity converts a gap in assessed expected utility into log odds. Second, $\alpha$ is not the probability of choosing the best alternative. That probability depends on the whole menu, and it falls mechanically as lower-valued alternatives are added even when $\alpha$ is constant. As $\alpha\to0$ choice becomes uniform on the menu; as $\alpha\to\infty$ it concentrates on the alternatives of maximal expected utility.
+
+## Reading a Sensitivity Value {#sec-reading}
+
+Expected utilities lie between 0 and 1, because the worst and best consequences receive utilities 0 and 1 and each arm's three probabilities sum to one. The scale is a convention: multiplying all utilities by a common factor divides every $\alpha$ by that factor and leaves every choice probability unchanged, so values of $\alpha$ are meaningful only relative to this normalization. A gap of $\Delta\eta=0.05$ corresponds, for example, to moving 10 percentage points of probability from the middle consequence to the best one, or 5 points from the worst to the best.
+
+@tbl-illustration translates each arm's neutral-instruction sensitivity into the probability of choosing the better of two alternatives whose expected utilities differ by $\Delta\eta=0.05$ or $0.10$, after shifting each posterior draw to a menu of two with the size slope. In venture, for instance, Haiku 4.5 picks the better alternative at $\Delta\eta=0.05$ with probability {{< meta rv.illus.venture_claude_haiku_4_5.p05 >}} (posterior median and central 90% interval), and GPT-4o with probability {{< meta rv.illus.venture_gpt_4o.p05 >}}. The table is an illustration added after the preregistration to aid interpretation (@sec-app-conduct); it carries no decision.
+
 {{< include ../../../reports/applications/seu_sensitivity_study/_results/illustration.qmd >}}
+
+The sensitivity $\alpha$ is not the sampling temperature that language-model providers expose. That setting is an input to the system that produces the choice. Sensitivity is estimated afterwards from how the recorded choices relate to assessed expected utilities, and a temperature of zero does not imply infinite sensitivity, because a deterministic answer can still select a lower-valued alternative.
+
+## Relation to the Methodology Paper {#sec-relation}
+
+The measure is the SEU-sensitivity framework of @helzner2026methodology, which treats SEU maximization as a standard of internal consistency among probabilities, utilities and choices, and treats $\alpha$ as a graded measure of adherence to it. The framework separates commitment to a standard from performance relative to it [@levi1980]: the model represents choice as if made by an agent committed to SEU maximization but with limited sensitivity to its implications. The methodology paper shows that $\alpha$ is identified when $\eta$ is fixed and at least one menu has unequal expected utilities. Its own implementation, however, does not fix $\eta$. It infers beliefs from embeddings of assessment text through a latent belief map whose parameters are estimated from the same choices.
+
+This study departs from that implementation, and the departure is Amendment 1 to the preregistration, adopted before collection. A pre-collection review found that at the production dimensions, with 60 items per domain and a high-dimensional text embedding, the belief map could rescale the expected-utility contrasts between items while an inverse rescaling of $\alpha$ left the choice likelihood unchanged. Fixing the consequence utilities removes the familiar affine indeterminacy of utility but not this trade-off between the belief map and sensitivity. Anchoring expected utilities to the probabilities each arm stated removes it. Anchoring also changes the estimand: the study estimates sensitivity to expected utilities built from stated probabilities and imposed utilities, not sensitivity to beliefs inferred from choices.
+
+## What Anchoring Costs {#sec-anchoring-costs}
+
+Anchoring makes the measure operational at a price.
+
+- **Stated probabilities are treated as fixed.** They are reports, which may be rounded, sensitive to the elicitation prompt, or different from the information an arm uses when it chooses. Their uncertainty is not propagated, and an arm whose reports are less reliable could appear less sensitive for that reason alone. The results concern conformity to fixed reports, not necessarily to stable underlying beliefs.
+- **The utilities are imposed.** Fixing the endpoints at 0 and 1 chooses units; placing the middle consequence at 0.5 imposes a spacing, which is a substantive assumption. The choice prompts do not supply these utilities, so an arm that maximizes expected utility under its own, different valuation could appear less sensitive here. Refits with the midpoint at 0.35 and 0.65 probe part of this dependence (@sec-checks); they do not estimate the arm's utilities.
+- **Each arm is judged against its own assessments.** Within an arm, the three instructions share one set of expected utilities. Across arms they do not: two arms can assign different gaps, or even different rankings, to the same menu. A comparison of sensitivities between arms therefore asks how closely each arm's choices follow its own benchmark. It does not ask which arm more often chooses a shared best alternative, and it does not rank the arms.
+
+The construct is narrow by design. Sensitivity measures decision quality only in an internal-consistency sense: agreement between choices and the arm's own stated probabilities under the analyst's utilities, assessed without an answer key. It says nothing about whether those probabilities are accurate, whether the chosen alternatives would turn out well, or whether the choices are fair or suitable for deployment.

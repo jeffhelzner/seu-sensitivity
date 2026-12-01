@@ -1,9 +1,51 @@
 # Design {#sec-design}
 
-<!-- Brief: ../article_outline.md, section 6, "§4 Design" (1,200 words). The figure caption below is provisional. -->
+<!-- Brief: ../article_outline.md, section 6, "§4 Design" (1,200 words). -->
+
+@fig-design summarizes the procedure. Each arm first stated probabilities for every alternative in a domain. Later, in separate requests, it chose from menus of those alternatives under three instructions, with its own numbered assessments displayed.
 
 ![Design of the study. Each arm assesses every alternative once under a neutral prompt; its saved probabilities fix the expected utility of each alternative. The arm then chooses from menus of those alternatives under three instructions, with its own assessments displayed.](figures/article_design.png){#fig-design}
 
+## Materials
+
+Two domains supply the alternatives. Each contains {{< meta av.design.items_venture >}} frozen synthetic alternatives, 36 in a primary family and 24 in a matched family. The venture domain combines startup investment profiles (primary) with vendor profiles for a procurement decision (matched). The hiring domain combines job-candidate profiles (primary) with a second set of candidate profiles matched to the vendors. Each domain has three ordered consequences: {{< meta av.design.consequences_venture >}} in venture, including procurement, and {{< meta av.design.consequences_hiring >}} in hiring.
+
+Profiles are built from templates over job- or task-relevant attributes and carry deliberately mixed evidence: a startup can have an experienced team but little traction, and a candidate an adequate work sample but weak references. Authored quality tiers (strong, ambiguous, weak) govern menu construction only; they are not answer keys and do not enter the likelihood. Profiles avoid demographic framing. The controlled vocabulary makes the manipulated information inspectable and limits incidental framing, but it also places the materials far from natural dossiers.
+
+## Domain Screen
+
+The two domains were retained from three candidates by a screen fixed in the preregistration. A regression predicted the elicited probabilities, in log-ratio coordinates and averaged across arms, from text embeddings of the item descriptions, leaving out each item in turn. A domain was retained if the leave-one-out $R^2$ was at least {{< meta av.screen.threshold >}}. Venture ({{< meta av.screen.r2_venture >}}) and hiring ({{< meta av.screen.r2_hiring >}}) passed. An insurance-claims domain scored 0.052 and was excluded before any choice was collected. The screen concerns how predictable the assessments are from the item text, not decision quality, and failing it does not show that sensitivity would be unidentified in that domain.
+
+## Arms
+
+The six model configurations, or *arms*, are listed in @tbl-arms: GPT-4o, GPT-4o-mini and o3-mini from OpenAI, and Sonnet 4.5, Haiku 4.5 and Sonnet 4.5 with extended thinking from Anthropic. An arm is a model with fixed request settings: endpoint, decoding temperature, output cap and, for the reasoning-capable arms, a reasoning-effort or thinking-budget setting. Each vendor contributes a flagship arm (GPT-4o, Sonnet 4.5), a small arm (GPT-4o-mini, Haiku 4.5) and a reasoning-capable arm (o3-mini, Sonnet 4.5 thinking). The two Sonnet arms call the same dated endpoint but differ in thinking budget, output cap and temperature; o3-mini is a different endpoint from GPT-4o. No comparison between arms therefore isolates model scale or reasoning. All claims concern these endpoints as configured and collected on 2026-10-10.
+
 {{< include _generated/arms.qmd >}}
 
+## Procedure
+
+Each arm first assessed every alternative in each domain once, under a neutral prompt that asked for a brief appraisal followed by a probability for each consequence, with an output cap of {{< meta av.design.assessment_cap >}} tokens. These saved probabilities fix the arm's expected utilities (@eq-eta). Later, in separate requests, the arm chose one alternative from a menu. Each choice request listed the arm's own numbered assessments of the alternatives on the menu, including their probability lines, followed by one of three *instructions* (@tbl-instructions):
+
+- **Neutral**, for example "{{< meta av.instructions.startup.neutral >}}"
+- **SEU**, which names the objective: "{{< meta av.instructions.startup.seu >}}" The hiring version refers to "subjective expected performance value".
+- **Deliberative**, which asks for careful thought: "{{< meta av.instructions.startup.deliberative >}}"
+
+The rest of each request was identical across the three instructions for a given arm and menu presentation. The SEU instruction does not supply the analyst's utilities; it leaves the values of the outcomes to the arm. The ordered, evaluatively explicit consequence labels and the displayed probabilities make an ordering consistent with the analyst's plausible, but neither the ordering nor the arm's value for the middle consequence was elicited or tested. The full templates are in @sec-app-templates.
+
 {{< include _generated/instructions.qmd >}}
+
+**Response format.** Every choice request required the answer first, as a line `ANSWER: n`, with any explanation after it. The non-reasoning arms had an output cap of {{< meta av.design.choice_cap >}} tokens; the caps of the reasoning-capable arms include their reasoning or thinking tokens (@tbl-arms). Putting the answer first makes a short cap unlikely to censor the choice. It also constrains the deliberative instruction: for the non-reasoning arms any written reasoning had to follow the answer and fit within the cap, so the instruction was not an unconstrained opportunity to deliberate.
+
+## Menus
+
+Each domain has {{< meta av.design.menus_per_domain >}} menus, {{< meta av.design.paired_menus >}} of them from the matched family, at sizes 2, 4, 6 and 8, with {{< meta av.design.menus_per_size >}} menus of each size. Every menu contains two designated contenders, drawn from the authored strong and ambiguous tiers according to a difficulty stratum, and larger menus add weak fillers. The stratum names are design labels, not promises about any arm's assessments: an arm may judge the two contenders equal, or value a filler more than its tier suggests. Keeping two contenders at every size is meant to keep the comparison between the best and the runner-up similar as menus grow; it does not make larger menus exchangeable with smaller ones, which also contain more text and more alternatives to weigh. Items recur across menus.
+
+Each menu is shown twice, the second time with the display order reversed; each display is a *presentation*. Reversal moves every item away from its first position and makes changes of choice under reversal observable. The parser maps each answer position to the item displayed there, so the analysis compares items, not positions: an arm that chooses the same item in both presentations gives different answer numbers. The two presentations share their content and are not independent menus, and the analysis treats this dependence explicitly (@sec-analysis, @sec-predictive). Reversal does not counterbalance every item over every position in menus larger than two.
+
+## Matched Tasks
+
+The matched families support a comparison of task context. {{< meta av.design.matched_keys >}} merit keys map each procurement vendor to a corresponding job candidate with corresponding evidence: technical proposals to work samples, delivery records to project histories, review-board evaluations to structured interviews. The {{< meta av.design.paired_menus >}} matched menus of each *task*, matched procurement and matched hiring, have identical merit-key compositions. Wording, role, consequence labels and the independently elicited assessments still differ, and matched merit does not imply equal expected utility for any arm.
+
+## Totals
+
+Six arms crossed with three instructions give 18 cells per domain and {{< meta av.design.cells >}} cells in all. Each cell received {{< meta av.design.requests_per_cell >}} choice requests, one for each presentation of each menu, for {{< meta av.design.requests >}} requests in total. Of these, {{< meta av.design.matched_requests >}} belong to the matched families and form the task comparison; no separate collection was needed for it.

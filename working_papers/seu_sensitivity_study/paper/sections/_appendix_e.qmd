@@ -2,7 +2,40 @@
 
 <!-- Brief: ../article_outline.md, section 7, Appendix E. -->
 
+## Priors
+
+@tbl-priors gives the primary priors and the three alternative priors of Amendment 7. Normal distributions are written as mean and standard deviation, and HN denotes a half-normal with the given scale. Every cell deviation $z_c$ keeps a standard normal prior, and the coding of arms and instructions is unchanged across variants. Prior L widens the common level, H relaxes both sources of between-cell shrinkage, and S widens the size slope. They are specified stress checks, not an exhaustive robustness envelope, and each was fitted to exactly the primary data of venture, hiring and the matched comparison.
+
+| Prior | $\gamma_0$ | Each $\gamma_j$ | $\sigma_{\mathrm{cell}}$ | $\gamma_{\mathrm{size}}$ |
+|:--|:--|:--|:--|:--|
+| Primary | $\mathcal N(2.5,0.5)$ | $\mathcal N(0,0.5)$ | $\mathrm{HN}(0.3)$ | $\mathcal N(0,0.2)$ |
+| L | $\mathcal N(2.5,1.0)$ | $\mathcal N(0,0.5)$ | $\mathrm{HN}(0.3)$ | $\mathcal N(0,0.2)$ |
+| H | $\mathcal N(2.5,0.5)$ | $\mathcal N(0,1.0)$ | $\mathrm{HN}(0.6)$ | $\mathcal N(0,0.2)$ |
+| S | $\mathcal N(2.5,0.5)$ | $\mathcal N(0,0.5)$ | $\mathrm{HN}(0.3)$ | $\mathcal N(0,0.4)$ |
+
+: Primary and alternative priors. The primary size-slope prior was set by Amendment 2, before collection, replacing a wider prior that placed excessive probability on extreme ratios of sensitivity between menu sizes. {#tbl-priors}
+
+## From Log Contrasts to Ratios
+
+Each primary contrast averages differences of log sensitivities, so exponentiating it gives a ratio of geometric means. A worked example with invented values: suppose that in one posterior draw arm A has sensitivities $20$, $40$ and $80$ under the three instructions, and arm B has $10$ under each. The RQ1 contrast in that draw is
+
+$$
+\tfrac13\bigl[(\log 20-\log 10)+(\log 40-\log 10)+(\log 80-\log 10)\bigr]=\tfrac13\log(2\cdot 4\cdot 8)=\log 4,
+$$
+
+so the ratio is $4$, the ratio of the geometric means $(20\cdot40\cdot80)^{1/3}/10=40/10$. The ratio of arithmetic means, $(140/3)/10\approx4.67$, is larger, because one large cell sensitivity weighs more in an arithmetic mean. On the log scale, halving and doubling count equally, which is why the preregistered estimands average log sensitivities. The contrast is computed within each of the {{< meta rv.fits.draws >}} retained draws, and because exponentiation preserves order, the median and interval of a ratio are the exponentiated median and interval of the log contrast.
+
+## Recovery Before Collection
+
+@sec-analysis summarizes the production-geometry recovery campaigns: {{< meta av.recovery.datasets_per_campaign >}} datasets each for venture, hiring and the matched comparison, with {{< meta av.recovery.fits_passed >}} fits passing the sampler gates. In the matched campaign, {{< meta av.recovery.matched_rq5_detection_outside_rope >}} task contrasts whose true value lay outside the ROPE were detected. These proportions describe recovery under the fitted model, with 40 coupled seed clusters and dependent contrast cases; they are not a formal calibration, and no exact-null simulations were available to estimate a false-positive rate.
+
+## Sampler Diagnostics
+
 {{< include ../../../reports/applications/seu_sensitivity_study/_results/fits.qmd >}}
+
+## Ceiling Diagnostics
+
+@fig-slices plots the prior-free conditional likelihood of the matched hiring cells whose supremum is at infinite sensitivity, together with three comparison cells. @tbl-ceiling summarizes the slices for every group, and @tbl-ceiling-cells compares the upper posterior quantiles of the ceiling cells across priors. The slices are conditional on fixed size slopes; they are not profile likelihoods or confidence sets.
 
 ![Prior-free conditional log likelihood of cell log sensitivity (relative to the grid maximum) at the posterior median size slope, for the matched hiring cells with a supremum at infinite sensitivity (left) and three comparison cells (right). Shaded bands mark each cell's central 90% posterior interval.](../../../reports/applications/seu_sensitivity_study/figures/results_slices.png){#fig-slices}
 

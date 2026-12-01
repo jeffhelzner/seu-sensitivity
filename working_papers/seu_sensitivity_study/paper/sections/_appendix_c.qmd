@@ -1,5 +1,7 @@
 # Complete Decision Tables {#sec-app-decisions}
 
+The three tables below report every one of the 26 named primary decisions: the posterior median and central 90% interval of each contrast on the log scale and as a ratio, the posterior probability of a positive contrast, the label under the preregistered rule (@eq-decision), and the number of contributing cells with an excess same-item repetition flag. Labels in these tables are the decisions; labels shown elsewhere for sensitivity fits are annotations.
+
 {{< include ../../../reports/applications/seu_sensitivity_study/_results/decisions_venture.qmd >}}
 
 {{< include ../../../reports/applications/seu_sensitivity_study/_results/decisions_hiring.qmd >}}

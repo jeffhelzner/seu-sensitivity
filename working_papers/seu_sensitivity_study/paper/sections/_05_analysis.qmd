@@ -15,7 +15,7 @@ The preregistration was frozen on 2026-09-06. Nine dated amendments and one clar
 | RQ1 | Arms | Equal-weight average over instructions of $\ell_a-\ell_b$: five arms against GPT-4o, plus OpenAI (GPT-4o − GPT-4o-mini) and Anthropic (Sonnet 4.5 − Haiku 4.5) flagship minus small | 7 per domain | Confirmatory |
 | RQ2 | Instructions | Equal-weight average over arms of $\ell_p-\ell_{\mathrm{neutral}}$, for the SEU and deliberative instructions | 2 per domain | Confirmatory |
 | RQ3 | Arm-by-instruction heterogeneity | $\sigma_{\mathrm{cell}}$, cell deviations and differences-in-differences | None | Descriptive |
-| RQ4 | Agreement between the two domains | Venture minus hiring differences of the RQ1 and RQ2 contrasts, from independent posteriors; all 15 pairwise orderings of the arms | None | Descriptive |
+| RQ4 | Agreement between the two domains | Hiring minus venture differences of the RQ1 and RQ2 contrasts, from independent posteriors; all 15 pairwise orderings of the arms | None | Descriptive |
 | RQ5 | Task context | For each arm, equal-weight average over instructions of matched hiring minus matched procurement | 6 | Confirmatory |
 | RQ6 | Menu size | $\gamma_{\mathrm{size}}$, the change in log sensitivity per added alternative | 1 per domain | Confirmatory |
 | Family | | $2\times(7+2+1)+6$ | 26 named, 24 distinct up to sign | No multiplicity adjustment |

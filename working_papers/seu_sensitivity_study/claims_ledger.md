@@ -39,8 +39,8 @@ appendix (after D), Abs = abstract.
 | D21 | Memory-bounded report; probe draws and fits matched | `rv.n.a4_probe_draws`, `rv.n.a4_probes` | A |
 | D22 | Position-stable fits authorized 2026-11-04 after other results, specification frozen before collection | R `#sec-conduct` (Deviations) | 8.2, A |
 | D23 | Exploratory resampling: authorized date; chains deleted 2026-11-16 with author approval after projections confirmed | `av.resampling.approved_on`, `av.resampling.chains_retained`; B section 10 | 8.2, A, D |
-| D24 | Exploratory item effects: not preregistered, motivated by the predictive checks, specified 2026-12-02 after all results, phased authorizations; three departures (NumPy simulator, exact maximizer rule, M0 simulation chains deleted with approval); prior-H addendum after simulation results, validation not clean, two domain fits authorized as annotation; binding stop and resume; column-major read error corrected; errata in the report | `iv.p2.m0_chains_deleted`; IE `#sec-ie-conduct`, `#sec-ie-errata`; S Authorization; Phase 2a, addendum, validation and Phase 3 records | 5, 10, A, IE-App |
-| D25 | Item-effects fits: simulation planned and passed; real-data fits, passed, M2 fits none passed; inputs byte-identical; M0 not refitted | `iv.p2.planned`, `iv.p2.passed`, `iv.p3.fits`, `iv.p3.passed`, `iv.p3.model.M2.fits`; IE `#sec-ie-conduct` | 8.4, IE-App |
+| D24 | Exploratory item effects: not preregistered, motivated by the predictive checks, specified 2026-12-02 after all results, phased authorizations; three departures (NumPy simulator, exact maximizer rule, M0 simulation chains deleted with approval); prior-H addendum after simulation results, validation not clean, two domain fits authorized as annotation; binding stop and resume; column-major read error, fix checked against simulation truth, Phase 2 ceiling claim withdrawn (E1); runner-script hashes no longer match the dated notes (E5); errata in the report | `iv.p2.m0_chains_deleted`; IE `#sec-ie-conduct`, `#sec-ie-errata`; S Authorization; Phase 2a, addendum, validation and Phase 3 records | 5, 10, A, IE-App |
+| D25 | Item-effects fits: simulation planned and passed; real-data fits, passed, M2 fits none passed; inputs byte-identical to the corresponding frozen fits; M0 not refitted; M1H validation criteria met, then only the two domain fits authorized, matched not run | `iv.p2.planned`, `iv.p2.passed`, `iv.p3.fits`, `iv.p3.passed`, `iv.p3.model.M2.fits`, `iv.p2.m1h.criteria_met`; IE `#sec-ie-conduct`; Phase 3 record, Authorizations | 8.4, IE-App |
 
 ## Results
 
@@ -119,7 +119,7 @@ their sensitivity and item-effect scale did not separate in simulation at this d
 | IE15 (C13) | Size slope under M1: medians inside ROPE, intervals exclude zero; M3 arm average detected; venture arm slopes of both signs; M3 − M1 LOO unreliable; T2 coverage of M1 and M2; M2 real fits all failed | `iv.p3.slots.{venture,hiring}.size_slope.M1.est`, `iv.p3.m3.{venture,hiring}.arm_mean`, `iv.p3.m3.venture.negative`, `.positive`, `iv.p2.m2.slope_M1.dispersion`, `iv.p3.model.M2.fits` | 1, 7.5, 8.4, 9, 10 |
 | IE16 (C14) | Alignment: in hiring, the only interpreted difference from GPT-4o excluding zero is Haiku 4.5's; Sonnet intervals include zero; Haiku shares in both domains; no interpreted venture difference | `iv.p3.r2diff.hiring.claude_haiku_4_5_minus_gpt_4o.est`, `iv.p3.arm.{venture,hiring}.claude_haiku_4_5.r2`; `@tbl-ie-r2diff`, `@tbl-ie-arms-*` | 8.4 |
 | IE17 (C14) | GPT-4o-mini shares similarly low, not interpreted | `@tbl-ie-arms-venture`, `@tbl-ie-arms-hiring` (`iv.p3.arm.{venture,hiring}.gpt_4o_mini.r2`, not quoted) | 8.4 |
-| IE18 | Ceilings under M1: none in pools; matched hiring cells remaining in all and some draws; GPT-4o cells no longer ceilings; γ0 above the frozen prior's central 95% interval in every new-model fit | `iv.p3.ceiling.assessed`, `.all_draws`, `.some_draws`; IE Ceilings and Prior Influence | IE-App |
+| IE18 | Ceilings under M1: none in pools; of the matched hiring ceiling cells, Sonnet 4.5 thinking / deliberative remains one in all draws and o3-mini / SEU in some; GPT-4o cells no longer ceilings; o3-mini / neutral becomes one in some draws; γ0 above the frozen prior's central 95% interval in every new-model fit and in the primary fits for venture and matched | `iv.p3.ceiling.assessed`, `iv.p3.gamma0.m0_excursion`; IE `tbl-ie-ceiling`, `tbl-ie-prior`, Ceilings and Prior Influence; S section 12 (ceilings can appear) | IE-App |
 | IE19 | Matched procurement data reused from venture; not independent corroboration | IE `#sec-ie-limits`; S section 2.2 | IE-App |
 
 ## Construct and interpretation (no number)
@@ -135,6 +135,7 @@ their sensitivity and item-effect scale did not separate in simulation at this d
 | I7 | Size slope provisional; four qualifications | R `#sec-rq6` | 7.5, 9 |
 | I8 | Model-extension discussion: item effects and arm-specific slopes fitted exploratorily (§8.4); menu-level sensitivity not estimable; discrete mixture and position terms remain proposals; no mechanism established | R For Behavioral Scientists; IE Summary 2, 6, 8, `#sec-ie-limits` | 9 |
 | I9 | Three measurement lessons | R For Data Scientists | 9 |
+| I10 | Domain and task results are not independent: the matched fit reuses the matched-family choices in each domain's fit | S section 2.2 and section 12; IE `#sec-ie-limits` | 9 |
 
 ## Cited comparisons (one sentence each, §9 of the brief)
 

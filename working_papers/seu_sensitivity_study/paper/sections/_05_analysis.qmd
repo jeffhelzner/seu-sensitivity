@@ -36,7 +36,7 @@ The family has 26 named decisions, 24 distinct up to sign (@tbl-estimands). Ther
 
 ## Descriptive Analyses
 
-Several preregistered analyses are descriptive: RQ3 and RQ4; the assessment-scale transformation (Amendment 6); the comparison of the two Sonnet arms (Amendment 9); the presentation, utility, prior and position-stable sensitivity analyses; the ceiling diagnostics (Amendment 7); and the posterior predictive checks (Amendment 8). They add context and qualifications, but they never add, cancel or replace a decision. When a sensitivity fit applies the decision rule, the result is an annotation, such as "prior-sensitive under prior H".
+Several preregistered analyses are descriptive: RQ3 and RQ4; the assessment-scale transformation (Amendment 6); the comparison of the two Sonnet arms (Amendment 9); the presentation, utility, prior and position-stable sensitivity analyses; the ceiling diagnostics (Amendment 7); and the posterior predictive checks (Amendment 8). They add context and qualifications, but they never add, cancel or replace a decision. When a sensitivity fit applies the decision rule, the result is an annotation, such as "prior-sensitive under prior H". Two exploratory analyses added after every other result was known, alternative balancing draws for the position-stable subset (@sec-stable) and arm-specific item effects (@sec-item-effects), are outside the preregistration and are treated the same way.
 
 ## Fit Plan and Checks
 

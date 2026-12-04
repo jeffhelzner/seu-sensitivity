@@ -15,6 +15,10 @@ Built and checked on 2026-11-16: the article folder, the section stubs with ever
 position-stable analysis (section 10). The article builds to HTML and to a 26-page PDF with no unresolved
 reference and no missing character.
 
+**Amended 2026-12-04** (section 11): the exploratory item-effects analysis (commits `9374f43`, `fa771c8`) was added
+to the article after drafting, with the author's approval of a written proposal. Section 11 records what changed;
+where it differs from sections 1–7, section 11 governs for the item-effects material.
+
 Still open:
 
 | Item | State | Affects |
@@ -684,3 +688,58 @@ Consequences for the claims in section 4:
   20 alternative balancing draws.
 - C8: add one sentence that the count of changed estimands is similar under every alternative draw (exploratory).
 - No other claim, and nothing in the abstract's first six points, changes.
+
+## 11. Amendment of 2026-12-04: exploratory item effects
+
+Approved by the author on 2026-12-04 after a written proposal. The analysis is exploratory and post hoc, was
+specified after every other result was known, adds no decision, and every label under a new model is an
+annotation. Nothing in sections 1–10 about the preregistered results changes.
+
+**Sources.** Added below the preregistration in section 2, for the item-effects material only:
+`reports/applications/seu_sensitivity_study/03_item_effects.qmd` (with its errata), and the dated records
+`applications/seu_sensitivity_study/EXPLORATORY_ITEM_EFFECTS_20261202.md` (specification),
+`…_PHASE2A_20261202.md`, `…_PHASE2_RESULTS_20261203.md`, `…_ADDENDUM_PRIOR_H_20261203.md`,
+`…_PRIOR_H_VALIDATION_20261203.md` and `…_PHASE3_RESULTS_20261204.md`. Where the report differs from the
+specification or the preregistration, those control.
+
+**Numbers.** Section 3 is extended with a third generated file, `iv.*`
+(`reports/applications/seu_sensitivity_study/data/item_effects_values.yml`), loaded through `metadata-files` in
+`paper.qmd` and written only by `python -m analysis.item_effects_evidence --write`. `iv` values may be quoted only
+in §8.4 (from its heading on), the item-effects appendix and Appendix A. The article test now resolves `iv` keys,
+rejects boolean values, and enforces that placement. The report's tables and the slot figure are reused by path
+from `reports/applications/seu_sensitivity_study/_item_effects/` and `figures/`. No article exporter, generated
+article file or allowlisted constant changed.
+
+**Placement and budgets.** New §8.4 "Exploratory: Arm-Specific Item Effects" (850 words, `@fig-ie-slots`); new
+appendix after D, "Exploratory Item Effects" (300 words plus eight reused tables); one abstract sentence (about
+175 characters); short additions to §1 (+70), §5 (+35), §7.2, §7.4 and §7.5 (pointers without numbers, +60),
+§8.3 (+25), §9 (+100 and Table 6 qualifiers plus one exploratory row), §10 (+80 within existing items) and
+Appendix A (+200). The §8 budget becomes about 2,400 words; the main-text target is unchanged.
+
+**Claims added** (format of section 4):
+
+| # | Claim | Status | Main `iv` keys | Must be stated with |
+|:--|:--|:--|:--|:--|
+| C11 | Arm-level item effects predict held-out presentations better than the primary model in every group, and reduce but do not account for the excess repetition | Exploratory; held-out rule fixed in the specification | `p3.held.*.diff`, `.se`, `p3.same_item.*`, `p3.cia.*` | Adds no decision; in-sample checks optimistic; cross-instruction agreement remains far above prediction; item and symmetric position preferences not separable; grouped LOO unreliable |
+| C12 | Under M1, 4 of 26 slot labels change (annotations): venture Sonnet 4.5 − GPT-4o, both size slopes, matched o3-mini; all others keep their labels | Annotations | `p3.changed.M1`, `p3.n_slots`, `p3.slots.*`, `p3.interpreted.*` | Different estimand; only slots whose arms separated in simulation are interpreted; GPT-4o attenuated by the frozen priors; unchanged labels are not robustness evidence where not interpreted; width ratios are not undercoverage |
+| C13 | The size slope depends on how menu- and arm-level heterogeneity are modelled | Annotations | `p3.slots.*.size_slope.M1.est`, `p3.m3.*`, `p2.m2.slope_*` | Median inside ROPE under M1 although intervals exclude zero; M3 arm slopes of both signs; M3 − M1 LOO unreliable; M2 not estimable; M1 under-disperses in the menu-clustered simulation |
+| C14 | In hiring, Haiku 4.5 is the only interpreted arm whose alignment share differs from GPT-4o's with an interval excluding zero | Exploratory, descriptive, no decision rule | `p3.r2diff.hiring.*`, `p3.arm.*.claude_haiku_4_5.r2` | Not wrong or insincere assessments; may include position preferences; not a ranking; no interpreted venture difference; GPT-4o-mini similar but not interpreted |
+| C15 | In simulation, the item-effect model invents no item effects, and small item effects make the primary model's intervals too narrow for its own estimates | Exploratory simulation | `p2.t0.*`, `p2.same_item.*`, `p2.t1.m0_dispersion_*_max` | Ten datasets per scenario; conditional on a simulated truth; not a measured undercoverage of the real primary intervals |
+
+**Wording decisions taken by the author.**
+
+- Arms or blocks that did not separate in simulation: "not interpreted: at this design, their sensitivity and
+  item-effect scale did not separate in simulation" (combining specification section 8 and the report).
+- Label changes under M3 are described by model ("not detected under M1 and M3"), without the
+  "slope-heterogeneity-sensitive" tag, because the report compares M3 with M0 while specification section 4.5
+  frames M3 as a change from M1. The reused slot tables keep the report's annotation column, and the appendix
+  says so.
+- The availability statement (section 8.2) adds the item-effects report and its dated records.
+- Wording in the report or the dated records that this brief forbids is not carried over: "null instruction
+  effects" becomes "not detected"; "far better" becomes "better under the pre-declared rule"; the report's "most
+  fragile result" is not used; no Haiku 4.5 − Sonnet comparison is made, because none is generated.
+
+**Text changed.** §9 no longer calls item effects and arm-specific slopes untested proposals; it reports that
+they were fitted, that menu-level sensitivity could not be estimated, and that a discrete mixture and position
+terms remain proposals. Table 6 rows C2–C7 and C9 gain exploratory qualifiers, and one exploratory row is added.
+§7.5 has a fifth qualification. Appendix A's opening sentence now refers to the preregistered analysis.

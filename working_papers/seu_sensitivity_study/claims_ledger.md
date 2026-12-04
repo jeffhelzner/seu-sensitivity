@@ -1,13 +1,16 @@
 # Claims Ledger: SEU Sensitivity Study Article
 
-Drafted 2026-12-01 against baseline commit `d87cd8a`. One row per empirical statement in the article. "Key" is the
-generated value quoted with `{{< meta … >}}` (prefix `rv.` from
-`reports/applications/seu_sensitivity_study/data/results_values.yml`, `av.` from `paper/data/article_values.yml`).
+Drafted 2026-12-01 against baseline commit `d87cd8a`; extended 2026-12-04 for the exploratory item effects (brief
+section 11). One row per empirical statement in the article. "Key" is the generated value quoted with
+`{{< meta … >}}` (prefix `rv.` from `reports/applications/seu_sensitivity_study/data/results_values.yml`, `av.` from
+`paper/data/article_values.yml`, `iv.` from `reports/applications/seu_sensitivity_study/data/item_effects_values.yml`).
 Where no number is quoted, "Source" names the passage that supports the statement: R = `02_results.qmd`,
 D = `01_study_design.qmd`, P = `PREREGISTRATION.md`, X = `EXPLORATORY_POSITION_STABLE_RESAMPLING_20261114.md`,
-B = `article_outline.md`. "C#" refers to the claims in section 4 of the brief. Sections: 1 Introduction,
-2 Related work, 3 Measure, 4 Design, 5 Preregistered analysis, 6 Data, 7.1–7.5 Results, 8.1–8.3 Robustness,
-9 Discussion (Table 6 = `tbl-claims`), 10 Limitations, A–F appendices, Abs = abstract.
+B = `article_outline.md`, IE = `03_item_effects.qmd`, S = `EXPLORATORY_ITEM_EFFECTS_20261202.md` (the item-effects
+specification). "C#" refers to the claims in sections 4 and 11 of the brief. Sections: 1 Introduction,
+2 Related work, 3 Measure, 4 Design, 5 Preregistered analysis, 6 Data, 7.1–7.5 Results, 8.1–8.4 Robustness,
+9 Discussion (Table 6 = `tbl-claims`), 10 Limitations, A–F appendices, IE-App = the exploratory item-effects
+appendix (after D), Abs = abstract.
 
 ## Design and conduct
 
@@ -36,6 +39,8 @@ B = `article_outline.md`. "C#" refers to the claims in section 4 of the brief. S
 | D21 | Memory-bounded report; probe draws and fits matched | `rv.n.a4_probe_draws`, `rv.n.a4_probes` | A |
 | D22 | Position-stable fits authorized 2026-11-04 after other results, specification frozen before collection | R `#sec-conduct` (Deviations) | 8.2, A |
 | D23 | Exploratory resampling: authorized date; chains deleted 2026-11-16 with author approval after projections confirmed | `av.resampling.approved_on`, `av.resampling.chains_retained`; B section 10 | 8.2, A, D |
+| D24 | Exploratory item effects: not preregistered, motivated by the predictive checks, specified 2026-12-02 after all results, phased authorizations; three departures (NumPy simulator, exact maximizer rule, M0 simulation chains deleted with approval); prior-H addendum after simulation results, validation not clean, two domain fits authorized as annotation; binding stop and resume; column-major read error corrected; errata in the report | `iv.p2.m0_chains_deleted`; IE `#sec-ie-conduct`, `#sec-ie-errata`; S Authorization; Phase 2a, addendum, validation and Phase 3 records | 5, 10, A, IE-App |
+| D25 | Item-effects fits: simulation planned and passed; real-data fits, passed, M2 fits none passed; inputs byte-identical; M0 not refitted | `iv.p2.planned`, `iv.p2.passed`, `iv.p3.fits`, `iv.p3.passed`, `iv.p3.model.M2.fits`; IE `#sec-ie-conduct` | 8.4, IE-App |
 
 ## Results
 
@@ -89,6 +94,34 @@ B = `article_outline.md`. "C#" refers to the claims in section 4 of the brief. S
 | K13 | Trend-flag shares; matched hiring size-two share outside interval | `rv.{venture,hiring,matched_rq5}.flags_trend_pct`, `rv.matched_rq5.maximizer_hiring_size2`, `_band` | 8.3 |
 | K14 | Position flags, concentrated in menus of eight | `rv.venture.flags_position`, `rv.hiring.flags_position`; R `#sec-positions` | 8.3 |
 
+## Exploratory item effects (brief section 11; add no decision)
+
+Every row is exploratory and post hoc. Labels under M1, M3 and M1H are annotations. Interpretation follows the
+separability limits (S section 8; IE `#sec-ie-separability`): non-separable arms are worded "not interpreted:
+their sensitivity and item-effect scale did not separate in simulation at this design".
+
+| # | Statement | Key or source | Sections |
+|:--|:--|:--|:--|
+| IE1 | Status: specified 2026-12-02 after all results, phases separately authorized, adds no decision, labels are annotations | IE status box; S Status | Abs, 1, 5, 8.4, IE-App, A |
+| IE2 | M1 working value and deviation shared across instructions, presentations and menus; τ prior; orthogonality constraint; item-adjusted sensitivity a different estimand; alignment share; M2, M3, M1H each change one thing | IE `#sec-ie-estimand`, `#tbl-ie-models`; S sections 3–4 | 8.4 |
+| IE3 | Item-adjusted sensitivity above primary for all arms and blocks; expected, not a correction | `iv.p3.adjusted_above_primary`; IE `#sec-ie-arms` | 8.4 |
+| IE4 (C15) | Simulation: no invented item effects; M0 flags repetition under small item effects, M1 does not; M0 intervals too narrow for own estimates (maxima) | `iv.p2.t0.inventing`, `iv.p2.t0.blocks`, `iv.p2.same_item.M0`, `.M1`, `iv.p2.t1.m0_dispersion_pools_max`, `iv.p2.t1.m0_dispersion_matched_max` | 8.4 |
+| IE5 | Separability classes by design and arms; o3-mini not classified; instruction contrasts and size slopes interpreted | `iv.p2.t1.{hiring,venture,matched}.separable`, `.separable_arms`; IE `#sec-ie-separability` | 8.4 |
+| IE6 | Frozen priors attenuate GPT-4o in simulation; M1H reduces it; validation not clean (criteria met), so M1H fitted to the domains only | `iv.p2.m1h.criteria_met`; IE `#sec-ie-attenuation` | 8.4, IE-App |
+| IE7 (C11) | Held-out log density better under M1 in every group, by the pre-declared rule | `iv.p3.held.{venture,hiring,matched}.diff`, `.se`; `@tbl-ie-heldout` | Abs, 1, 8.4, 9 (Table 6) |
+| IE8 (C11) | Same-item excess reduced, not accounted for: in-sample inside M1's interval; held out inside in one direction per group | `@tbl-ie-discrepancies` (in-sample and held-out verdicts; no value quoted in the prose) | Abs, 1, 8.4, 9, 10 |
+| IE9 (C11) | Cross-instruction agreement far above both models' predictions; dependence remains | `iv.p3.cia.venture.M1` | 8.4, 9, 10 |
+| IE10 (C11) | In-sample optimism; item vs symmetric position preferences not separable; grouped LOO unreliable by Pareto k | IE `#sec-ie-limits`, Grouped LOO; S section 12 | 8.4, 9, 10 |
+| IE11 (C12) | 4 of 26 slots change label under M1: venture Sonnet 4.5 − GPT-4o (M0 and M1 estimates; also not detected under M3; not interpreted), both size slopes, matched o3-mini (M1 estimate; not interpreted) | `iv.p3.n_slots`, `iv.p3.changed.M1`, `iv.p3.slots.venture.rq1_claude_sonnet_4_5_minus_gpt_4o.{M0,M1}.est`, `iv.p3.slots.matched.rq5_o3_mini_hiring_minus_procurement.M1.est`; `@fig-ie-slots`, `@tbl-ie-slots-*` | 7.2, 7.4, 8.4, 9 (Table 6) |
+| IE12 (C12) | Venture Sonnet 4.5 thinking − GPT-4o not detected under M3 only; M1H agrees with M1 in all pool slots; every other slot keeps its label | `iv.p3.m1h_agrees_pools`; IE `#sec-ie-slots` | 8.4, 9 (Table 6) |
+| IE13 (C12) | Interpreted slots per group; hiring Anthropic flagship − small the only interpreted within-vendor contrast (M1 and M0 ratios); unchanged labels are not robustness evidence where not interpreted | `iv.p3.interpreted.{venture,hiring,matched}`, `iv.p3.slots.hiring.rq1_anthropic_flagship_minus_small.{M1,M0}.ratio`; slot `status` keys | 8.4, 9 (Table 6) |
+| IE14 (C12) | M1 interval widths relative to M0; not evidence of undercoverage | `iv.p3.width.M1`; S section 8 | 8.4 |
+| IE15 (C13) | Size slope under M1: medians inside ROPE, intervals exclude zero; M3 arm average detected; venture arm slopes of both signs; M3 − M1 LOO unreliable; T2 coverage of M1 and M2; M2 real fits all failed | `iv.p3.slots.{venture,hiring}.size_slope.M1.est`, `iv.p3.m3.{venture,hiring}.arm_mean`, `iv.p3.m3.venture.negative`, `.positive`, `iv.p2.m2.slope_M1.dispersion`, `iv.p3.model.M2.fits` | 1, 7.5, 8.4, 9, 10 |
+| IE16 (C14) | Alignment: in hiring, the only interpreted difference from GPT-4o excluding zero is Haiku 4.5's; Sonnet intervals include zero; Haiku shares in both domains; no interpreted venture difference | `iv.p3.r2diff.hiring.claude_haiku_4_5_minus_gpt_4o.est`, `iv.p3.arm.{venture,hiring}.claude_haiku_4_5.r2`; `@tbl-ie-r2diff`, `@tbl-ie-arms-*` | 8.4 |
+| IE17 (C14) | GPT-4o-mini shares similarly low, not interpreted | `@tbl-ie-arms-venture`, `@tbl-ie-arms-hiring` (`iv.p3.arm.{venture,hiring}.gpt_4o_mini.r2`, not quoted) | 8.4 |
+| IE18 | Ceilings under M1: none in pools; matched hiring cells remaining in all and some draws; GPT-4o cells no longer ceilings; γ0 above the frozen prior's central 95% interval in every new-model fit | `iv.p3.ceiling.assessed`, `.all_draws`, `.some_draws`; IE Ceilings and Prior Influence | IE-App |
+| IE19 | Matched procurement data reused from venture; not independent corroboration | IE `#sec-ie-limits`; S section 2.2 | IE-App |
+
 ## Construct and interpretation (no number)
 
 | # | Statement | Source | Sections |
@@ -100,7 +133,7 @@ B = `article_outline.md`. "C#" refers to the claims in section 4 of the brief. S
 | I5 | Arms are configured treatments; no contrast isolates scale or reasoning | P Model-arm interpretation; D RQ1 | 4, 7.2, 9, 10 |
 | I6 | Task difference identifies no fairness concern or mechanism | R `#sec-rq5`; D RQ5 | 7.4, 9 |
 | I7 | Size slope provisional; four qualifications | R `#sec-rq6` | 7.5, 9 |
-| I8 | Model-extension proposals (item/menu effects, mixtures, position terms, arm-specific slopes) | R For Behavioral Scientists | 9 |
+| I8 | Model-extension discussion: item effects and arm-specific slopes fitted exploratorily (§8.4); menu-level sensitivity not estimable; discrete mixture and position terms remain proposals; no mechanism established | R For Behavioral Scientists; IE Summary 2, 6, 8, `#sec-ie-limits` | 9 |
 | I9 | Three measurement lessons | R For Data Scientists | 9 |
 
 ## Cited comparisons (one sentence each, §9 of the brief)

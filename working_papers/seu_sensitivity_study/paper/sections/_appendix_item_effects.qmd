@@ -1,0 +1,31 @@
+# Exploratory Item Effects {#sec-app-item-effects}
+
+<!-- Brief: ../article_outline.md, section 11 (300 words of prose plus tables). Source:
+     reports/applications/seu_sensitivity_study/03_item_effects.qmd; tables reused by path from its _item_effects/
+     includes, which are generated and must not be edited. -->
+
+This appendix supports @sec-item-effects; the analysis is exploratory and adds no decision, and every label under M1, M3 and M1H is an annotation. Its sources are the exploratory item-effects report and six dated records (the specification, the simulation and real-data records, and the prior-H addendum and its validation), all in the online supplement. The specification and the preregistration control where they differ; the report corrects the dated records in its errata, and every value here comes from the corrected sources. In the reused tables, "Phase 2" is the simulation campaign, "Phase 3" the real-data fits and "Phase 4" the report, which computed the per-arm sensitivities from the saved draws.
+
+**Fits.** Of {{< meta iv.p2.planned >}} planned simulation fits, {{< meta iv.p2.passed >}} passed the frozen sampler gates; the others are excluded from every summary. Of {{< meta iv.p3.fits >}} real-data fits at the frozen production settings, on inputs byte-identical to the primary ones, {{< meta iv.p3.passed >}} passed: every M1, M3 and M1H fit and none of the {{< meta iv.p3.model.M2.fits >}} M2 fits. M0 was not refitted. The M1H validation met {{< meta iv.p2.m1h.criteria_met >}} criteria fixed in advance, so M1H was fitted to the two domains only.
+
+**Discrepancy verdicts.** A discrepancy exists if M0's in-sample interval misses the observed value. Item effects *account for* it if the value lies inside M1's in-sample interval and its held-out interval in both directions, and *reduce* it if the distance to M1's in-sample interval is smaller than to M0's but a condition fails. Matched in-sample statistics require both tasks inside.
+
+**Ceilings and prior influence.** No domain cell is a ceiling cell under either model. Of the {{< meta iv.p3.ceiling.assessed >}} matched hiring ceiling cells of @sec-task, {{< meta iv.p3.ceiling.all_draws >}} remains one in every sampled M1 draw and {{< meta iv.p3.ceiling.some_draws >}} in some; the GPT-4o cells no longer are. The posterior median of $\gamma_0$ lies above its frozen prior's central 95% interval in every new-model fit, consistent with the attenuation found in simulation.
+
+**Shared data and annotations.** The matched fit's procurement half reuses the venture procurement observations, so domain and matched fits are not independent corroboration. The slot tables' annotation column follows the report, which compares M3 with M0 and M1H with M1; @sec-item-effects describes each change by model instead.
+
+{{< include ../../../reports/applications/seu_sensitivity_study/_item_effects/heldout.qmd >}}
+
+{{< include ../../../reports/applications/seu_sensitivity_study/_item_effects/discrepancies.qmd >}}
+
+{{< include ../../../reports/applications/seu_sensitivity_study/_item_effects/slots_venture.qmd >}}
+
+{{< include ../../../reports/applications/seu_sensitivity_study/_item_effects/slots_hiring.qmd >}}
+
+{{< include ../../../reports/applications/seu_sensitivity_study/_item_effects/slots_matched.qmd >}}
+
+{{< include ../../../reports/applications/seu_sensitivity_study/_item_effects/arms_venture.qmd >}}
+
+{{< include ../../../reports/applications/seu_sensitivity_study/_item_effects/arms_hiring.qmd >}}
+
+{{< include ../../../reports/applications/seu_sensitivity_study/_item_effects/r2_differences.qmd >}}

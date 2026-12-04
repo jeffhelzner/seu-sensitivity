@@ -7,13 +7,14 @@ import re
 import pytest
 import yaml
 
+from analysis import item_effects_evidence as item_effects_module
 from analysis import study_article_evidence as article_module
 from analysis import study_article_render as render
 from analysis import study_results_evidence as results_module
 from analysis import study_results_render as results_render
 
 PAPER = render.PAPER
-META = re.compile(r"\{\{< meta ((?:rv|av)(?:\.[A-Za-z0-9_]+)+) >\}\}")
+META = re.compile(r"\{\{< meta ((?:rv|av|iv)(?:\.[A-Za-z0-9_]+)+) >\}\}")
 INCLUDE = re.compile(r"\{\{< include ([A-Za-z0-9_./-]+\.qmd) >\}\}")
 
 
@@ -34,7 +35,8 @@ def article():
 
 @pytest.fixture(scope="module")
 def values():
-    return {**yaml.safe_load(render.VALUES.read_text()), **yaml.safe_load(results_render.VALUES.read_text())}
+    return {**yaml.safe_load(render.VALUES.read_text()), **yaml.safe_load(results_render.VALUES.read_text()),
+            **yaml.safe_load(item_effects_module.VALUES.read_text())}
 
 
 def paper_sources():
@@ -147,7 +149,25 @@ def test_every_paper_meta_reference_resolves_to_a_scalar(values):
             node = values
             for part in key.split("."):
                 node = node[part]
-            assert isinstance(node, (str, int, float)), (path.name, key)
+            assert isinstance(node, (str, int, float)) and not isinstance(node, bool), (path.name, key)
+
+
+# The exploratory item-effects values (iv.*) add no decision and are kept apart from the preregistered results:
+# they may be quoted only in the exploratory subsection of section 8 (from its heading on), its appendix and the
+# conduct appendix.
+IV_FILES = {"_appendix_item_effects.qmd", "_appendix_a.qmd"}
+IV_SECTION_START = {"_08_robustness.qmd": "{#sec-item-effects}"}
+
+
+def test_item_effects_values_are_quoted_only_in_the_exploratory_sections():
+    for path in paper_sources():
+        text = path.read_text()
+        if path.name in IV_SECTION_START:
+            text = text.split(IV_SECTION_START[path.name], 1)[0]
+        elif path.name in IV_FILES:
+            continue
+        quoted = [key for key in META.findall(text) if key.startswith("iv.")]
+        assert not quoted, (path.name, quoted)
 
 
 def test_every_paper_include_exists():

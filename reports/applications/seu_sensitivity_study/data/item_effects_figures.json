@@ -1,0 +1,14 @@
+{
+ "figures": [
+  "item_effects_slots.png",
+  "item_effects_alignment.png",
+  "item_effects_checks.png"
+ ],
+ "inputs_sha256": "5c18e47e8c43d8631735fa21a5befee7f42f45b6c5e3e177709ccd33a3df4710",
+ "matplotlib": "3.10.9",
+ "png_sha256": {
+  "item_effects_alignment.png": "19fbc1228cf6ff45c8be7c4a0322e0202cb1aaf063cd65669f301e078079d3cb",
+  "item_effects_checks.png": "be929253ebbef774c622a033a0ddc29be48bc6916f952c1c034f202b224128bb",
+  "item_effects_slots.png": "6ff55abfd88fabe21fa919128b7c67aaae7c243740fbfb6f126b31776e7a4cff"
+ }
+}

@@ -1,0 +1,348 @@
+---
+title: "SEU Sensitivity Study: Exploratory Item Effects"
+subtitle: "Item-Adjusted Sensitivity and Alignment Shares Under Arm-Specific Item Effects: Simulation Validation and Real-Data Results"
+description: "Exploratory, post hoc technical report on an item-effects extension of the SEU sensitivity study's choice model: specification, simulation validation, real-data fits, interpretation limits, disclosures and errata. Adds no decision."
+date: 2026-12-04
+shift-heading-level-by: -1
+crossref:
+  chapters: false
+categories: [applications, results, SEU-sensitivity, exploratory]
+metadata-files:
+  - data/item_effects_values.yml
+format:
+  html:
+    css: study_design.css
+execute:
+  enabled: false
+---
+
+::: {.callout-warning title="Exploratory analysis; draft for review"}
+This analysis is **exploratory and post hoc**. It was not preregistered, and it was specified after every result of the study was known. It adds no decision: none of the 26 named primary decisions in the [results report](02_results.qmd) is confirmed, cancelled or replaced by anything here, and every decision-rule label computed under a new model is an annotation. The frozen primary model, priors, sampler gates, preregistration and all existing results are unchanged. The analysis is reported whatever it shows. This is a review draft; where it differs from the [specification](../../../applications/seu_sensitivity_study/EXPLORATORY_ITEM_EFFECTS_20261202.md) or the [preregistration](../../../applications/seu_sensitivity_study/PREREGISTRATION.md), those documents control.
+:::
+
+## Status and Purpose {#sec-ie-status}
+
+The study's preregistered choice model is a hierarchical softmax in which each arm's choices depend only on expected utilities computed from its own stated probabilities, and choices are independent given the parameters. The study's own model checks show that this is not the whole story: arms repeat their choices across the two presentations of a menu more often than the model predicts, maximizer shares are under-predicted in some pools, size trends differ between arms, and several results turn on one or two menus ([results report, model checks](02_results.qmd#sec-checks)). If choices share structure that the model treats as independent noise, the posterior intervals of the named decisions are too narrow.
+
+This report documents an exploratory extension that lets each arm have stable preferences for particular items, beyond what its stated assessments imply. It asks three questions, fixed in the [specification](../../../applications/seu_sensitivity_study/EXPLORATORY_ITEM_EFFECTS_20261202.md) before any new model was fitted:
+
+1. Does a model with arm-specific item effects account for the misfit?
+2. What happens to the arm (RQ1), instruction (RQ2), task (RQ5) and menu-size (RQ6) estimates under it?
+3. Do a menu-level shift in sensitivity, or arm-specific size slopes, added one at a time to the item-effect model, change those answers?
+
+The work ran in four phases, each separately authorized: the specification (Phase 1), implementation and a simulation campaign on the study's exact designs (Phase 2), real-data fits (Phase 3), and this report (Phase 4), which involved no fitting of any kind. The dated records are the [specification](../../../applications/seu_sensitivity_study/EXPLORATORY_ITEM_EFFECTS_20261202.md), the [Phase 2a record](../../../applications/seu_sensitivity_study/EXPLORATORY_ITEM_EFFECTS_PHASE2A_20261202.md), the [Phase 2 results](../../../applications/seu_sensitivity_study/EXPLORATORY_ITEM_EFFECTS_PHASE2_RESULTS_20261203.md), the [prior-H addendum](../../../applications/seu_sensitivity_study/EXPLORATORY_ITEM_EFFECTS_ADDENDUM_PRIOR_H_20261203.md) and [its validation](../../../applications/seu_sensitivity_study/EXPLORATORY_ITEM_EFFECTS_PRIOR_H_VALIDATION_20261203.md), and the [Phase 3 results](../../../applications/seu_sensitivity_study/EXPLORATORY_ITEM_EFFECTS_PHASE3_RESULTS_20261204.md). Those notes are left unchanged; corrections to them are recorded as errata in @sec-ie-errata.
+
+Everything numerical in this report is generated from saved artifacts by an evidence exporter; @sec-ie-reproduction describes how the generated files are checked.
+
+## Summary {#sec-ie-summary}
+
+1. **Item effects predict held-out presentations far better than the independent-choice model, in every group.** Each presentation-only fit predicted the other presentation. The held-out log-density difference, M1 − M0, is {{< meta iv.p3.held.venture.diff >}} (menu-clustered SE {{< meta iv.p3.held.venture.se >}}) in venture, {{< meta iv.p3.held.hiring.diff >}} ({{< meta iv.p3.held.hiring.se >}}) in hiring and {{< meta iv.p3.held.matched.diff >}} ({{< meta iv.p3.held.matched.se >}}) in matched RQ5, each more than twice its standard error (@sec-ie-heldout).
+2. **They reduce, but do not fully account for, the excess same-item repetition, and they leave the agreement across instructions unexplained.** In-sample, the observed same-item fraction now lies inside M1's predictive interval in every group; held out, it lies inside in one prediction direction per group but not the other. Agreement among an arm's three instruction cells stays far above what M1 predicts: in venture {{< meta iv.p3.cia.venture.M1 >}}, against {{< meta iv.p3.cia.venture.M0 >}} under M0. A dependence beyond stable item preferences remains (@sec-ie-discrepancies).
+3. **In simulation, the item-effect model does not invent item effects, and small item effects are enough to break the independent-choice model.** Under data generated without item effects, {{< meta iv.p2.t0.inventing >}} of {{< meta iv.p2.t0.blocks >}} arm blocks showed invented effects. Under small item effects calibrated to the observed choice patterns, M0 flagged same-item repetition in {{< meta iv.p2.same_item.M0 >}} valid fits and M1 in {{< meta iv.p2.same_item.M1 >}}, and M0's intervals were too narrow for its own estimates by up to a factor of {{< meta iv.p2.t1.m0_dispersion_pools_max >}} in the pools and {{< meta iv.p2.t1.m0_dispersion_matched_max >}} in matched (@sec-ie-phase2).
+4. **The design limits what can be interpreted.** Item-adjusted sensitivity and the item-effect scale separated for {{< meta iv.p2.t1.hiring.separable >}} hiring arms, {{< meta iv.p2.t1.venture.separable >}} venture arms and {{< meta iv.p2.t1.matched.separable >}} matched arm-task blocks. The frozen sensitivity priors also pull the most sensitive arm, GPT-4o, downward. Item-adjusted contrasts and alignment shares are therefore interpreted only for the separable arms; everything else is reported, not interpreted (@sec-ie-separability).
+5. **{{< meta iv.p3.changed.M1 >}} of the 26 named slots are item-effect-sensitive.** Under M1, these labels differ from the primary fit: the venture Sonnet 4.5 − GPT-4o contrast, both pool size slopes and the matched o3-mini task contrast. These are annotations only. The within-vendor flagship-minus-small contrasts, the small-arm contrasts against GPT-4o and the null instruction effects keep their labels (@sec-ie-slots).
+6. **The positive menu-size slope is the most fragile result.** It is not detected once item effects are allowed (venture {{< meta iv.p3.slots.venture.size_slope.M1.est >}}, hiring {{< meta iv.p3.slots.hiring.size_slope.M1.est >}}), and it is detected again when each arm has its own slope (M3), whose arm slopes differ in sign. The comparison of M3 with M1 by grouped LOO is unreliable (@sec-ie-m3).
+7. **Alignment between choices and stated assessments is high but not uniform.** Among the arms whose item-adjusted quantities can be interpreted, Haiku 4.5's choices follow a valuation that its stated assessments explain less well: its alignment share is {{< meta iv.p3.arm.venture.claude_haiku_4_5.r2 >}} in venture and {{< meta iv.p3.arm.hiring.claude_haiku_4_5.r2 >}} in hiring, and in hiring it differs from GPT-4o's by {{< meta iv.p3.r2diff.hiring.claude_haiku_4_5_minus_gpt_4o.est >}} (@sec-ie-arms).
+8. **The other extensions add little that can be relied on.** The menu-level sensitivity model (M2) is not estimable: none of its real-data fits passed the frozen gates, and its scales did not separate in simulation. The prior-H variant of M1 (M1H), whose validation was not clean, gives the same label as M1 in {{< meta iv.p3.m1h_agrees_pools >}} pool slots, so no slot is prior-sensitive under H.
+
+Item-adjusted sensitivities exceed primary sensitivities for {{< meta iv.p3.adjusted_above_primary >}} arms and arm-task blocks. This is a change of estimand, not a correction of the primary values (@sec-ie-estimand). None of these results changes any of the 26 decisions.
+
+## What Changes: the Estimand {#sec-ie-estimand}
+
+### The Item-Effect Model
+
+Under the primary model (M0), cell $c$ of arm $a$ chooses alternative $r$ on menu $m$ with probability proportional to $\exp(\alpha_m \eta_{a,r})$, where $\eta_{a,r}$ is the expected utility computed from the arm's stated probabilities and $\log\alpha_m=\ell_c+\gamma_{\mathrm{size}}s_m$. The item-effect model (M1) gives each arm a **working value** for each item, its stated expected utility plus a deviation $\delta_{a,r}$:
+
+$$
+\Pr(Y_m=r)\propto\exp\{\alpha_m(\eta_{a,r}+\delta_{a,r})\},\qquad
+\boldsymbol\delta_{a,b}=\tau_{a,b}\,B_{a,b}\,\boldsymbol\zeta_{a,b},\qquad
+\boldsymbol\zeta_{a,b}\sim\mathcal N(0,I),\qquad \tau_{a,b}\sim\mathcal N^+(0,0.1).
+$$
+
+The deviation belongs to the arm (and, in the matched fit, the task block $b$). It is shared by the arm's three instruction cells, both presentations and every menu, because what it represents is the gap between one stated assessment per item and the value that governs choice. It enters in expected-utility units and is scaled by sensitivity, so its scale $\tau$ has the same meaning whatever $\alpha$ is. The logit-scale alternative was not fitted.
+
+### Identification
+
+A shift common to all items of one family cancels in every menu, because menus never mix families. Without a constraint, sensitivity and deviations also trade off along a one-parameter family. The fixed orthonormal basis $B_{a,b}$ therefore spans the orthogonal complement of the family indicators and of the within-family-centred expected utilities $\tilde\eta_a$. The working values then have regression slope exactly one on $\tilde\eta$, so any linear association between the deviations and the assessments is assigned to sensitivity by definition. This is the declared estimand, not an empirical finding; whether it is well identified at the study's sample size is what Phase 2 tested.
+
+### Item-Adjusted Sensitivity and the Alignment Share
+
+Under M1, $\alpha$ is the log-odds coefficient on stated expected-utility differences after each arm is allowed stable item preferences that its assessments do not capture: **item-adjusted sensitivity**. The size of the deviations is reported as the arm's within-family **alignment share**,
+
+$$
+R^2_a = \frac{\operatorname{Var}_r(\tilde\eta_{a,r})}{\operatorname{Var}_r(\tilde\eta_{a,r}) + \operatorname{Var}_r(\delta_{a,r})},
+$$
+
+the share of the variance of the arm's within-family-centred working values that its stated assessments explain. It is unitless, does not depend on $\alpha$, and is computed draw by draw.
+
+The primary sensitivity is a composite. A low primary $\alpha$ can come from noisy choice (low item-adjusted $\alpha$), from stable preferences unrelated to the assessments (low $R^2$), or both. For every arm the report shows primary $\alpha$, item-adjusted $\alpha$ and $R^2$ side by side (@sec-ie-arms). Neither new quantity replaces the preregistered estimand.
+
+| Item-adjusted α | Alignment R² | Reading |
+|:--|:--|:--|
+| high | high | Choices sharply follow the stated assessments |
+| high | low | Choices sharply follow a stable valuation that the assessments do not capture |
+| low | high | Choices follow the assessments, but noisily |
+
+: How item-adjusted sensitivity and the alignment share are read together (specification section 3). {#tbl-ie-reading}
+
+Because item effects absorb departures that M0 attributes to noise, item-adjusted sensitivity is expected to exceed primary sensitivity. It is a different parameter, so a higher value does not show that the primary values were too low, and a wider interval does not by itself show that the primary intervals under-cover.
+
+## Models {#sec-ie-models}
+
+All models keep the frozen data, the expected utilities at utility midpoint $0.5$, the design matrix, the cell order and the frozen primary priors for the shared parameters. Each comparison changes one thing: item effects (M0 → M1), menu-level sensitivity (M1 → M2) and arm-specific size slopes (M1 → M3).
+
+| Model | Adds to its parent | Fitted to |
+|:--|:--|:--|
+| M0 | The frozen primary model; not refitted | Existing saved chains |
+| M1 | Arm-level item deviations, scale $\tau\sim\mathcal N^+(0,0.1)$ | Pools and matched; full data and each presentation alone |
+| M2 | M1 plus $\log\alpha_m$ shifted by $\sigma_{\mathrm{menu}}u_{g}+\sigma_{\mathrm{arm\,menu}}v_{a,g}$, scales $\mathcal N^+(0,0.3)$ | Pools and matched; full data |
+| M3 | M1 with arm slopes $\gamma_{\mathrm{size},a}=\gamma_{\mathrm{size}}+\sigma_{\mathrm{size}}\xi_a$, $\sigma_{\mathrm{size}}\sim\mathcal N^+(0,0.1)$ | Pools; full data |
+| M1H | M1 under prior H: arm and instruction coefficients $\mathcal N(0,1.0)$ instead of $\mathcal N(0,0.5)$, $\sigma_{\mathrm{cell}}$ half-normal scale $0.6$ instead of $0.3$ | Pools; full data |
+
+: The models. M0 ⊂ M1 ⊂ M2 and M1 ⊂ M3; M1H is a prior-sensitivity annotation of M1. {#tbl-ie-models}
+
+Under M3 the RQ6 analog is the realized arm average of the six slopes, labelled with the size-slope rule as an annotation. M1H was added by the [prior-H addendum](../../../applications/seu_sensitivity_study/EXPLORATORY_ITEM_EFFECTS_ADDENDUM_PRIOR_H_20261203.md) after Phase 2 found that the frozen sensitivity priors attenuate the most sensitive arm (@sec-ie-attenuation). A label that differs between M1H and M1 would be annotated *prior-sensitive under H*. Not proposed: logit-scale or cell-level item effects, a shared cross-arm item component, quality-label fixed effects, position terms and a discrete mixture of choice regimes (specification section 4.5).
+
+## Conduct and Disclosures {#sec-ie-conduct}
+
+### Sequence and Authorizations
+
+Each phase required the author's explicit authorization for a stated number of fits; the replies are quoted in the dated notes. Phase 2a (implementation, non-sampling checks, a NumPy prior predictive and T1 calibration, and four benchmark fits) was authorized on December 2, 2026, and the remaining simulation fits after the benchmark runtimes were reported. After Phase 2, the author authorized the prior-H addendum and its validation fits, and the real-data fits. After the prior-H validation failed two of its criteria, the author authorized the two pool M1H fits as a prior-sensitivity annotation; the matched M1H fit was not run. No fit was retried or replaced.
+
+### Simulation Fits
+
+The Phase 2 campaign planned {{< meta iv.p2.planned >}} simulation fits on the study's exact retained designs, with only the choices replaced. {{< meta iv.p2.passed >}} passed the frozen sampler gates and {{< meta iv.p2.invalid >}} were sampler-invalid: {{< meta iv.p2.model.M0.invalid_of >}} M0, {{< meta iv.p2.model.M1.invalid_of >}} M1, {{< meta iv.p2.model.M2.invalid_of >}} M2 and {{< meta iv.p2.model.M3.invalid_of >}} M3 fits. Sampler-invalid fits are excluded from every summary, so classification counts are out of the valid fits, which makes thresholds of "8 or more" stricter where fits were excluded. Most failures were marginal; M2's were not: on its own generating truth, {{< meta iv.p2.m2_valid.venture >}} M2 fits were valid in venture and {{< meta iv.p2.m2_valid.matched >}} in matched.
+
+{{< include _item_effects/p2_sampler.qmd >}}
+
+### Real-Data Fits
+
+Phase 3 ran {{< meta iv.p3.fits >}} real-data fits at the frozen production settings: {{< meta iv.p3.full >}} on full data and {{< meta iv.p3.presentation >}} M1 fits on one presentation each. Every input was verified byte-identical to the accepted frozen fit's input. {{< meta iv.p3.passed >}} passed the frozen gates. All {{< meta iv.p3.model.M2.fits >}} M2 fits were sampler-invalid (venture {{< meta iv.p3.m2.venture.divergences >}} divergences; hiring {{< meta iv.p3.m2.hiring.divergences >}}; matched {{< meta iv.p3.m2.matched.divergences >}}, with {{< meta iv.p3.m2.matched.saturated >}} of transitions at maximum tree depth). M0 was not refitted: every M0 quantity comes from the existing primary and presentation-only fits.
+
+{{< include _item_effects/p3_fits.qmd >}}
+
+### Departures From the Specification
+
+These are recorded in the [Phase 2a record](../../../applications/seu_sensitivity_study/EXPLORATORY_ITEM_EFFECTS_PHASE2A_20261202.md):
+
+- **No Stan simulator.** Simulated datasets were drawn by a NumPy simulator (the Gumbel-max rule on the same working values, verified against softmax probabilities in unit tests). The T1 calibration used the same generator.
+- **Maximizer convention.** The specification's design facts counted non-maximizing choices with the near-tie tolerance of the A3 summaries; the simulation statistics use the exact rule of the A4 checks, which reproduces the reported values. No interpretation depends on the difference.
+- **Simulation storage.** The frozen M0 writes every per-row generated quantity, so the M0 simulation fits needed far more storage than planned. With the author's approval, the full chains of all {{< meta iv.p2.m0_chains_deleted >}} M0 simulation fits were deleted after each fit's parameter projection was hash-verified and its post-warmup replicated choices were saved and reloaded identically. No summary in this report needs the deleted chains.
+
+The prior-H variant and its validation, and the real-data M1H fits, are additions to the specification made after Phase 2 results were known; they are documented in the addendum.
+
+### Incidents
+
+- **Binding stop and authorized resume.** Early in the Phase 3 sequence, helper code for PSIS-LOO was appended to the library module `item_effects.py`, a file whose hash is bound into every launch manifest. The binding check stopped the sequence before the next launch. The file was restored byte for byte to its bound hash, the helpers were moved to `item_effects_loo.py`, every pending manifest was re-verified, and the never-launched fits were resumed with the author's approval. No fit was half-run, retried or replaced.
+- **Item-deviation matrix read row-major.** CmdStan writes matrix parameters column-major. The first Phase 3 analysis run (`analysis/`) reshaped the item-deviation draws row-major, which affected the held-out M1 predictions, the mean deviations by authored label, the cross-arm correlations and the ceiling reassessments. Before re-running, the fix was checked against simulation truth. The corrected run (`analysis_v2/`) is the only Phase 3 analysis this report reads; the exporter refuses to read the superseded folder. The same error affected the Phase 2 ceiling reassessment (erratum E1).
+- **System sleep.** The machine slept overnight during Phase 3, which stretched wall-clock times. The fits' own timers show normal sampling times (for example, {{< meta iv.p3.m1h_hiring_minutes >}} minutes for the hiring M1H fit).
+
+### Errata {#sec-ie-errata}
+
+The corrections below are to the dated notes and saved artifacts of Phases 2 and 3, which are left unchanged. Every number this report quotes comes from the corrected sources.
+
+**E1. Phase 2 ceilings (Phase 2 results note, point 7).** The ceiling reassessment in the Phase 2 report read the item-deviation matrix row-major and is wrong; the note's statement that ceilings "largely disappear" under M1 is withdrawn. The corrected reassessment is in a separate file (@tbl-ie-ceiling-sim). In T0-matched data, the cells that are ceiling cells in all sampled M1 draws number {{< meta iv.p2.ceiling.T0_matched.all_draws >}} per dataset, against {{< meta iv.p2.ceiling.T0_matched.assessed >}} on the stated expected utilities; in T1-matched data the counts are {{< meta iv.p2.ceiling.T1_matched.all_draws >}} and {{< meta iv.p2.ceiling.T1_matched.assessed >}}. M1 removes some ceilings, not most. No other Phase 2 summary used the matrix.
+
+**E2. Prior-H annotation (Phase 3 report and note).** The Phase 3 report annotated each M1H row by comparing it with M0. The prior-H addendum defines *prior-sensitive under H* as a label that differs between M1H and **M1**. The {{< meta iv.p3.artifact_m1h_annotated >}} M1H rows that carry the annotation in the saved report (venture Sonnet 4.5 − GPT-4o and both pool size slopes) differ from M0 because of the item effects; M1H merely shares M1's labels. M1H agrees with M1 in {{< meta iv.p3.m1h_agrees_pools >}} pool slots, so under the addendum's definition no slot is prior-sensitive under H. In the Phase 3 note's table of changed labels, the venture Sonnet 4.5 − GPT-4o entry should read "item-effect- and slope-heterogeneity-sensitive; unchanged under prior H". This report annotates M1H against M1.
+
+**E3. Median dispersion ratios (Phase 2 results note, T1 table).** The medians in the note came from a one-off query that took the upper of the two middle values; every scenario has an even number of estimands. That rule reproduces the note's values from the saved report, and the true medians differ in four of six cases: under T1, M0 venture {{< meta iv.p2.t1.venture.M0.dispersion_median >}} (note {{< meta iv.p2.t1.venture.M0.dispersion_note >}}), M1 hiring {{< meta iv.p2.t1.hiring.M1.dispersion_median >}} (note {{< meta iv.p2.t1.hiring.M1.dispersion_note >}}), M0 matched {{< meta iv.p2.t1.matched.M0.dispersion_median >}} (note {{< meta iv.p2.t1.matched.M0.dispersion_note >}}) and M1 matched {{< meta iv.p2.t1.matched.M1.dispersion_median >}} (note {{< meta iv.p2.t1.matched.M1.dispersion_note >}}). The maxima, coverage counts and width ratios were correct, and no conclusion changes. This report uses true medians.
+
+**E4. Phase 3 sampler list.** The sampler list of the Phase 3 report covers only the {{< meta iv.p3.listed >}} full-data fits; the {{< meta iv.p3.unlisted >}} presentation-only M1 fits were omitted because the list was built only in the full-fit loop. The per-fit result records are authoritative, and @tbl-ie-p3-fits is built from them. All presentation-only fits passed the gates (sampling {{< meta iv.p3.presentation_minutes >}} minutes, maximum R-hat {{< meta iv.p3.presentation_rhat_max >}}, {{< meta iv.p3.presentation_divergences >}} divergences).
+
+**E5. Recorded script hashes.** Two git-ignored runner scripts no longer match the hashes recorded in the dated notes. According to the Phase 1–3 analyst's replay of the session's recorded writes:
+
+- *Phase 2 report script.* The Phase 2 note recorded {{< meta iv.errata.scripts.phase2_report_script.recorded >}}…; the current file is {{< meta iv.errata.scripts.phase2_report_script.current >}}…. The difference is a single later patch, the column-major fix of E1. The Phase 2 report was produced by the recorded version, before the patch; the corrected ceiling file and the corrected Phase 3 analysis used the current version.
+- *Prior-H script.* The addendum recorded {{< meta iv.errata.scripts.prior_h_script.recorded >}}…, the version at creation. It was edited twice before the validation fits ran: once to add the validation modes, and once so that the report step recomputes M1's baselines from the saved fits and stops if they differ from the addendum's stated values. All validation fits and the validation report ran under the current version, {{< meta iv.errata.scripts.prior_h_script.current >}}…, whose hash no dated note recorded.
+
+Full hashes are in @tbl-ie-provenance.
+
+**E6. Per-arm sensitivity levels (omission).** Specification section 3 requires primary $\alpha$, item-adjusted $\alpha$ and $R^2$ side by side for every arm, but the Phase 3 analysis reported only contrasts. The per-arm prompt-averaged sensitivities in @sec-ie-arms were computed in Phase 4 from the hash-verified saved draws of the M0 primary and M1 full-data fits, with the arm weights of the Phase 2 analysis. As a check, the exporter recomputes every Phase 3 contrast from the same draws and requires agreement with the saved report.
+
+## Phase 2: What the Design Can Separate {#sec-ie-phase2}
+
+Phase 2 fitted the models to data simulated on the exact retained venture, hiring and matched designs under four truths: T0 (no item effects; M0 true), T1 (small item effects; M1 true), T2 (T1 plus menu-level sensitivity; M2 true) and T3 (T1 plus arm-specific size slopes; M3 true). Ten datasets were simulated per scenario. Ten datasets are enough to show systematic bias, width ratios and invention, not calibrated coverage; coverage is reported as counts.
+
+### Prior Predictive and T1 Calibration {#sec-ie-calibration}
+
+The provisional item-effect prior behaves as intended: under the NumPy prior predictive ({{< meta iv.p2.prior.draws >}} draws per model and design), the prior median alignment share is {{< meta iv.p2.prior.r2_median >}}, with {{< meta iv.p2.prior.r2_below_half >}} of prior mass below one half. All provisional priors were kept.
+
+The prior predictive also exposed a tension with the frozen sensitivity priors, which every model keeps. The observed pooled maximizer shares are {{< meta iv.p2.prior.observed_max >}}. The upper end of the 90% prior-predictive interval for that share is {{< meta iv.p2.prior.m0_upper >}} under M0 but only {{< meta iv.p2.prior.new_upper >}} under M1–M3: item effects add departures, so matching the data needs larger sensitivities than the frozen priors favour (@sec-ie-attenuation).
+
+The item scales of the T1 truth were calibrated by forward simulation ({{< meta iv.p2.calib.replicates >}} replicates at each of {{< meta iv.p2.calib.grid_points >}} grid points) to the observed pooled maximizer share and same-item fraction. The chosen pair, k = {{< meta iv.p2.calib.k >}} and m = {{< meta iv.p2.calib.m >}}, is the same in all three designs, and k is the smallest value in the fixed grid, so the optimum may lie below it. Matching the aggregate statistics therefore needs only small item effects: the true alignment shares in T1 are {{< meta iv.p2.t1_truth_r2 >}} for arms with item effects. T1 is consequently a demanding test of separability.
+
+{{< include _item_effects/calibration.qmd >}}
+
+### No Invention Under T0
+
+Under data without item effects, M1, M2 and M3 never invented them: {{< meta iv.p2.t0.inventing >}} of {{< meta iv.p2.t0.blocks >}} arm and task blocks had a posterior median alignment share below the threshold of the specification in two or more datasets. In every block the posterior SD of $\tau$ was at most half its prior SD, so the small estimates come from the data, not the prior. The extension also cost little precision when M0 was true: M1's interval widths were {{< meta iv.p2.t0.width_venture >}} times M0's in venture and {{< meta iv.p2.t0.width_matched >}} times in matched.
+
+### Small Item Effects and the Independent-Choice Model {#sec-ie-t1}
+
+Under T1, M0 flagged pool-level same-item repetition in {{< meta iv.p2.same_item.M0 >}} valid fits and M1 in {{< meta iv.p2.same_item.M1 >}}: small item effects reproduce the repetition excess seen in the real data, and M1 removes it. M0's errors under T1 are large (@tbl-ie-t1). Because M0 targets primary sensitivity, which differs from the generating item-adjusted sensitivity, its coverage misses mix a change of estimand with the effect of dependence. The dispersion ratio is not affected by that mix: M0's intervals are too narrow for its own estimates, with maxima of {{< meta iv.p2.t1.venture.M0.dispersion_max >}} (venture), {{< meta iv.p2.t1.hiring.M0.dispersion_max >}} (hiring) and {{< meta iv.p2.t1.matched.M0.dispersion_max >}} (matched). This, not the interval-width ratios of the real-data fits, is the evidence that the primary intervals are too narrow under item effects.
+
+{{< include _item_effects/t1_recovery.qmd >}}
+
+### α–τ Separability {#sec-ie-separability}
+
+The item-effect scale $\tau$ was learned from the data in every T1 block (posterior SD at most half the prior SD in every valid fit) and usually covered ({{< meta iv.p2.t1.venture.tau_covered >}} in venture, {{< meta iv.p2.t1.hiring.tau_covered >}} in hiring, {{< meta iv.p2.t1.matched.tau_covered >}} in matched). Whether sensitivity and $\tau$ separate is decided mostly by arm-level sensitivity (@tbl-ie-separability):
+
+- **Hiring:** {{< meta iv.p2.t1.hiring.separable >}} arms separable ({{< meta iv.p2.t1.hiring.separable_arms >}}).
+- **Venture:** {{< meta iv.p2.t1.venture.separable >}} ({{< meta iv.p2.t1.venture.separable_arms >}}).
+- **Matched:** {{< meta iv.p2.t1.matched.separable >}} arm-task blocks; several fall short under the stricter threshold caused by exclusions.
+
+Within-arm and pool-level quantities were well recovered under M1: the two instruction contrasts were covered in {{< meta iv.p2.t1.venture.rq2_covered >}} valid venture fits and {{< meta iv.p2.t1.hiring.rq2_covered >}} hiring fits, and the size slope in {{< meta iv.p2.t1.venture.slope_covered >}} and {{< meta iv.p2.t1.hiring.slope_covered >}}. RQ1 contrasts against GPT-4o inherit its attenuation (covered in {{< meta iv.p2.t1.venture_vs_gpt_covered >}} valid T1-venture fits); the Anthropic flagship-minus-small contrast was covered in {{< meta iv.p2.t1.venture.anthropic_covered >}} (venture) and {{< meta iv.p2.t1.hiring.anthropic_covered >}} (hiring). RQ5 contrasts under M1 were covered in {{< meta iv.p2.t1.matched.rq5_covered >}}; only those of {{< meta iv.p2.t1.matched.rq5_recovered >}} met the contrast-recovery threshold.
+
+These results set the interpretation limits used throughout @sec-ie-phase3 (specification section 8): item-adjusted contrasts and alignment shares are interpreted only when every arm involved is classified separable; o3-mini, whose T1 truth had no item effects, is not classified. Instruction contrasts and pool size slopes are interpreted, on the strength of their recovery. Everything else is reported, not interpreted.
+
+{{< include _item_effects/separability.qmd >}}
+
+### Attenuation by the Frozen Sensitivity Priors, and Prior H {#sec-ie-attenuation}
+
+The frozen sensitivity priors pull the most sensitive arm down in every model, including the frozen model on its own data. Under T0, M0's arm-level error for GPT-4o is {{< meta iv.p2.t0.m0_gpt_4o_error >}} half-widths (covered in {{< meta iv.p2.t0.m0_gpt_4o_covered >}}) and Haiku 4.5's is {{< meta iv.p2.t0.m0_haiku_error >}}; M0's contrasts against GPT-4o are biased toward zero ({{< meta iv.p2.t0.m0_vs_gpt_error >}} half-widths, coverage down to {{< meta iv.p2.t0.m0_vs_gpt_min_covered >}} of the valid fits). Under T1, M1's GPT-4o error is {{< meta iv.p2.gpt_4o_m1.venture.error >}} in venture, {{< meta iv.p2.gpt_4o_m1.procurement.error >}} in matched procurement and {{< meta iv.p2.gpt_4o_m1.hiring.error >}} in matched hiring. Item effects absorb part of the variation in choices, which widens the gap between the sensitivities the data need and what the frozen priors favour. This is a simulation finding about attenuation at this design; it adds no decision.
+
+M1H relaxes the between-cell shrinkage that attenuates arm contrasts. Its validation, against criteria fixed in the addendum, was **not clean** ({{< meta iv.p2.m1h.criteria_met >}} criteria met). It roughly halved GPT-4o's attenuation in two T1 rows (venture {{< meta iv.p2.m1h.venture.M1H >}} against {{< meta iv.p2.m1h.venture.M1 >}}; matched hiring {{< meta iv.p2.m1h.hiring.M1H >}} against {{< meta iv.p2.m1h.hiring.M1 >}}) and reduced the number of biased labels, but it did not reach the pre-declared bound, and {{< meta iv.p2.m1h.invalid.T1_matched >}} of its T1-matched fits were sampler-invalid. M1H is therefore a prior-sensitivity annotation only, fitted to the pools.
+
+{{< include _item_effects/attenuation.qmd >}}
+
+### Menu-Level Sensitivity and Arm-Specific Slopes {#sec-ie-m2m3-sim}
+
+**M2's menu scales are not separable at this design, and M2 is hard to sample.** Under T2 each scale was covered in {{< meta iv.p2.m2.covered >}} valid fits, with its posterior SD at most half its prior SD in {{< meta iv.p2.m2.sd_low >}}; under T0 its median scales were small ({{< meta iv.p2.m2.t0_menu >}} and {{< meta iv.p2.m2.t0_arm_menu >}}). Menu clustering nevertheless matters for the size slope: under T2, M0 covered it in {{< meta iv.p2.m2.slope_M0.covered >}} fits (dispersion ratio {{< meta iv.p2.m2.slope_M0.dispersion >}}) and M1 in {{< meta iv.p2.m2.slope_M1.covered >}} ({{< meta iv.p2.m2.slope_M1.dispersion >}}), against M2's {{< meta iv.p2.m2.slope_M2.covered >}} ({{< meta iv.p2.m2.slope_M2.dispersion >}}).
+
+**M3 recovers arm-specific slopes, and a single pooled slope misleads when slopes differ.** Under T3 the arm slopes were covered in {{< meta iv.p2.m3.covered >}} of the valid fits, with median errors of at most {{< meta iv.p2.m3.max_error >}} per added alternative, reflecting shrinkage toward the mean. M0's pooled slope was covered in {{< meta iv.p2.m3.slope_M0.covered >}} (dispersion ratio {{< meta iv.p2.m3.slope_M0.dispersion >}}) and M3's arm average in {{< meta iv.p2.m3.slope_M3.covered >}}. M2 and M3 were validated at the venture design (M2 also at matched), not at hiring; hiring conclusions from them carry this limit.
+
+{{< include _item_effects/m2_m3_sim.qmd >}}
+
+### Ceilings in Simulation
+
+A ceiling cell is one whose conditional likelihood has its supremum at infinite sensitivity. Under M1, item deviations can break the ties that create ceilings on the stated expected utilities, but a cell whose choices fit a ranking of its working values can also gain one. In the corrected reassessment (@tbl-ie-ceiling-sim; erratum E1), the pool designs had no ceiling cells, and in matched data M1 removed some ceilings, not most.
+
+{{< include _item_effects/ceiling_sim.qmd >}}
+
+## Phase 3: Real Data {#sec-ie-phase3}
+
+### Held-Out Prediction {#sec-ie-heldout}
+
+The pre-declared rule (specification section 8) says M1 predicts held-out presentations better than M0 if the held-out log-density difference exceeds twice its menu-clustered standard error. It does in every group, by {{< meta iv.p3.held.venture.z >}} (venture), {{< meta iv.p3.held.hiring.z >}} (hiring) and {{< meta iv.p3.held.matched.z >}} (matched) standard errors. Because a symmetric position preference also repeats across the reversal of a menu, this result does not distinguish item preferences from position preferences (@sec-ie-limits).
+
+{{< include _item_effects/heldout.qmd >}}
+
+### Do Item Effects Account for the Discrepancies? {#sec-ie-discrepancies}
+
+Under the rules of specification section 8, item effects **account for** a discrepancy in a group if the observed in-sample statistic lies inside M1's central 90% predictive interval and the held-out statistic lies inside M1's held-out interval in both prediction directions. They **reduce** it if it narrows but a condition fails, and **do not account for** it otherwise. This report makes the rule operational as follows: a discrepancy exists if M0's in-sample interval misses the observed value; it narrows if the distance from the observed value to M1's in-sample interval is smaller than to M0's (summed over the two tasks in matched); and the matched in-sample condition requires both tasks to be inside.
+
+- **Same-item agreement: reduced in every group.** In-sample, the observed fraction moves inside M1's interval (venture {{< meta iv.p3.same_item.venture.M1 >}}; M0 {{< meta iv.p3.same_item.venture.M0 >}}). Held out, it is inside in one direction and slightly over-predicted in the other (venture {{< meta iv.p3.held_agreement.venture.1_to_2 >}} and {{< meta iv.p3.held_agreement.venture.2_to_1 >}}).
+- **Cross-instruction agreement: reduced, but not accounted for.** It narrows in every group but stays outside M1's intervals in-sample (hiring {{< meta iv.p3.cia.hiring.M1 >}}; matched {{< meta iv.p3.cia.matched.M1 >}}) and in both held-out directions. The three instruction cells of an arm are near-replicates, and stable item preferences do not represent that dependence. It plausibly sits at the level of arm, menu and presentation.
+- **Maximizer and filler shares.** The verdicts are in @tbl-ie-discrepancies. Hiring's filler over-prediction is {{< meta iv.p3.verdict.hiring.filler >}} by item effects; the pool maximizer share stays narrowly flagged in venture and hiring, and in hiring its distance from M1's interval does not narrow ({{< meta iv.p3.verdict.hiring.maximizer >}}).
+
+The other in-sample checks improve as well (@tbl-ie-flags): under M1 the same-item repetition flags fall from {{< meta iv.p3.flags.venture.repetition.M0 >}} to {{< meta iv.p3.flags.venture.repetition.M1 >}} in venture, {{< meta iv.p3.flags.hiring.repetition.M0 >}} to {{< meta iv.p3.flags.hiring.repetition.M1 >}} in hiring and {{< meta iv.p3.flags.matched.repetition.M0 >}} to {{< meta iv.p3.flags.matched.repetition.M1 >}} in matched, and the choice-pattern, trend and position flags fall too. These checks are in-sample, and item effects are estimated from the same choices, so in-sample agreement is optimistic; the held-out comparison is the stronger evidence.
+
+{{< include _item_effects/discrepancies.qmd >}}
+
+{{< include _item_effects/flags.qmd >}}
+
+![Same-item agreement (top) and cross-instruction agreement (bottom): observed values (black inside, red outside) against central 90% predictive intervals from M0 (grey) and M1 (blue), in-sample and in each held-out direction. Matched in-sample statistics are shown per task.](figures/item_effects_checks.png){#fig-ie-checks}
+
+### Grouped LOO
+
+Grouped PSIS-LOO, leaving out an arm's choices on a menu together, favours M1 over M0 and M3 over M1 in every comparison, but more than 5% of groups have Pareto k above 0.7 in every model, so by the pre-declared rule every LOO comparison is **unreliable** (@tbl-ie-loo). The M1 − M0 comparison is settled by the held-out result, which does not depend on k. The M3 − M1 comparison (venture {{< meta iv.p3.loo.venture.M3_minus_M1.diff >}}, SE {{< meta iv.p3.loo.venture.M3_minus_M1.se >}}, with {{< meta iv.p3.loo.venture.M3_minus_M1.k >}} groups at high k) is therefore unreliable, not evidence for arm-specific slopes. No refit was made for high-k groups.
+
+{{< include _item_effects/loo.qmd >}}
+
+### The Named Slots {#sec-ie-slots}
+
+The posterior median, interval and decision-rule label of each named slot under M0, M1, M3 and M1H are in @tbl-ie-slots-venture, @tbl-ie-slots-hiring and @tbl-ie-slots-matched, and in @fig-ie-slots. Under M1 the intervals are {{< meta iv.p3.width.M1 >}} times M0's width ({{< meta iv.p3.width.M3 >}} under M3 and {{< meta iv.p3.width.M1H >}} under M1H). Because item-adjusted sensitivity is a different parameter from primary sensitivity, these ratios describe the uncertainty of a different estimand; they do not by themselves show that the primary intervals under-cover (@sec-ie-t1).
+
+**Changed labels (annotations only).** Of the {{< meta iv.p3.n_slots >}} slots, {{< meta iv.p3.changed.M1 >}} change label under M1, {{< meta iv.p3.changed.M3 >}} under M3 and {{< meta iv.p3.changed.M1H >}} under M1H relative to M1:
+
+- **Venture Sonnet 4.5 − GPT-4o** ({{< meta iv.p3.slots.venture.rq1_claude_sonnet_4_5_minus_gpt_4o.M0.decision >}} under M0, {{< meta iv.p3.slots.venture.rq1_claude_sonnet_4_5_minus_gpt_4o.M0.est >}}) is {{< meta iv.p3.slots.venture.rq1_claude_sonnet_4_5_minus_gpt_4o.M1.decision >}} under M1 ({{< meta iv.p3.slots.venture.rq1_claude_sonnet_4_5_minus_gpt_4o.M1.est >}}) and under M3: item-effect- and slope-heterogeneity-sensitive, unchanged under prior H. The change is in the direction expected from the attenuation of GPT-4o found in Phase 2, and neither arm is classified separable in venture: it is reported, not interpreted.
+- **Venture Sonnet 4.5 thinking − GPT-4o** is {{< meta iv.p3.slots.venture.rq1_claude_sonnet_4_5_thinking_minus_gpt_4o.M3.decision >}} under M3 only ({{< meta iv.p3.slots.venture.rq1_claude_sonnet_4_5_thinking_minus_gpt_4o.M3.est >}}): slope-heterogeneity-sensitive.
+- **Both pool size slopes** are not detected under M1 (@sec-ie-m3): item-effect-sensitive.
+- **Matched o3-mini, hiring − procurement**, not detected under M0 ({{< meta iv.p3.slots.matched.rq5_o3_mini_hiring_minus_procurement.M0.est >}}), is {{< meta iv.p3.slots.matched.rq5_o3_mini_hiring_minus_procurement.M1.decision >}} under M1 ({{< meta iv.p3.slots.matched.rq5_o3_mini_hiring_minus_procurement.M1.est >}}): item-effect-sensitive. No matched block is classified separable, so this is reported, not interpreted.
+
+Every other slot keeps its label under every new model, including both within-vendor flagship-minus-small contrasts in both pools, GPT-4o-mini and Haiku 4.5 against GPT-4o, the four instruction contrasts (still not detected) and the other RQ5 rows.
+
+**What is interpreted.** Under the Phase 2 limits, {{< meta iv.p3.interpreted.venture >}} venture slots, {{< meta iv.p3.interpreted.hiring >}} hiring slots and {{< meta iv.p3.interpreted.matched >}} matched slots are interpreted. In venture these are the instruction contrasts and the size slope; no RQ1 item-adjusted contrast is interpreted, because each involves GPT-4o, GPT-4o-mini or Sonnet 4.5. In hiring they also include Sonnet 4.5, Haiku 4.5 and Sonnet 4.5 thinking against GPT-4o and the Anthropic flagship-minus-small contrast, which is {{< meta iv.p3.slots.hiring.rq1_anthropic_flagship_minus_small.M1.est >}} on the log scale under M1 (ratio {{< meta iv.p3.slots.hiring.rq1_anthropic_flagship_minus_small.M1.ratio >}}), against {{< meta iv.p3.slots.hiring.rq1_anthropic_flagship_minus_small.M0.est >}} under M0. Item-adjusted contrasts against GPT-4o carry the Phase 2 attenuation finding as a qualification.
+
+{{< include _item_effects/slots_venture.qmd >}}
+
+{{< include _item_effects/slots_hiring.qmd >}}
+
+{{< include _item_effects/slots_matched.qmd >}}
+
+![Named slots under M0, M1, M3 and M1H on the log scale: posterior medians and central 90% intervals, with the region of practical equivalence shaded. Open M1 markers are reported but not interpreted under the Phase 2 limits. The matched size slope (marked *) is not a decision. M2 is absent because all its fits were sampler-invalid.](figures/item_effects_slots.png){#fig-ie-slots}
+
+### Arms: Primary Sensitivity, Item-Adjusted Sensitivity and Alignment {#sec-ie-arms}
+
+@tbl-ie-arms-venture, @tbl-ie-arms-hiring and @tbl-ie-arms-matched show, for every arm (and, in matched, every task), the three quantities of specification section 3 side by side. $\tau$ is learned from the data in every block: its posterior SD is {{< meta iv.p3.tau_ratio_pools >}} of the prior SD in the pools and at most {{< meta iv.p3.tau_ratio_matched_max >}} in matched; {{< meta iv.p3.tau_prior_dominated >}} blocks are prior-dominated.
+
+**Interpreted.** Among the separable arms, Haiku 4.5's choices follow a valuation that its stated assessments explain less well than the other Anthropic arms' do. In venture, its alignment share is {{< meta iv.p3.arm.venture.claude_haiku_4_5.r2 >}}, against {{< meta iv.p3.arm.venture.claude_sonnet_4_5_thinking.r2 >}} for Sonnet 4.5 thinking. In hiring it is {{< meta iv.p3.arm.hiring.claude_haiku_4_5.r2 >}}, {{< meta iv.p3.r2diff.hiring.claude_haiku_4_5_minus_gpt_4o.est >}} relative to GPT-4o, while the intervals for Sonnet 4.5 ({{< meta iv.p3.r2diff.hiring.claude_sonnet_4_5_minus_gpt_4o.est >}}) and Sonnet 4.5 thinking ({{< meta iv.p3.r2diff.hiring.claude_sonnet_4_5_thinking_minus_gpt_4o.est >}}) include zero. A low alignment share says that an arm's stable choices follow a valuation its stated assessments do not capture. It does not say the assessments were wrong or insincere, and it does not distinguish item preferences from symmetric position preferences.
+
+**Reported, not interpreted.** GPT-4o-mini's alignment shares are similarly low ({{< meta iv.p3.arm.venture.gpt_4o_mini.r2 >}} in venture, {{< meta iv.p3.arm.hiring.gpt_4o_mini.r2 >}} in hiring), but GPT-4o-mini is not separable in either pool. In matched, Haiku 4.5's alignment is higher in hiring than in procurement ({{< meta iv.p3.r2diff.matched.claude_haiku_4_5_hiring_minus_procurement.est >}}), and no matched block is classified separable.
+
+**Item-adjusted sensitivity is higher than primary sensitivity** for {{< meta iv.p3.adjusted_above_primary >}} arms and blocks: for example, hiring GPT-4o {{< meta iv.p3.arm.hiring.gpt_4o.adjusted >}} against {{< meta iv.p3.arm.hiring.gpt_4o.primary >}}. This is the expected consequence of moving departures from noise into stable item preferences, not evidence that primary sensitivity was underestimated; under the frozen priors, the most sensitive arms' item-adjusted levels are also expected to be attenuated (@sec-ie-attenuation).
+
+**A qualification on the classification itself.** The classification was based on T1, calibrated to the observed aggregate statistics, which implied small item effects. The real-data alignment shares are lower for GPT-4o-mini and Haiku 4.5 than the T1 truths. Larger effects may be easier to separate, so the classification may be conservative for those arms. This is stated as a limitation and does not override the rule.
+
+{{< include _item_effects/arms_venture.qmd >}}
+
+{{< include _item_effects/arms_hiring.qmd >}}
+
+{{< include _item_effects/arms_matched.qmd >}}
+
+![Alignment share $R^2$ under M1 by arm (posterior median and central 90% interval). Filled markers are arms classified separable in Phase 2, whose alignment shares are interpreted.](figures/item_effects_alignment.png){#fig-ie-alignment}
+
+{{< include _item_effects/r2_differences.qmd >}}
+
+### Patterns in the Deviations
+
+Posterior mean deviations by authored quality label are in @tbl-ie-deviations-venture, @tbl-ie-deviations-hiring and @tbl-ie-deviations-matched. The weak items, which appear only as fillers, have mean deviations of both signs, between {{< meta iv.p3.weak_deviation_range >}} ({{< meta iv.p3.weak_negative >}} negative), so there is no consistent dislike of fillers across arms and families beyond what their low expected utilities imply. Because the deviations are constrained to be orthogonal to the stated expected utilities, a uniform dislike of fillers would partly be assigned to sensitivity, so this check is limited. The deviations are weakly correlated across arms in venture ({{< meta iv.p3.corr.venture.all >}}) and matched procurement ({{< meta iv.p3.corr.matched.procurement >}}) and close to zero in hiring ({{< meta iv.p3.corr.hiring.all >}}) and matched hiring ({{< meta iv.p3.corr.matched.hiring >}}): there is little shared item preference beyond the assessments.
+
+{{< include _item_effects/deviations.qmd >}}
+
+### Menu Size Under Item Effects and Arm-Specific Slopes {#sec-ie-m3}
+
+The preregistered positive size slope is the most fragile result. Under M1 its median falls inside the region of practical equivalence in both pools (venture {{< meta iv.p3.slots.venture.size_slope.M1.est >}}, hiring {{< meta iv.p3.slots.hiring.size_slope.M1.est >}}), although each interval still excludes zero. Under M3 the arm-average slope is detected again (venture {{< meta iv.p3.m3.venture.arm_mean >}}, hiring {{< meta iv.p3.m3.hiring.arm_mean >}}), but the arm slopes differ in sign: in venture {{< meta iv.p3.m3.venture.negative >}} are negative and {{< meta iv.p3.m3.venture.positive >}} positive (GPT-4o {{< meta iv.p3.m3.venture.arms.gpt_4o >}}, Haiku 4.5 {{< meta iv.p3.m3.venture.arms.claude_haiku_4_5 >}}, o3-mini {{< meta iv.p3.m3.venture.arms.o3_mini >}}, Sonnet 4.5 thinking {{< meta iv.p3.m3.venture.arms.claude_sonnet_4_5_thinking >}} per added alternative). The M3 − M1 comparison is unreliable by Pareto k, and M2, which Phase 2 showed is the model that covers the size slope under menu clustering, could not be estimated on the real data. The size slope is therefore best described as depending on how menu-level and arm-level heterogeneity are modelled.
+
+{{< include _item_effects/m3_real.qmd >}}
+
+### Ceilings and Prior Influence
+
+**Ceilings.** No pool cell is a ceiling cell under either model. In matched hiring, {{< meta iv.p3.ceiling.assessed >}} cells are ceiling cells on the stated expected utilities. Under M1, {{< meta iv.p3.ceiling.all_draws >}} remains a ceiling cell in all sampled draws ({{< meta iv.p3.ceiling.all_draws_cells >}}) and {{< meta iv.p3.ceiling.some_draws >}} in some ({{< meta iv.p3.ceiling.some_draws_cells >}}); the GPT-4o hiring cells are no longer ceiling cells.
+
+**Prior influence.** The posterior median of $\gamma_0$ exceeds the frozen prior's 97.5th percentile ({{< meta iv.p3.gamma0.q975 >}}) in every new-model fit ({{< meta iv.p3.gamma0.new_range >}}) and in M0 for {{< meta iv.p3.gamma0.m0_excursion >}}. This prior-tail excursion is consistent with the Phase 2 finding that the frozen sensitivity priors attenuate the most sensitive arms; it is not by itself evidence that the prior dominates. Several cells' upper 95% quantiles exceed twice M0's (@tbl-ie-prior).
+
+{{< include _item_effects/prior_ceiling.qmd >}}
+
+## Interpretation Limits {#sec-ie-limits}
+
+- **The 26 decisions are unchanged.** Changed labels are annotations: item-effect-sensitive (M1 against M0), slope-heterogeneity-sensitive (M3 against M0) and prior-sensitive under H (M1H against M1; none). No label under any new model is a new, cancelled or replaced decision.
+- **Separability.** Item-adjusted contrasts and alignment shares are interpreted only for arms classified separable in Phase 2: venture Haiku 4.5 and Sonnet 4.5 thinking; hiring GPT-4o, Sonnet 4.5, Haiku 4.5 and Sonnet 4.5 thinking; no matched block. Everything else is reported, not interpreted. Instruction contrasts and pool size slopes, which were well recovered, are interpreted.
+- **Attenuation.** Under the frozen priors, item-adjusted sensitivity of the most sensitive arms, and contrasts against GPT-4o, are attenuated in simulation. M1H reduces but does not remove this, and its validation was not clean.
+- **Neither model is declared true.** Both models' intervals are conditional on their own assumptions. Claims that M0's intervals are too narrow rest only on the Phase 2 results with a common target (the dispersion ratios and the T2 size-slope coverage), not on width ratios between different estimands.
+- **Position versus item preferences.** Two reversed presentations cannot separate menu-specific position preferences from menu-specific item preferences: a symmetric position preference (for example, for either end of the list) maps onto the same items in both presentations and produces same-item repetition. Arm-wide item and position effects are crossed across menus, so they are separable in principle, but only as far as menu layouts vary. No position term was modelled and no simulation tested whether M1 converts an edge preference into item effects. Item effects should be read as stable item-level departures, possibly including symmetric position effects.
+- **Pool and matched fits share data.** The matched fit's procurement half reuses the venture pool's procurement observations, so agreement between them is not independent corroboration.
+- **RQ5 rests on few items.** Under M1 an arm's task sensitivity is in effect a slope over its task block's items, so large widening of RQ5 intervals is expected.
+
+## Limitations {#sec-ie-limitations}
+
+- The analysis was specified after all results were known, by the same project, and its interpretation rules were fixed before fitting but after the misfit that motivated it was seen.
+- Ten simulated datasets per scenario support statements about bias, dispersion and invention, not calibrated coverage.
+- The T1 calibration matched only two aggregate statistics, its chosen item scale lies at the boundary of the fixed grid, and the classification it supports may be conservative for arms with larger item effects.
+- The frozen sensitivity priors were set for M0. No alternative prior beyond prior H was fitted.
+- M2 could not be estimated on the real data, so the menu-clustering result for the size slope rests on simulation alone.
+- The dependence across an arm's three instruction cells, the largest remaining misfit, is not modelled by any extension here.
+- The per-arm sensitivity levels were computed in Phase 4 rather than in the Phase 3 analysis (erratum E6).
+
+## Reproduction and Availability {#sec-ie-reproduction}
+
+The numbers in this report are produced by `analysis/item_effects_evidence.py`, run from the repository root:
+
+1. **`--refresh`** reads the saved, git-ignored artifacts once: the Phase 2 simulation report, the corrected ceiling reassessment, the prior-H validation report, the T1 calibration and prior predictive, the Phase 3 report and tables (`analysis_v2` only), the per-fit Phase 3 result records, and the hash-verified projections of the M0 primary and M1 full-data fits. Five artifacts are pinned to the hashes recorded in the dated notes. The exporter recomputes every Phase 3 contrast from the projections before computing the per-arm levels, and refuses the superseded `analysis/` folder. It writes the compact [supplement](data/item_effects_evidence.json), which records the SHA-256 of all {{< meta iv.errata.source_count >}} files it read.
+2. **`--write`** renders, from the supplement alone, the table includes under `_item_effects/`, the [values file](data/item_effects_values.yml) quoted in the text, and the figures.
+3. **`--check`** (the default) regenerates the includes and values in memory and requires byte-identical files, and requires the figures' numerical inputs and image files to match the [figure manifest](data/item_effects_figures.json). `--check-sources` additionally re-extracts the supplement from the local artifacts and requires it to be identical.
+
+Offline tests check the exporter's rules, the report's references to generated values, and that the prose contains no hand-typed result numbers. Rendering this report needs only this file, the generated includes, values and figures, and the site resources. It runs no sampler and makes no provider call. The report is not yet linked from the site navigation.
+
+## Appendix: Provenance {#sec-ie-provenance}
+
+{{< include _item_effects/provenance.qmd >}}

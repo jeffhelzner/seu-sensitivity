@@ -137,6 +137,19 @@ their sensitivity and item-effect scale did not separate in simulation at this d
 | I9 | Three measurement lessons | R For Data Scientists | 9 |
 | I10 | Domain and task results are not independent: the matched fit reuses the matched-family choices in each domain's fit | S section 2.2 and section 12; IE `#sec-ie-limits` | 9 |
 
+## Introduction revisions of 2026-12-12 (brief section 12)
+
+| # | Statement | Source | Sections |
+|:--|:--|:--|:--|
+| M1 | Language models explored as decision-support tools for decisions under uncertainty in business, engineering and medicine | `liu2024` abstract (arXiv:2402.02392), read 2026-12-12 | 1 |
+| M2 | Language models' choices between job candidates examined experimentally | `rozado2025` abstract (arXiv:2505.17049), read 2026-12-12 | 1 |
+| M3 | Agents built on language models studied shopping on a user's behalf in a simulated web store | `cherep2025` abstract (arXiv:2509.25609), read 2026-12-12 | 1 |
+| M4 | Ramsey: laws of probability as laws of consistency for partial belief, analogous to formal logic for full belief | `ramsey1931`, pp. 156–198 (author's comment; archive text checked) | 1 |
+| M5 | Consistency is SEU consistency under analyst-fixed utilities and an "as if" relation; no causal claim | Author's comment of 2026-12-12; R `#sec-what-measured` (construct) | Abs, 1 |
+| M6 | Logit terminology: conditional logit with one alternative-specific regressor; coefficient inversely proportional to the SD of the unobserved utility component; distinct from the decoding temperature sent with each API request | §3.2 (`eq-softmax`); `@tbl-arms` | 1 |
+| M7 | SEU leaves the selection among tied maxima free (picking vs choosing); the softmax gives tied alternatives equal probability; tied maximizers count as maximizing | D line 39 ("ties can leave several choices admissible"); D line 405, predictive-check statistics ("Tied maximizers all count"); `ullmannmargalit1977` | 1, 3.2, 8.2 |
+| M8 | The position-stable rule treats a cell that picks differently between tied maxima across orders as unstable; every arm's assessments tie the two best alternatives on some menus in each domain | D `#sec-display-ties` (`_display_evidence.qmd`: nonzero top-two ties for all six arms in venture/all and hiring/all); D `#sec-screening` (rule) | 1, 8.2 |
+
 ## Cited comparisons (one sentence each, §9 of the brief)
 
 | Key | Statement | Basis | Section |

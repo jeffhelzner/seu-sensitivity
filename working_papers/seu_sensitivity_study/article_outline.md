@@ -743,3 +743,27 @@ Appendix A (+200). The §8 budget becomes about 2,400 words; the main-text targe
 they were fitted, that menu-level sensitivity could not be estimated, and that a discrete mixture and position
 terms remain proposals. Table 6 rows C2–C7 and C9 gain exploratory qualifiers, and one exploratory row is added.
 §7.5 has a fifth qualification. Appendix A's opening sentence now refers to the preregistered analysis.
+
+## 12. Amendment of 2026-12-12: introduction revisions after the author's comments
+
+Made at the author's request in response to his comments on §1 (`local/my_comments_on_seu_study_paper.md`). No
+result, decision or generated file changed.
+
+- **Motivation.** "Language models are increasingly asked to choose under uncertainty" had no support, and its
+  examples were the study's own domains. It now states only what three cited papers report, each checked against
+  its abstract on 2026-12-12: decision support under uncertainty (`liu2024`), choices between job candidates
+  (`rozado2025`) and shopping agents in a simulated store (`cherep2025`).
+- **Consistency tradition.** One sentence cites Ramsey's view of the laws of probability as laws of consistency
+  for partial belief. New key `ramsey1931`.
+- **The question.** "Follow from" became "are consistent with", here and in the abstract, with a sentence that
+  the relation is SEU consistency under analyst-fixed utilities and "as if", not causal. The paragraph was
+  reordered so that "the question is one of internal consistency" follows the question directly.
+- **Terminology.** "Systematic utility" was replaced by a description as a conditional logit with one
+  explanatory variable; "the request" is now "each request to a model's API", with a pointer to Table 1.
+- **Picking and choosing.** §3.2 states that SEU leaves the selection among tied maxima free
+  (`ullmannmargalit1977`) and that the model treats such selections as uninformative. §1 and §8.2 note that the
+  position-stable rule nonetheless treats such picks as instability, and §1 says the stability examined is that
+  of the estimates, not of the choices. New key `ullmannmargalit1977`.
+- **Approved list (section 9).** `ramsey1931` and `ullmannmargalit1977` are added at the author's suggestion.
+  `liu2024`, `rozado2025` and `cherep2025` move from optional to used.
+- The working title (section 8.1) still reads "Act on Their Own Stated Probabilities"; it is left for the author.

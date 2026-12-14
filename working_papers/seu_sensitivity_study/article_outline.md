@@ -767,3 +767,23 @@ result, decision or generated file changed.
 - **Approved list (section 9).** `ramsey1931` and `ullmannmargalit1977` are added at the author's suggestion.
   `liu2024`, `rozado2025` and `cherep2025` move from optional to used.
 - The working title (section 8.1) still reads "Act on Their Own Stated Probabilities"; it is left for the author.
+
+## 13. Amendment of 2026-12-13: menu size and instruction comparisons
+
+Made at the author's request after his further comments on §1 and §2. No result, decision or generated file
+changed, and no citation was added.
+
+- **Menu size.** §7.5 gains a paragraph, "A counterintuitive direction", after the decision sentence. It notes
+  that a cognitive-load intuition suggests a negative sign, which the preregistration left open. It then gives
+  two design features that bear on the reading: the slope is measured against a softmax that already predicts a
+  falling maximizer share, and larger menus add authored weak fillers that a softmax can set aside only through a
+  larger α. It ends by noting that arm-specific slopes differ in sign. §1 flags the direction in one phrase.
+- **Instruction comparisons.** §9's sentences on `bini2026` and `tak2026` are expanded:
+  - the constructs differ (bias tasks against own-assessment tracking);
+  - the posterior places little probability on large arm-averaged instruction effects;
+  - under the answer-first format, the deliberative instruction is not a "thinking" manipulation for the
+    non-reasoning arms, so the closer comparison is with the reasoning-capable arms and the descriptive Sonnet
+    pair.
+
+  Both abstracts were reread on 2026-12-13. §2 gains a pointer to §9. This extends section 9.3's
+  one-sentence-each guidance for these two papers, at the author's request.

@@ -150,6 +150,18 @@ their sensitivity and item-effect scale did not separate in simulation at this d
 | M7 | SEU leaves the selection among tied maxima free (picking vs choosing); the softmax gives tied alternatives equal probability; tied maximizers count as maximizing | D line 39 ("ties can leave several choices admissible"); D line 405, predictive-check statistics ("Tied maximizers all count"); `ullmannmargalit1977` | 1, 3.2, 8.2 |
 | M8 | The position-stable rule treats a cell that picks differently between tied maxima across orders as unstable; every arm's assessments tie the two best alternatives on some menus in each domain | D `#sec-display-ties` (`_display_evidence.qmd`: nonzero top-two ties for all six arms in venture/all and hiring/all); D `#sec-screening` (rule) | 1, 8.2 |
 
+## Revisions of 2026-12-13 (brief section 13)
+
+| # | Statement | Source | Sections |
+|:--|:--|:--|:--|
+| M9 | The size slope's sign was left open; a cognitive-load reading is a hypothesis | P line 160 (two-sided ROPE for `gamma_size`); D RQ6 ("A cognitive-load interpretation is a hypothesis … Its sign is left open") | 1, 7.5 |
+| M10 | The slope is measured against a softmax that predicts a falling maximizer share at constant sensitivity; the observed pooled share did not fall from size two to eight | D RQ6 (mechanical decline); R `#sec-rq6`; `rv.{venture,hiring}.maximizer_*_size2`, `_size8` (quoted in 7.1) | 7.5 |
+| M11 | Every menu has two contenders and larger menus add authored weak fillers; a softmax can represent setting fillers aside only through larger α; filler choices over-predicted in hiring | D `#sec-menus` (variant D recipe); §10 Model form (composition effects absorbed into α); K12 | 7.5 |
+| M12 | Bini et al. study biases in experiments designed for human biases; outcome is departure from a normative answer | `bini2026` abstract (arXiv:2602.09362), read 2026-12-13 | 9 |
+| M13 | The posterior places little probability on large arm-averaged instruction effects | R16/R17 (R `#sec-rq2`) | 9 |
+| M14 | Under the answer-first format, non-reasoning arms gave their choice before any written reasoning | D response format; §4 Response format; `@tbl-arms` | 9 |
+| M15 | Sonnet thinking − Sonnet: interval above zero in hiring, includes zero in venture (descriptive) | R14 (`rv.{venture,hiring}.sonnet.primary.est`) | 9 |
+
 ## Cited comparisons (one sentence each, §9 of the brief)
 
 | Key | Statement | Basis | Section |

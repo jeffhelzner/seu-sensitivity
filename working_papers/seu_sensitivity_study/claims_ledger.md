@@ -17,7 +17,9 @@ appendix (after D), Abs = abstract.
 | # | Statement | Key or source | Sections |
 |:--|:--|:--|:--|
 | D1 | 60 alternatives per domain (36 primary, 24 matched), three ordered consequences with these labels | `av.design.items_venture`, `av.design.consequences_venture`, `av.design.consequences_hiring`; D `#sec-procedure` | Abs, 1, 4 |
-| D2 | Domain screen threshold and retained values; insurance excluded at 0.052 | `av.screen.threshold`, `av.screen.r2_venture`, `av.screen.r2_hiring`; 0.052 is the preregistered constant (P, Scope) | 4 |
+| D2 | Prespecified domain screen: threshold and retained scores; insurance excluded before choices at 0.052 | `av.screen.threshold`, `av.screen.r2_venture`, `av.screen.r2_hiring`; 0.052 is the preregistered constant (P, Scope); R, Domains and materials | 4.2 |
+| D2a | Profile embeddings predict stated assessments: ridge regression on each across-arm mean log ratio, leaving out whole profiles; domain score averages the coordinate-specific R² values | D `#sec-screening`; `applications/seu_sensitivity_study/item_validation.py` (`_check_predictive_validity`, `_r2_for`, `_ridge_loo_r2`, lines 280–285) | 4.2 |
+| D2b | Screen selects domains, not beliefs for the choice model; unlike the latent map it uses no choices. Neither accuracy nor decision quality follows from passing, nor nonidentification from failing | P Scope and Amendment 1; D `#sec-measurement`, `#sec-screening`; R, Domains and materials; §3.4 | 4.2 |
 | D3 | Six arms and their request settings | `@tbl-arms` (`_generated/arms.qmd`); D `#sec-procedure` | 4 |
 | D4 | Assessment output cap; choice output cap | `av.design.assessment_cap`, `av.design.choice_cap` | 4 |
 | D5 | Verbatim instructions | `av.instructions.startup.{neutral,seu,deliberative}`, `@tbl-instructions` | 4 |

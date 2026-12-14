@@ -787,3 +787,11 @@ changed, and no citation was added.
 
   Both abstracts were reread on 2026-12-13. §2 gains a pointer to §9. This extends section 9.3's
   one-sentence-each guidance for these two papers, at the author's request.
+
+## 14. Amendment of 2026-12-14: domain screen
+
+At the author's request, §4.2 motivates the screen with a held-out job candidate and explains the order of
+transformation and averaging, the ridge regressions and the domain score. It contrasts the screen with the
+latent belief map in §3.4: the screen predicts stated assessments from profiles before choice collection and
+selects domains. Neither predictions nor across-arm averages replace an arm's stated probabilities in the
+anchored choice model. No threshold, result, decision or generated file changed.

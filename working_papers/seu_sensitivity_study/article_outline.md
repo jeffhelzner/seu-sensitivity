@@ -950,3 +950,17 @@ analysis, decision or generated value.
   repository (back matter and §1); section 8.2's availability wording is superseded. A read-only check on
   2026-12-15 found no credential-like literals in the top-level scripts. Four contain absolute home-directory
   paths, and most import other dated scripts, so the release should include the whole dated set.
+
+## 18. Amendment of 2026-12-15: accuracy reconciliation
+
+These corrections supersede earlier wording, not the analyses, generated values or decisions.
+
+- **A1 (§§7.5, 8.4, 9 Table 9, 10 and Appendix E).** The later interpretation rule uses T1 coverage.
+  T2 assesses a generating common slope under menu clustering. In T3 the Phase 2 reporter instead averages
+  the generating arm slopes equally. Missing that mean does not establish miscalibration for a common slope.
+  The saved venture results show negative M0 and M1 median errors against each scenario's target.
+- **A2–A3 (§7.2).** The stable subset loses the opposite signs across domains, not necessarily domain
+  differences. Simulated attenuation does not establish sign stability: some T0 o3-mini medians cross zero.
+- **A4 (Appendix E).** The reported flag counts exclude the inapplicable A4 probability scores
+  (`analysis/study_results_evidence.py`, `flag_counts`). The ceiling routine checks for nonmaximizers.
+  Unequal menus were verified separately in the assessed cells, not required by a code guard.

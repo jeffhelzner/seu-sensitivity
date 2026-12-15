@@ -795,3 +795,69 @@ transformation and averaging, the ridge regressions and the domain score. It con
 latent belief map in §3.4: the screen predicts stated assessments from profiles before choice collection and
 selects domains. Neither predictions nor across-arm averages replace an arm's stated probabilities in the
 anchored choice model. No threshold, result, decision or generated file changed.
+
+## 15. Amendment of 2026-12-15: independent accuracy audit
+
+This amendment records corrections to the article and ledger, not changes to the protocol or analyses.
+The audit starts from `d20268f`, including the preceding domain-screen revision. It uses the preregistration
+and dated records for prespecification, frozen inputs and code for implementation, saved draws and choices
+for results, and primary publications for external characterizations. The inherited reports are evidence,
+not authority for stronger interpretations. No frozen decision, source record, generated number or report
+was changed. Earlier amendments above remain as history; this section governs where they differ.
+
+- **Construct and mathematical scope (§§1, 3, 5, 9–10).** Use "as if" and distinguish stated probabilities,
+  imposed utility spacing, fitted response per unit of an assessed gap, and observed maximizer shares.
+  Selection among tied maxima is unrestricted by SEU. Within a tied set identity conditional on the set is
+  uninformative for sensitivity, but choosing the set can be informative. Condition the softmax
+  augmentation result on an unchanged menu, fixed sensitivity and added strictly submaximal alternatives.
+  The cited methodology v1 proposition identifies a scalar conditional on fixed values. The actual
+  feature Jacobian supplies the local scale counterexample to the original study model, not to all latent
+  maps. Keep realized-scale and slope identification distinct from prior regularization of the additive
+  decomposition, and from precision. The decision rule uses equal-tailed intervals and the median; do not
+  imply equivalence, a validated magnitude cutoff or joint error control.
+- **Screen, prompts and conduct (§§4–6 and app. A/B/G).** The screen holds out an assessment target with
+  fixed full-domain feature preprocessing; it uses leading standardized PCs, clipped log ratios to the best
+  outcome and across-arm means. The label axis and construction-gap checks are separate from the
+  assessment screen and the choice likelihood. Distinguish neutral assessments saved before production
+  choices, nominal assessment budgets and actual reasoning headroom, requested endpoints and identifiers
+  returned with the production choices. The first-line format is not a claim about internal processing.
+  Model roles are not isolated treatments. Record the original replacement evidence, post-collection
+  sampler settings and finite scope of the computational checks. The archived results report's statement
+  that *all* position-stable settings preceded collection is too broad: the scientific specification was
+  fixed, but settings reused the accepted venture retry. Label the exploratory sequence as resampling after
+  the preregistered results, then item effects after resampling.
+- **Numerical interpretation (§§7–9 and app. C/D/F).** State the decision family as named and distinct, with
+  no multiplicity adjustment. Preserve all primary labels and distinguish sensitivity annotations. Read
+  instruction intervals on the chosen scale, not as evidence of equivalence or as a test of a difference
+  between presentation orders. Matched comparisons reuse both domains' observations. Assessment-SD
+  results change units without refitting. Conditional ceiling slices can inform the lower range even
+  without an upper bound; eventual decay alone does not ensure precision. The common size slope comes from
+  the full likelihood, not an average of fitted arm slopes or a trend in raw maximizer frequency. Changes
+  in the outcome-selected subset are signs or labels of named estimands; size balancing is not required for
+  estimability in the actual all-eligible sets. The single-menu associations are post hoc, not deletion
+  effects. In-sample predictive flag counts are not calibrated by their nominal interval mass and
+  aggregate discrepancies do not locate the departures or identify their cause.
+- **Exploratory item effects (§8.4 and app. A/E).** Joint held-out scores combine both prediction directions
+  on the same menus, not new-menu forecasts. The score uses available instruction choices and a task-menu
+  clustered SE. Within-menu position aliasing is not general nonidentification of arm-wide position and
+  item terms across varied layouts. The simulation classification applies only to its declared truths
+  and gate-valid fits. Dispersion ratios are not real-data coverage; the simulated attenuation does not
+  establish real-data bias. M3's arm-slope validation was on the venture design, and M2's observed-data fits
+  failed. Conditional ceiling classifications are from selected M1 draws and use the analytic criterion
+  rather than the specified slices, with upper quantiles checked against M0 primary only. Neither M3's
+  M0-referenced labels in the protected tables nor the matched slope's displayed rule label is a new
+  decision. Reuse the protected tables and clarify their scope in surrounding prose. Do not interpret
+  aggregated item-effects predictive flag counts that mix probability-based scores not recomputed on
+  working values with valid choice-based checks.
+- **Records, citations and render.** Use the approved works only; compare different constructs and
+  interventions narrowly rather than claiming replication or contradiction. Andrews's rationalizability
+  penalties are also graded. Compare Bini's role framing, not the mere mention of expected utility.
+  Correct the Harless and Wilcox bibliography details and preserve von Neumann's surname in the
+  article-local citation of the same approved work. Distinguish rendering from
+  access to the saved posterior inputs; the release is planned, not complete. The original simulated
+  choice inputs are missing. Historical recovery counts recompute, but exact artifact matching under
+  the current checkout fails on a later config hash and last-bit numerical differences and associated
+  derived hashes. Keep the two author placeholders and the working title pending a decision. Appendix
+  lettering after the item-effects insertion is E for item effects, F for model/estimation and G for the
+  amendment map. Figures and generated tables retain their sources; correct caption or table collisions
+  using article-side formatting only.

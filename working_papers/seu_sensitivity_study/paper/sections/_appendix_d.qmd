@@ -2,7 +2,7 @@
 
 <!-- Brief: ../article_outline.md, section 7, Appendix D, and section 10. -->
 
-@fig-sensitivity shows every primary estimand under the primary fit and each sensitivity fit, and @tbl-label-changes lists every decision whose label changes under a full-menu, one-at-a-time check. @tbl-stable and @tbl-stable-retention give the preregistered position-stable analysis in full. Labels in all of these are annotations, not decisions.
+@fig-sensitivity shows every primary estimand under the primary fit and each sensitivity fit, and @tbl-label-changes lists every decision whose label changes under a full-menu, one-at-a-time check. @tbl-stable and @tbl-stable-retention give the preregistered position-stable analysis in full. In @tbl-stable-retention a menu can be untested in one cell and flipped in another, so the untested, flipped and stable counts sum to more than the 140 menus per domain. Labels in all of these are annotations, not decisions.
 
 ![Primary and sensitivity summaries: presentation-only fits, utility midpoints, alternative priors and the position-stable subsets (domains only). Points are posterior medians and lines central 90% intervals; grey bands are the ROPEs. These are estimates from separate fits, not paired draws or posterior intervals for differences between fits.](../../../reports/applications/seu_sensitivity_study/figures/results_sensitivity.png){#fig-sensitivity width=82%}
 

@@ -861,3 +861,92 @@ was changed. Earlier amendments above remain as history; this section governs wh
   lettering after the item-effects insertion is E for item effects, F for model/estimation and G for the
   amendment map. Figures and generated tables retain their sources; correct caption or table collisions
   using article-side formatting only.
+
+## 16. Amendment of 2026-12-15: second independent accuracy review
+
+This amendment records corrections to the article and ledger after a second independent review of `25b4255`,
+not changes to the protocol or analyses. Like section 15, it uses the preregistration and dated records for
+prespecification, frozen inputs and code for implementation, the saved phase reports and generated values for
+results, and primary publications for external characterizations. No frozen decision, source record, generated
+number, figure or report was changed, and no fit or provider call was made. Earlier sections remain as history;
+this section governs where they differ, including the C6 wording in section 4 and the availability wording in
+section 8.2.
+
+- **Abstract and introduction.** State the matched result as detections for three of six arms, not as a
+  property of the other three. Describe the item-effects repetition result by direction: M1 matches same-item
+  repetition in sample, but held out it lies inside the band in one direction per group and over-predicts
+  repetition in the other; the remaining under-prediction is agreement across instructions. When reporting
+  that the arm-average slopes meet the rule with arm-specific slopes, also report that the individual arm
+  slopes differ in sign.
+- **Design (§4).** The originally planned latent map read the same profile-text embeddings that the screen was
+  specified to check (`item_validation.py` R3; `data_preparation.py`); the methodology paper's map reads
+  assessment text. The screen predicted probabilities already stated and used no choices; the anchored model
+  does not use embeddings, but the frozen screen's domains were kept. The choice prompt introduced the
+  assessments without saying who wrote them; only the SEU instruction says "your assessed likelihoods", so the
+  SEU-neutral contrast also changes that attribution. "Flagship" and "small" are reporting roles within each
+  vendor's arms, not claims about a vendor's newest or largest model.
+- **Results and discussion (§§7, 9, 10).** Include GPT-4o, slightly lower at size eight, in the venture
+  endpoint comparison. Frame the instruction-design paragraph as bearing on how the comparisons can be read
+  (a detection would also have been ambiguous). Report the position-stable changes to the domain-dependent
+  comparisons (five of six labels change, venture Sonnet 4.5 thinking reverses, all six medians are positive,
+  hiring o3-mini keeps its label) in §8.2, §7.2 and Table 9, and the hiring Sonnet 4.5 presentation-1 change in
+  Table 9. State C6 as higher sensitivity in matched hiring than in matched procurement. The arm comparisons
+  compare decision quality only in the internal-consistency sense of §3.5. In §10, the construct is conformity
+  to SEU; the named estimands compare the sensitivity that indexes it.
+- **Exploratory item effects (§§7.2, 7.5, 8.4, Table 9, §10, app. A/E).** The specification fixed recovery
+  criteria only for arm and task contrasts. Applying the coverage threshold to M1's instruction contrasts and
+  size slopes, and treating unclassified o3-mini as not interpretable, were first stated with the real-data
+  results; say so rather than "met the recovery criteria". Report the common-target slope simulations that the
+  specification names as evidence on M0's intervals: under menu clustering and arm-specific slopes the primary
+  model's common slope under-covered, and common-slope estimates in M0 and M1 were biased toward zero, so the
+  primary slope intervals may be too narrow if menus cluster or slopes differ by arm. M1's under-coverage under
+  arm-specific slopes has no generated key and is stated without a number. Report that M0, fitted to data
+  generated at its own fitted venture values, shrank contrasts against GPT-4o toward zero, and that M1's
+  venture contrasts against GPT-4o inherited the attenuation: these qualify magnitudes, not signs, and do not
+  estimate real-data bias. Count the invention checks as classifications per extension and block; give dispersion
+  medians with the maxima; state that the matched separability criterion required every valid fit and that the
+  classification may be conservative for GPT-4o-mini and Haiku 4.5. Figure 7's marker fill shows
+  interpretation status, not detection, and its labels are in the slot tables. Appendix E notes the three
+  boundary cases that three-decimal rounding hides in the discrepancy table; Appendix A states that no fit was
+  left half-run, retried or replaced.
+- **Citations.** Bini et al.: a one-sentence expected-utility role prompt raised the share of rational
+  responses modestly (pooled over models), while a detailed expected-utility procedure did not reduce biases.
+  Pal et al.'s first design checks bets against each model's own elicited confidence under a given utility;
+  the distinction from this study is a graded response to expected-utility gaps under fixed analyst utilities.
+- **Availability and Appendix D.** The scripts that ran the fit campaigns and assembled the dated fit and phase
+  reports are in the git-ignored `local/` directory, so the availability statement lists what the repository
+  contains and says that those scripts are not currently in it. Appendix D explains why the untested, flipped
+  and stable menu counts sum to more than 140.
+- **Pending author decisions.** The working title: its "act on" and unqualified "language models" read more
+  causally and more generally than the evidence, and the arms were not told that the displayed assessments were
+  their own except through the SEU instruction. Candidates added to those in section 8.1: "How Closely Do
+  Language-Model Choices Track Their Own Stated Probabilities? A Preregistered Study of Expected-Utility
+  Sensitivity in Six Model Configurations" and "Choosing As If Maximizing Expected Utility Under Self-Stated
+  Probabilities: A Preregistered Study of Six Language-Model Configurations". Also pending: whether to cite
+  Yamin et al. (2026; arXiv:2602.06286 and arXiv:2605.08556) in §2, since no reference is added without
+  approval; and whether to release the `local/` scripts or keep the narrowed availability statement. The two
+  author placeholders remain.
+
+## 17. Amendment of 2026-12-15: author decisions after the second review
+
+This amendment records the author's decisions on the items left pending in section 16. It changes no protocol,
+analysis, decision or generated value.
+
+- **Title.** Adopted: "How Closely Do Language-Model Choices Track Their Own Stated Probabilities? A Preregistered
+  Study of Expected-Utility Sensitivity in Six Model Configurations". It replaces the working title of
+  section 8.1; earlier candidates remain as history.
+- **References.** Approved and added to `paper/references_extra.bib`: Yamin et al. (2026), arXiv:2602.06286
+  (`yamin2026beliefs`), and Yamin et al. (2026), arXiv:2605.08556 (`yamin2026preferences`), checked against
+  their full texts (v3 and v2). §2 describes both studies as pairing elicited probabilities with separately
+  elicited decisions in clinical diagnosis tasks: the first tests consistency with a near-rational decision
+  maker without assuming a utility function, and the second fits a logit model to recover costs. §9.2 adds that
+  discrepancies were small for the strongest models in the first, and that the second fixes the logit scale and
+  estimates costs, the converse of this study's fixed utilities and estimated sensitivity. Do not describe either
+  as estimating a graded response to expected-utility gaps under fixed analyst utilities.
+- **Scripts in `local/`.** Delegated to the reviewer, who chose to release the dated scripts that ran the fit
+  campaigns and assembled the fit and phase reports with the planned data release, byte-identical so that the
+  hashes recorded in the dated notes still verify, without the notes, review prompts and archives that share
+  the directory. Until then the article says that their release is planned and that they are not yet in the
+  repository (back matter and §1); section 8.2's availability wording is superseded. A read-only check on
+  2026-12-15 found no credential-like literals in the top-level scripts. Four contain absolute home-directory
+  paths, and most import other dated scripts, so the release should include the whole dated set.

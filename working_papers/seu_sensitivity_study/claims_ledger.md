@@ -137,7 +137,9 @@ their sensitivity and item-effect scale did not separate in simulation at this d
 
 | # | Statement | Source | Sections |
 |:--|:--|:--|:--|
-| I1 (C10) | Benchmark uses each arm's parsed and normalized stated probabilities and analyst-fixed utilities; fitted sensitivity is per assessed gap, not raw maximizer frequency, calibration or outcome quality | R `#sec-what-measured`; D `#sec-motivation`; `data_preparation.py:189–221` and anchored Stan likelihood | Abs, 1, 3, 9, 10 |
+| I1 (C10) | Benchmark uses each arm's parsed and normalized stated probabilities and analyst-fixed utilities; fitted sensitivity is per assessed gap, not raw maximizer frequency, calibration or outcome quality | R `#sec-what-measured`; D `#sec-motivation`; `data_preparation.py:189–221` and anchored Stan likelihood | Abs (benchmark only), 1, 3, 9, 10 |
+| I1a | Terminology here: known consequences, known probabilities, or neither. SEU uses personal probabilities in the expected-utility calculation without a universal claim about precision | Author's terminology (B §19); `vonneumann1947article`, `savage1954`; D `#sec-measurement` | 1 |
+| I1b | The as-if interpretation assumes commitment to maximizing SEU. A nonmaximizing choice is then a performance failure; sensitivity does not measure commitment | `helzner2026methodology` §§2, 8 (distinction drawn from `levi1980`); D `#sec-measurement`; R discussion | 3.4 |
 | I2 (C10) | Anchoring removes latent-map/scale trade-off in original design. Scalar identification conditional on fixed values does not imply precision or likelihood identification of the hierarchical decomposition | P Amendment 1; cited methodology v1 §3.3/Appendix B.1; D `#sec-measurement`; `local/seu_sensitivity_frontier_model_review.md:15–37,278–319`; anchored Stan | 1, 3 |
 | I3 | SEU instruction does not supply the analyst's utilities | R `#sec-what-measured`; `av.instructions.*` | 4, 7.3, 9, 10 |
 | I4 | SEU-instruction effect could reflect explicit calculation on displayed probabilities | P 2026-10-08 clarification (RQ2 interpretation) | 7.3 |

@@ -964,3 +964,14 @@ These corrections supersede earlier wording, not the analyses, generated values 
 - **A4 (Appendix E).** The reported flag counts exclude the inapplicable A4 probability scores
   (`analysis/study_results_evidence.py`, `flag_counts`). The ceiling routine checks for nonmaximizers.
   Unequal menus were verified separately in the assessed cells, not required by a code guard.
+
+## 19. Amendment of 2026-12-26: uncertainty, commitment and performance
+
+- At the author's request the abstract states the benchmark in its opening question without the final
+  disclaimer about accuracy and outcomes. The distinction remains in the article.
+- §1 distinguishes certainty, risk and uncertainty as used here. SEU uses personal probabilities in the
+  same calculation as under risk; the study need not assume precise probabilities are always appropriate.
+- §3.4 explains the methodology paper's use of Levi's distinction. The as-if interpretation assumes
+  commitment to SEU maximization and allows failures of performance. Neither an actual commitment by an
+  arm nor Levi's endorsement of SEU follows. Identification now starts a separate paragraph.
+- No reference, empirical result or decision changed.

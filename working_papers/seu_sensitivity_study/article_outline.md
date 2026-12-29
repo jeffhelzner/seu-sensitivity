@@ -975,3 +975,31 @@ These corrections supersede earlier wording, not the analyses, generated values 
   commitment to SEU maximization and allows failures of performance. Neither an actual commitment by an
   arm nor Levi's endorsement of SEU follows. Identification now starts a separate paragraph.
 - No reference, empirical result or decision changed.
+
+## 20. Amendment of 2026-12-26: abstract scope and introductory qualifications
+
+- At the author's request the abstract ends with the unadjusted family counts. The matched comparison,
+  size slopes, position-stable check, repetition and exploratory item effects remain in §1 and the body.
+- §1 explains the candidate–vendor pairing before reporting the comparison. “Under the primary model”
+  suffices to qualify the provisional size result. The limits of the benchmark accompany the question.
+- Distinguish the menu restriction (§8.2), predictive discrepancy (§8.3) and exploratory models (§8.4).
+  Use the sign-only counts for named posterior medians, not counts including label-only changes.
+  Explain that exploratory comparisons do not change preregistered decisions rather than calling them
+  “annotations” without explanation. No result or decision changed.
+
+## 21. Amendment of 2026-12-27: interpreting sensitivity and identification
+
+- §3.2 explains ties with a hypothetical menu. SEU permits any maximizer; the equal split is a softmax
+  implication. §3.3 recalls the introduction's distinction between sensitivity and decoding temperature.
+- §3.4 identifies Amendment 1 as a preregistration amendment and links the amendment map. It separates
+  the planned belief map's likelihood ambiguity from prior preferences, identification from precision
+  in ceiling cells, and the realized cell level from its decomposition under the hierarchical priors.
+  No analysis, estimate, decision or citation changed.
+
+## 22. Amendment of 2026-12-29: the argument in §3.4
+
+Keep the commitment/performance interpretation separate from the decision to anchor. Motivate conditional
+identification with a pair of alternatives, then ask whether the planned map can distinguish gaps from
+sensitivity across menus. Explain why it cannot on these materials before introducing Amendment 1 as the
+response. Close with what the anchored design identifies and why precision is a separate matter. Footnotes
+retain the local rank argument and the distinction between cell levels and their decomposition.

@@ -1071,3 +1071,23 @@ item-effects appendix; moving §4.7 to an appendix; shortening §10 to cross-ref
 than the list of limitations; whether to present the anchored measure as a contribution in its own right; aligning the
 vocabulary of generated tables; adding a generated key for the RQ4 unit change. The two `[[MISSING]]` placeholders (data
 release, acknowledgements) remain.
+
+## 24. Amendment of 2027-01-01: author decisions after the structural review
+
+The author decided three of the items left open in section 23. No decision, estimate, citation, equation, figure or
+generated value changed.
+
+- **Abstract.** It now reports the preregistered position-stable check: on menus where no choice changed with display
+  order, a restriction that itself selects on the choices, only one of the four flagship-minus-small detections kept its
+  label. This supersedes section 20 on that point only. The matched comparison, size slopes, repetition and exploratory
+  item effects still stay out of the abstract, and it still ends with the unadjusted family counts.
+- **RQ4 on the other unit (ledger R12a).** Kept in §7.2 and reworded to say that all but one of the named contrasts still
+  exclude zero. The author asked how it could be confirmed. It was recomputed from the saved primary draws (warmup
+  excluded) and the raw assessments, without project code and over all pairs of draws: −0.168 [−0.385, 0.050], against
+  −0.167 [−0.385, 0.051] in the saved complete report, which samples the pairs. Amendment 6 requires the change to be
+  flagged. Open: the results report's list of scale-dependent changes omits it, and there is no generated key.
+- **Cuts.** The simulations of the primary model and of its size slope move from §8.4 to the item-effects appendix. §8.4
+  keeps their conclusions in words and now says where M2 is introduced that no real-data M2 fit passed the gates. The
+  domain screen moves from §4 to a new Appendix H (`sec-screen`), placed last so that the other letters do not change.
+  §4.1 keeps the criterion, the scores, the exclusion of insurance, and what the screen did and did not determine. This
+  supersedes section 14 and the placement in section 23. The other possible cuts in the review report were not made.

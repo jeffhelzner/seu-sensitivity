@@ -252,6 +252,14 @@ def comparison_rows(comparison, variants):
     return rows
 
 
+def scale_summary(row):
+    """One Amendment 6 comparison: original and assessment-scale estimates, offset and descriptive flags."""
+    return {"offset": row["deterministic_offset"], "sign_reversal": row["sign_reversal"],
+            "zero_exclusion_changed": row["interval_zero_exclusion_changed"],
+            "zero_sd_cells": row["zero_sd_cell_ids"], "status": row["status"],
+            "original": pick(row["original"]), "standardized": pick(row["standardized"])}
+
+
 def a4_available(row, name):
     value = row.get("statistics", row).get(name) or {}
     return value.get("status") == "available"
@@ -496,11 +504,7 @@ def extract(sources=None):
         scale_section = section["primary"]["assessment_scale"]
         scale[group] = {"rq6_slope_unchanged": scale_section["rq6"].get("slope_unchanged"),
                         "rows": [{"id": row["contrast_id"], "research_question": row["research_question"],
-                                  "offset": row["deterministic_offset"], "sign_reversal": row["sign_reversal"],
-                                  "zero_exclusion_changed": row["interval_zero_exclusion_changed"],
-                                  "zero_sd_cells": row["zero_sd_cell_ids"], "status": row["status"],
-                                  "original": pick(row["original"]), "standardized": pick(row["standardized"])}
-                                 for row in scale_section["rows"]]}
+                                  **scale_summary(row)} for row in scale_section["rows"]]}
         sensitivity[group] = {
             "presentation": comparison_rows(section["presentation_sensitivity"],
                                             ("primary", "presentation_1_only", "presentation_2_only")),
@@ -537,14 +541,21 @@ def extract(sources=None):
            "rows": [{"id": row["contrast_id"], "venture": pick(row["venture"]), "hiring": pick(row["hiring"]),
                      "difference": pick(row["hiring_minus_venture"]),
                      "probability_same_sign": row["posterior_probability_same_sign"],
-                     "median_sign_agrees": row["median_sign_agrees"]} for row in report["rq4"]["rows"]],
+                     "median_sign_agrees": row["median_sign_agrees"],
+                     "assessment_scale": scale_summary(row["assessment_scale"]["hiring_minus_venture"])}
+                    for row in report["rq4"]["rows"]],
            "orderings": [{"first": row["first_model"], "second": row["second_model"],
                           "venture": {**pick(row["venture"]),
                                       "probability_first_greater": row["venture"]["probability_first_model_greater"]},
                           "hiring": {**pick(row["hiring"]),
                                      "probability_first_greater": row["hiring"]["probability_first_model_greater"]},
                           "probability_same_sign": row["posterior_probability_same_sign"],
-                          "median_sign_agrees": row["median_sign_agrees"]} for row in report["rq4"]["model_orderings"]]}
+                          "median_sign_agrees": row["median_sign_agrees"],
+                          "assessment_scale": {
+                              **{pool: scale_summary(row["assessment_scale"]["by_pool"][pool]) for pool in POOLS},
+                              "difference": scale_summary(row["assessment_scale"]["hiring_minus_venture"]),
+                              "median_sign_agrees": row["assessment_scale"]["standardized"]["median_sign_agrees"]}}
+                         for row in report["rq4"]["model_orderings"]]}
     prior_rq4 = {variant: {"orderings_agree": sum(row["median_sign_agrees"]
                                                   for row in report["ceiling_prior_sensitivity"]["rq4"][variant]["model_orderings"]),
                            "orderings": len(report["ceiling_prior_sensitivity"]["rq4"][variant]["model_orderings"])}

@@ -28,3 +28,23 @@
 | Matched RQ5 | Sonnet 4.5 thinking: hiring − procurement | 0.264 [−0.115, 0.645] | −0.037 | 0.227 [−0.151, 0.609] | — |
 
 : Amendment 6: realized contrasts expressed per standard deviation of each arm's assessed expected utilities over the fixed reference items. The offset is a deterministic log-SD difference; RQ2 offsets cancel exactly. No ROPE or decision is applied on this scale. {#tbl-assessment-scale}
+
+| Pair (first − second) | Venture | Hiring | Hiring − venture, original | Offset | Hiring − venture | Descriptive flag |
+|:---|---:|---:|---:|---:|---:|---:|
+| GPT-4o vs GPT-4o-mini | 1.133 [0.952, 1.322] | 0.852 [0.708, 0.998] | −0.526 [−0.763, −0.291] | 0.244 | −0.282 [−0.519, −0.047] | — |
+| GPT-4o vs o3-mini | 0.116 [−0.090, 0.327] | −0.503 [−0.695, −0.313] | −0.630 [−0.914, −0.351] | 0.011 | −0.619 [−0.903, −0.339] | — |
+| GPT-4o vs Sonnet 4.5 | 0.309 [0.112, 0.509] | −0.218 [−0.396, −0.042] | −0.486 [−0.756, −0.220] | −0.040 | −0.526 [−0.796, −0.260] | hiring: zero exclusion changed |
+| GPT-4o vs Haiku 4.5 | 1.564 [1.390, 1.743] | 0.868 [0.727, 1.012] | −0.787 [−1.016, −0.560] | 0.093 | −0.694 [−0.923, −0.467] | — |
+| GPT-4o vs Sonnet 4.5 thinking | 0.465 [0.274, 0.661] | −0.748 [−0.950, −0.544] | −0.992 [−1.277, −0.713] | −0.220 | −1.213 [−1.497, −0.933] | — |
+| GPT-4o-mini vs o3-mini | −1.018 [−1.189, −0.846] | −1.355 [−1.528, −1.185] | −0.104 [−0.350, 0.138] | −0.233 | −0.336 [−0.583, −0.095] | difference: zero exclusion changed |
+| GPT-4o-mini vs Sonnet 4.5 | −0.825 [−0.989, −0.665] | −1.071 [−1.231, −0.913] | 0.039 [−0.187, 0.264] | −0.284 | −0.245 [−0.471, −0.020] | difference: sign reversal, zero exclusion changed |
+| GPT-4o-mini vs Haiku 4.5 | 0.430 [0.307, 0.554] | 0.017 [−0.093, 0.128] | −0.261 [−0.427, −0.097] | −0.151 | −0.412 [−0.578, −0.248] | — |
+| GPT-4o-mini vs Sonnet 4.5 thinking | −0.669 [−0.825, −0.514] | −1.601 [−1.791, −1.408] | −0.467 [−0.713, −0.221] | −0.464 | −0.931 [−1.177, −0.685] | — |
+| o3-mini vs Sonnet 4.5 | 0.193 [0.008, 0.376] | 0.283 [0.081, 0.490] | 0.144 [−0.131, 0.420] | −0.051 | 0.092 [−0.182, 0.369] | venture: zero exclusion changed |
+| o3-mini vs Haiku 4.5 | 1.448 [1.285, 1.609] | 1.372 [1.203, 1.546] | −0.158 [−0.391, 0.081] | 0.082 | −0.076 [−0.309, 0.162] | — |
+| o3-mini vs Sonnet 4.5 thinking | 0.349 [0.168, 0.530] | −0.244 [−0.469, −0.020] | −0.363 [−0.651, −0.071] | −0.231 | −0.594 [−0.882, −0.302] | hiring: zero exclusion changed |
+| Sonnet 4.5 vs Haiku 4.5 | 1.256 [1.104, 1.407] | 1.088 [0.932, 1.244] | −0.300 [−0.518, −0.082] | 0.133 | −0.167 [−0.385, 0.051] | difference: zero exclusion changed |
+| Sonnet 4.5 vs Sonnet 4.5 thinking | 0.157 [−0.017, 0.329] | −0.530 [−0.743, −0.313] | −0.507 [−0.780, −0.229] | −0.180 | −0.687 [−0.960, −0.408] | — |
+| Haiku 4.5 vs Sonnet 4.5 thinking | −1.100 [−1.244, −0.957] | −1.618 [−1.805, −1.428] | −0.207 [−0.442, 0.032] | −0.313 | −0.519 [−0.755, −0.281] | difference: zero exclusion changed |
+
+: Amendment 6 for RQ4: all 15 pairwise model comparisons on the assessment scale, with the hiring-minus-venture difference on both scales. Original-scale pool estimates are in @tbl-rq4-orderings. Six pairs are the distinct named RQ1 contrasts, up to sign. No ROPE or decision is applied. {#tbl-assessment-scale-rq4}

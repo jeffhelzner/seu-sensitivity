@@ -1091,3 +1091,14 @@ generated value changed.
   domain screen moves from §4 to a new Appendix H (`sec-screen`), placed last so that the other letters do not change.
   §4.1 keeps the criterion, the scores, the exclusion of insurance, and what the screen did and did not determine. This
   supersedes section 14 and the placement in section 23. The other possible cuts in the review report were not made.
+
+## 25. Amendment of 2027-01-01: RQ4 on the assessment scale in the results report
+
+Closes the open point in section 24, at the author's request. The exporter had extracted the Amendment 6 results for
+each fit but not those for RQ4, so the results report listed three scale-dependent changes and omitted the rest. It now
+extracts them (`analysis/study_results_evidence.py`, `analysis/study_results_render.py`), adds
+@tbl-assessment-scale-rq4 and generated keys under `rv.a6.rq4`, and states the change for Sonnet 4.5 − Haiku 4.5 and
+five further changes among pairs that are not named contrasts. The supplement gained 24 entries; no existing value,
+table or figure changed. §7.2 now quotes the generated values (ledger R12a). The article does not report the five
+unnamed changes, because it reports no interval for those pairs; its count of agreeing orderings, 10 of 15, is the same
+on both scales. The dated write-up of 2026-11-03 is left as a record.

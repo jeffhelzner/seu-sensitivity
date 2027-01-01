@@ -143,6 +143,24 @@ def left_right(columns_left, columns_right):
 
 # ---------------------------------------------------------------------------- derived quantities
 
+RQ4_PARTS = ("venture", "hiring", "difference")
+
+
+def excludes_zero(row):
+    return row["lower_90"] > 0 or row["upper_90"] < 0
+
+
+def scale_flags(row):
+    """Amendment 6 descriptive flags of one comparison, in words."""
+    return [name for name, key in (("sign reversal", "sign_reversal"),
+                                   ("zero exclusion changed", "zero_exclusion_changed")) if row[key]]
+
+
+def is_named_pair(row):
+    """Whether a model pair is, up to sign, one of the six distinct named RQ1 contrasts."""
+    return "gpt-4o" in (row["first"], row["second"]) or {row["first"], row["second"]} == {"claude-sonnet-4-5", "claude-haiku-4-5"}
+
+
 def decision_index(evidence):
     return {group: {row["id"]: row for row in evidence["decisions"][group]} for group in GROUPS}
 
@@ -388,6 +406,16 @@ def build_values(evidence):
                             "zero_exclusion_changed": sum(row["zero_exclusion_changed"]
                                                           for row in evidence["assessment_scale"][group]["rows"])}
                     for group in GROUPS}
+    named = [row for row in rq4["rows"] if row["id"].startswith("rq1_")]
+    distinct = [row for row in named if row["id"] != "rq1_openai_flagship_minus_small"]
+    still_excluding = lambda rows: f"{sum(excludes_zero(row['assessment_scale']['standardized']) for row in rows)} of {len(rows)}"
+    values["a6"]["rq4"] = {
+        "rq1_differences_excluding_zero": still_excluding(named),
+        "rq1_differences_excluding_zero_distinct": still_excluding(distinct),
+        "orderings_agree": f"{sum(row['assessment_scale']['median_sign_agrees'] for row in rq4['orderings'])} of {len(rq4['orderings'])}",
+        "unnamed_pair_changes": sum(bool(scale_flags(row["assessment_scale"][part])) for row in rq4["orderings"]
+                                    if not is_named_pair(row) for part in RQ4_PARTS),
+        **{row["id"]: estimate(row["assessment_scale"]["standardized"]) for row in named}}
     prior_changed = {group: sorted({row["id"] for variant in ("prior_L", "prior_H", "prior_S")
                                     for row in evidence["prior"][group]["variants"][variant]["comparisons"]
                                     if row["decision_changed"]}) for group in GROUPS}
@@ -639,15 +667,28 @@ def include_assessment_scale(evidence):
     rows = []
     for group in GROUPS:
         for row in evidence["assessment_scale"][group]["rows"]:
-            flags = [name for name, key in (("sign reversal", "sign_reversal"),
-                                            ("zero exclusion changed", "zero_exclusion_changed")) if row[key]]
             rows.append([GROUP_TITLES[group], contrast_label(row["id"]), estimate(row["original"]), num(row["offset"]),
-                         estimate(row["standardized"]), ", ".join(flags) or "—"])
-    return table(["Group", "Contrast", "Original", "Offset", "Assessment-scale", "Descriptive flag"], rows,
+                         estimate(row["standardized"]), ", ".join(scale_flags(row)) or "—"])
+    text = table(["Group", "Contrast", "Original", "Offset", "Assessment-scale", "Descriptive flag"], rows,
                  "Amendment 6: realized contrasts expressed per standard deviation of each arm's assessed expected "
                  "utilities over the fixed reference items. The offset is a deterministic log-SD difference; RQ2 "
                  "offsets cancel exactly. No ROPE or decision is applied on this scale.", "tbl-assessment-scale",
                  left_right(2, 4))
+    pair_rows = []
+    for row in evidence["rq4"]["orderings"]:
+        scale = row["assessment_scale"]
+        flags = [f"{part}: {', '.join(scale_flags(scale[part]))}" for part in RQ4_PARTS if scale_flags(scale[part])]
+        pair_rows.append([f"{ARMS[row['first']]} vs {ARMS[row['second']]}", estimate(scale["venture"]["standardized"]),
+                          estimate(scale["hiring"]["standardized"]), estimate(scale["difference"]["original"]),
+                          num(scale["difference"]["offset"]), estimate(scale["difference"]["standardized"]),
+                          "; ".join(flags) or "—"])
+    text += "\n" + table(["Pair (first − second)", "Venture", "Hiring", "Hiring − venture, original", "Offset",
+                          "Hiring − venture", "Descriptive flag"], pair_rows,
+                         "Amendment 6 for RQ4: all 15 pairwise model comparisons on the assessment scale, with the "
+                         "hiring-minus-venture difference on both scales. Original-scale pool estimates are in "
+                         "@tbl-rq4-orderings. Six pairs are the distinct named RQ1 contrasts, up to sign. No ROPE or "
+                         "decision is applied.", "tbl-assessment-scale-rq4", left_right(1, 6))
+    return text
 
 
 def include_sensitivity(evidence, group, kind):

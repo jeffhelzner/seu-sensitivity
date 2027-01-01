@@ -144,6 +144,27 @@ def test_stable_subset_is_annotation_not_decision(evidence):
         assert {row["id"] for row in value["comparison"]} == {row["id"] for row in evidence["decisions"][pool]}
 
 
+def test_amendment_6_covers_rq4_and_the_report_states_every_named_change(evidence):
+    def excludes_zero(row):
+        return row["lower_90"] > 0 or row["upper_90"] < 0
+
+    offsets = {pool: {row["id"]: row["offset"] for row in evidence["assessment_scale"][pool]["rows"]} for pool in render.POOLS}
+    scales = [row["assessment_scale"] for row in evidence["rq4"]["rows"]]
+    for row in evidence["rq4"]["rows"]:
+        expected = offsets["hiring"][row["id"]] - offsets["venture"][row["id"]]
+        assert math.isclose(row["assessment_scale"]["offset"], expected, abs_tol=1e-12), row["id"]
+        assert row["assessment_scale"]["original"] == row["difference"]
+    for row in evidence["rq4"]["orderings"]:
+        scales += [row["assessment_scale"][part] for part in render.RQ4_PARTS]
+    for scale in scales:
+        before, after = scale["original"], scale["standardized"]
+        assert all(math.isclose(after[key], before[key] + scale["offset"], abs_tol=1e-9) for key in before)
+        assert scale["zero_exclusion_changed"] == (excludes_zero(before) != excludes_zero(after))
+        assert scale["sign_reversal"] == (before["median"] * after["median"] < 0)
+    changed = [row["id"] for row in evidence["rq4"]["rows"] if render.scale_flags(row["assessment_scale"])]
+    assert changed and all(f"rv.a6.rq4.{name}" in REPORT.read_text() for name in changed)
+
+
 def test_corrupted_supplement_is_rejected(evidence):
     changed = copy.deepcopy(evidence)
     changed["decisions"]["venture"][0]["median"] += 0.01

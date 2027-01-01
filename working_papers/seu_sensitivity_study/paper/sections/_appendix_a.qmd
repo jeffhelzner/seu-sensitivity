@@ -24,4 +24,6 @@ This appendix records conduct, documented departures from the preregistered plan
 
 The first real-data analysis and the simulation ceiling reassessment misread the item-deviation matrix. The column-indexed correction was checked against simulation truth before recalculation, and the early claim that ceilings largely disappear under item effects was withdrawn. The report's errata also correct dispersion medians, include previously omitted sampler records, clarify prior-H annotations and document the per-arm summaries from saved draws. Two local scripts no longer match the initial hashes recorded in the dated notes. The prior-H validation manifests bind the revised script; the earlier simulation reporter's exact version was not independently recovered. @sec-app-item-effects identifies differences between the specified and implemented diagnostics and interpretation rules.
 
+**Unresolved responses and retained data.** @tbl-unresolved-size and @tbl-unresolved-cells report the unresolved choice responses by menu size and by cell, and @tbl-retained the observations retained for each fit.
+
 {{< include ../../../reports/applications/seu_sensitivity_study/_results/collection.qmd >}}

@@ -1003,3 +1003,71 @@ identification with a pair of alternatives, then ask whether the planned map can
 sensitivity across menus. Explain why it cannot on these materials before introducing Amendment 1 as the
 response. Close with what the anchored design identifies and why precision is a separate matter. Footnotes
 retain the local rank argument and the distinction between cell levels and their decomposition.
+
+## 23. Amendment of 2026-12-30: top-down structural review
+
+The author asked for a review of the whole article from the top down: article, sections, paragraphs, then sentences.
+The section order was kept. The problem was inside the sections, where names, rules, qualifications and project
+chronology often came before the question they answered. No decision, citation, equation, figure or generated value was
+changed, and no evidential status. New explanatory statements and their sources are ledger rows N1–N22. §3.4 and the back
+matter were left alone. The revision was then read by a first-time reader and audited twice against the baseline and the
+primary sources; the findings were checked and corrected.
+
+**Placement. These points supersede earlier instructions where they differ.**
+
+- *Introduction.* Order: motivation; consistency; certainty, risk and uncertainty; the question; the maximizer share and
+  sensitivity as two summaries of conformity; the design; what the 26 comparisons are between and what a detection is;
+  findings; the two results that limit them; the post hoc extension; contributions. It now says that the menus displayed
+  the arm's assessments, and that only one of the four flagship-minus-small detections keeps its label in the
+  position-stable subset (claims C2 and C8 together). The roadmap paragraph is gone.
+- *§3.2.* Why a graded measure is needed, the softmax, the meaning of α, its use of the whole menu, ties, then realized
+  cell sensitivity. The intercept remark is a footnote.
+- *§3.3.* Explains the unit of sensitivity and the Amendment 6 transformation, formerly in §7.4. §§7.2 and 7.4 report
+  what changes on that scale.
+- *§4.* The procedure is described in the order an arm meets it. §4.4 opens its paragraph on presentations with the
+  studies of order and position sensitivity formerly cited in §8.3. §4.5 says why a matched comparison is needed. The
+  domain screen moves from §4.2 to the end (`sec-screen`), rationale first, with its method in two footnotes.
+- *§5.* The dated timeline is replaced by an opening paragraph; the dates are in @tbl-amendments. The six questions are
+  stated in words, with the one expected direction. The planned checks come before the labels attached to them, each with
+  its reason.
+- *§7.4.* Meaning of a task contrast, results, Haiku 4.5, GPT-4o and its ceiling cells, GPT-4o-mini. *§7.5.* What the
+  slope asks, then results, six qualifications (the fifth of section 11 is split in two), status and direction.
+- *§8.2.* The domain-dependent changes are summarized; @tbl-stable-summary has each one.
+- *§8.4.* Question, status and results in brief; model; alignment share; variants; what can be interpreted, with the
+  separability criteria stated; the simulations of the primary model; prediction and repetition; named comparisons;
+  menu size; alignment. Dispersion ratios and some coverage counts are in footnotes.
+- *§9.1.* Answers the article's question, then gives the two limiting results and the claims table.
+- *§10.* A "Display order" item collects the position-stable result, and "Treatments" notes that every choice request
+  displayed the arm's probabilities.
+- *Appendices.* Tables that no text introduced are now introduced where they appear.
+
+**Wording.**
+
+- "Full-menu, one-at-a-time checks" and "position-stable" are defined in §5.3 and used unchanged after that; §1 glosses
+  the first.
+- The companies are *providers*; *vendor* is kept for the procurement alternatives. @tbl-arms, which is generated, still
+  says "Vendor and role", and §4.2 says so.
+- "Conformity" is the construct; "maximizer share" and "sensitivity" are its two summaries. Claim C1 now reads
+  "maximizer shares are high".
+- "Named comparisons" replaces "slots" in prose. Generated tables still say "slots", "pool", "prompt" and
+  "Matched RQ5"; a footnote in §3.3 explains "pool" and "prompt".
+- The abstract keeps the scope and ending of section 20. It defines sensitivity in a clause, says what the seven checks
+  vary, and says that the undetected comparisons are unresolved.
+- Kept because earlier amendments fixed them: both simulation targets in §§7.5 and 10; the item-effects repetition result
+  by direction in §1; the limits of the SEU instruction in §7.3; the comparison of the screen's regression with a latent
+  belief map; the note that the position-stable restriction selects on the observed choices.
+
+**One addition to the results.** §7.2 now says, in words, that the hiring-minus-venture difference for
+Sonnet 4.5 − Haiku 4.5 includes zero per standard deviation of assessed expected utility. Amendment 6 requires such
+changes to be flagged, and the saved report flags this one, but the results report's table omits RQ4 and has no generated
+key for it (ledger R12a).
+
+**Length.** Main prose grew, because several steps had been taken without a reason. The budgets in section 5 (as amended
+in sections 11–13) are exceeded most in §§1, 3 and 8, chiefly §8.4. Counts and possible cuts are in the review report,
+which is kept outside the repository.
+
+**For the author to decide.** Whether the abstract should mention the position-stable result; moving parts of §8.4 to the
+item-effects appendix; moving §4.7 to an appendix; shortening §10 to cross-referenced items; ending on something other
+than the list of limitations; whether to present the anchored measure as a contribution in its own right; aligning the
+vocabulary of generated tables; adding a generated key for the RQ4 unit change. The two `[[MISSING]]` placeholders (data
+release, acknowledgements) remain.

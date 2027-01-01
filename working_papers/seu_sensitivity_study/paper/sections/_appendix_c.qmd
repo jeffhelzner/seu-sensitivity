@@ -1,6 +1,6 @@
 # Complete Decision Tables {#sec-app-decisions}
 
-The tables give all {{< meta rv.n.decisions >}} named primary decisions ({{< meta rv.n.distinct >}} distinct up to sign), without multiplicity adjustment. They show posterior medians and central 90% intervals on the log and ratio scales, probability of a positive contrast, and the label under @eq-decision. The final column counts contributing cells with excess same-item repetition; a dash denotes no such cell-count summary for the slope. The last row of the matched table is a sensitivity estimate: applying the rule to that row does not make it a decision.
+@tbl-decisions-venture, @tbl-decisions-hiring and @tbl-decisions-matched-rq5 give all {{< meta rv.n.decisions >}} named primary decisions ({{< meta rv.n.distinct >}} distinct up to sign), without multiplicity adjustment. They show posterior medians and central 90% intervals on the log and ratio scales, probability of a positive contrast, and the label under @eq-decision. The final column counts contributing cells with excess same-item repetition; a dash denotes no such cell-count summary for the slope. The last row of the matched table is a sensitivity estimate: applying the rule to that row does not make it a decision.
 
 {{< include ../../../reports/applications/seu_sensitivity_study/_results/decisions_venture.qmd >}}
 

@@ -5,13 +5,13 @@
 The preregistration was frozen on 2026-09-06. All amendments below and the October 8 clarification preceded production choices on 2026-10-10. The full history is in the repository's preregistration. Later conduct is described in @sec-app-conduct.
 
 | Amendment | Date | Role in this article |
-|:--|:--|:--|
+|:-------------|:-------------|:------------------------------------------------------------|
 | 1 | September 7 | Expected utilities anchored to each arm's neutral assessments (@eq-eta), replacing the latent belief map; RQ4 descriptive (@sec-relation) |
 | 2 | September 7 | Size-slope prior $\mathcal N(0,0.2)$ (@tbl-priors) |
 | 3 | September 9 | Central 90% interval plus median rule; family of 26 named decisions, 24 distinct up to sign, without multiplicity adjustment; no isolated presentation of detections (@sec-analysis) |
 | 4 | September 10 | Presentation-only fits; production-geometry recovery in place of new simulation-based calibration (@sec-checks, @sec-analysis) |
 | 5 | October 5 | Realized-cell estimands with equal weights; additive coefficients descriptive (@tbl-estimands) |
-| 6 | October 5 | Descriptive assessment-scale transformation (@sec-task) |
+| 6 | October 5 | Descriptive assessment-scale transformation (@sec-reading, @sec-arms, @sec-task) |
 | 7 | October 6 | Ceiling diagnostics and the alternative priors L, H and S, for 24 planned fits (@sec-task, @sec-checks, @tbl-priors) |
 | 8 | October 6 | Posterior predictive checks and the qualifications of the size slope (@sec-predictive, @sec-size) |
 | 9 | October 7 | Descriptive comparison of Sonnet 4.5 thinking with Sonnet 4.5 (@sec-arms) |

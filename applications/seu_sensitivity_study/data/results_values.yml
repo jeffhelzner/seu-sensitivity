@@ -7,6 +7,18 @@ rv:
     matched_rq5:
       sign_reversals: 1
       zero_exclusion_changed: 1
+    rq4:
+      orderings_agree: 10 of 15
+      rq1_anthropic_flagship_minus_small: −0.167 [−0.385, 0.051]
+      rq1_claude_haiku_4_5_minus_gpt_4o: 0.694 [0.467, 0.923]
+      rq1_claude_sonnet_4_5_minus_gpt_4o: 0.526 [0.260, 0.796]
+      rq1_claude_sonnet_4_5_thinking_minus_gpt_4o: 1.213 [0.933, 1.497]
+      rq1_differences_excluding_zero: 6 of 7
+      rq1_differences_excluding_zero_distinct: 5 of 6
+      rq1_gpt_4o_mini_minus_gpt_4o: 0.282 [0.047, 0.519]
+      rq1_o3_mini_minus_gpt_4o: 0.619 [0.339, 0.903]
+      rq1_openai_flagship_minus_small: −0.282 [−0.519, −0.047]
+      unnamed_pair_changes: 5
     venture:
       sign_reversals: 0
       zero_exclusion_changed: 0
